@@ -1,0 +1,61 @@
+# Plan de trabajo
+
+Las horas son **estimaciones** de horas de trabajo, no medidas.
+Las tareas con ⚠️ tienen riesgo de alargarse; el motivo está al lado.
+Fecha de la charla: **por confirmar**.
+
+## Hecho (5 oct.)
+- Datos descargados y verificados; resumen del dataset (`docs/datos.md`).
+- Corpus de IDyOMpy decidido (D1) y MIDI de Dryad como estímulos (D2).
+- Entornos `idyompy` y `surprisal`; repo git local.
+- Preprocesado del EEG (`src/preprocess.py`).
+
+## Bloque A — EEG y TRF base (≈ 9–13 h)
+| # | Tarea | Horas | Depende de |
+|---|---|---|---|
+| A1 | Preprocesar los 20 sujetos y revisar canales interpolados | 0,5 | — |
+| A2 | Alinear MIDI ↔ onsets de `dataStim.mat` (desfase por pieza) ⚠️ `audio2` no encaja | 2–4 | — |
+| A3 | Módulo TRF: ridge con retardos 0–350 ms, λ elegido dentro del entrenamiento, validación dejando fuera piezas enteras; test con datos simulados | 3–4 | — |
+| A4 | TRF base: onsets; envolvente + derivada; nivel de azar por permutación | 2–3 | A1, A3 |
+| A5 | Figuras: r por sujeto, topografía, pesos del TRF | 1,5 | A4 |
+
+## Bloque B — Surprisal con IDyOMpy (≈ 8–11 h, +4–8 h si se compara con Lisp)
+| # | Tarea | Horas | Depende de |
+|---|---|---|---|
+| B1 | IDyOMpy sobre las MIDI de Dryad: `largeWestern`, `largeWestern_wt_bach`, `-m` 20 vs. mayor ⚠️ tiempo de cálculo desconocido | 2–3 | — |
+| B2 | Surprisal/entropía por nota → vectores a 64 Hz alineados con el EEG | 2 | A2, B1 |
+| B3 | TRF onsets vs. onsets + surprisal; estadística entre sujetos | 3 | A4, B2 |
+| B4 | Comparar con el efecto publicado; resultado de la pregunta 1 | 1–2 | B3 |
+| B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
+
+## Bloque C — Modelo neuronal pequeño (≈ 9–13 h)
+| # | Tarea | Horas | Depende de |
+|---|---|---|---|
+| C1 | Instalar PyTorch (≈ 1 GB) y convertir el corpus a secuencias (altura, intervalo temporal) | 2–3 | — |
+| C2 | LSTM o transformer pequeño; validación por piezas; comparar su predicción de notas con IDyOMpy | 4–6 | C1 |
+| C3 | Surprisal del modelo → TRF; comparar con IDyOMpy (pregunta 2) | 2–3 | B3, C2 |
+
+## Bloque D — Extensión flamenca: enculturación simulada (≈ 8–12 h)
+*No es evidencia en humanos: no hay EEG de oyentes flamencos.*
+| # | Tarea | Horas | Depende de |
+|---|---|---|---|
+| D1 | TONAS y cante100: qué anotaciones traen, licencias, descarga ⚠️ sin verificar | 2–3 | — |
+| D2 | Pasar a secuencias de notas comparables ⚠️ microtonalidad y ritmo libre del cante | 3–5 | D1 |
+| D3 | Entrenar IDyOMpy y el modelo neuronal con flamenco; comparar el surprisal sobre Bach | 3–4 | B1, C2, D2 |
+
+## Bloque E — Comunicación (≈ 10–14 h)
+| # | Tarea | Horas | Depende de |
+|---|---|---|---|
+| E1 | README tipo mini-paper (métodos, resultados, limitaciones) | 4–6 | B4, C3 |
+| E2 | Diapositivas | 4–6 | E1 |
+| E3 | Ensayo y ajustes | 2 | E2 |
+
+## Totales
+- **Núcleo (A + B sin B5 + C + E):** ≈ 36–51 h.
+- **Con la extensión flamenca (D):** ≈ 44–63 h. Es lo mismo que el presupuesto (6 semanas × 10 h = 60 h), sin margen.
+- **Si hay que recortar:** primero B5; después, reducir D a solo IDyOMpy (sin el modelo neuronal).
+
+## Orden propuesto
+A → B → C → D → E. A2 y A3 se pueden hacer en paralelo, igual que B1 y A3.
+Un ritmo intensivo (varios días seguidos) lo acorta mucho en tiempo de calendario,
+pero el riesgo está en las tareas ⚠️, no en las horas.
