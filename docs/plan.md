@@ -1,6 +1,6 @@
 # Plan de trabajo
 
-Las horas son **estimaciones** de horas de trabajo, no medidas.
+Las horas son **estimaciones**, no medidas.
 Las tareas con ⚠️ tienen riesgo de alargarse; el motivo está al lado.
 Fecha de la charla: **por confirmar**.
 
