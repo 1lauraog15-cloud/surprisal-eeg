@@ -21,5 +21,5 @@
 3. "*speech envelope*" es texto heredado de una plantilla: aquí es la envolvente del audio musical.
 4. Las valoraciones de familiaridad están marcadas como "(TODO)": **no vienen** en el dataset.
 5. El nombre de la variable con el orden de presentación no aparece en el README, y en `dataStim.mat` no está: hay que buscarla en `dataSubN.mat`.
-7. 2 de las 10 MIDI de IDyOMpy (`audio2`, `audio9`) son distintas de las de Dryad. Ver `decisiones.md`, D2.
 6. Los datos intracraneales (ECoG) del artículo **no** forman parte de este dataset.
+7. 2 de las 10 MIDI de IDyOMpy (`audio2`, `audio9`) son distintas de las de Dryad. Ver `decisiones.md`, D2.
