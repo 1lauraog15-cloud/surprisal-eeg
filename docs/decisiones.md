@@ -65,3 +65,21 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 
 **Decisión:** para los regresores de surprisal se usan **todas** las notas de la MIDI, colocadas con el ajuste lineal (IDyOMpy necesita la secuencia completa como contexto). La columna `matched` de `data/derived/notes/audioK.csv` marca las 7 notas dudosas.
 **Queda resuelto** el pendiente de D2 sobre `audio2`: con el desfase correcto encaja igual que las demás piezas.
+
+## D4 — Cómo se ejecuta IDyOMpy: MIDI sin solapes, un viewpoint cada vez y un parche (2026-10-05)
+
+**1. MIDI sin solapes (`src/make_mono_midi.py` → `data/derived/midi_mono/`).** IDyOMpy descarta **en silencio** cualquier MIDI en la que una nota termine después de que empiece la siguiente (`myMidi.getRepresentationFromNotes` lanza un error que `data.parse` cuenta como "archivo saltado"). Con las MIDI de Dryad pasaba en `audio2` (2 solapes de 1 tick) y `audio9` (3 solapes de 59 ticks): son ligados, no acordes. Probablemente por eso las versiones de `IDyOMpy/stimuli/eLife/` de esas dos piezas están editadas (y cambian notas, ver D2).
+**Solución:** adelantar el final de la nota que se solapa hasta el inicio de la siguiente. **Comprobado:** IDyOMpy lee las 10 piezas, con alturas, intervalos entre inicios y silencio inicial idénticos a los de las MIDI originales.
+
+**2. Un viewpoint cada vez.** Con `-v pitch,length`, IDyOMpy **multiplica** las probabilidades de altura e intervalo y devuelve un único IC por nota. Di Liberto et al. (2020) usan 4 rasgos separados (sorpresa y entropía de altura y de momento de inicio). Por eso se ejecuta por separado con `-v pitch` y `-v length` (`src/run_idyompy.sh`). En IDyOMpy, `length` es el **intervalo entre el inicio de una nota y el de la siguiente** (en 1/24 de pulso), y su probabilidad se asigna a la nota en la que ese intervalo se completa.
+
+**3. Parche local a IDyOMpy (`patches/idyompy_reset_p2.patch`).** En `idyom.getLikelihoodfromFileSimplifiedEntropies`, la variable `p2` (probabilidad del modelo de corto plazo) no se reinicia en cada nota:
+- con `-v length` el programa se rompe en la primera nota (`UnboundLocalError`);
+- con `-v pitch,length` no se rompe, pero la primera nota del ritmo usa un `p2` sobrante de la altura.
+
+El parche añade una línea (`p2, e2 = None, None` al principio de cada nota): sin contexto, se usa solo el modelo de largo plazo. Con `-v pitch` el resultado no cambia (comprobado: ver más abajo). Hay que aplicarlo tras clonar IDyOMpy: `cd IDyOMpy && git apply ../patches/idyompy_reset_p2.patch`.
+
+**4. Otras diferencias con IDyOM Lisp (no las cambiamos, pero hay que contarlas):**
+- Al entrenar, IDyOMpy **aumenta los datos**: transpone cada melodía de −6 a +5 semitonos y añade versiones al doble/mitad de velocidad (`data.augmentData`).
+- Si un contexto no se ha visto nunca, usa p = 1/30 y entropía = 4,9 bits (valores fijos en el código).
+- Encuentra 6 melodías duplicadas en `largeWestern` y las ignora.
