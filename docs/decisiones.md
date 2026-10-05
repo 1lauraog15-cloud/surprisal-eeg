@@ -91,3 +91,16 @@ IDyOMpy no reserva probabilidad para símbolos que no aparecen en el entrenamien
 - intervalo entre inicios: `audio1` nota 295 (un intervalo que no aparece en el corpus).
 
 **Decisión (para B2):** recortar el IC de esas notas al máximo del resto de notas de esa ejecución (unos 10–14 bits). Si no, un solo valor de 52 bits dominaría la escala del regresor. IDyOM Lisp no tiene este problema, porque su método (PPM) reserva probabilidad para lo no visto. Es otra diferencia entre implementaciones.
+
+## D6 — Exclusiones: ninguna; el sujeto 2 como comprobación (2026-10-05)
+
+**El sujeto 2** es el único cuyo TRF base no supera el azar (A4: r = 0,003–0,007; p = 0,06–0,26 según el modelo). Di Liberto et al. (2020) también tienen un sujeto sin seguimiento significativo, pero es el **S20**, no el S2 (no sé si su numeración coincide con la de los archivos).
+
+Comprobaciones hechas:
+- **Mastoides** (`src/qc_mastoids.py`, `results/qc_mastoids.csv`): las del sujeto 2 son normales (amplitud 1,11 y 1,14 × la del cuero cabelludo; correlación entre ellas 0,73; ningún trial marcado). En los 20 sujetos van de 1,0 a 1,6 × y de 0,60 a 0,91.
+- **TRF con retardos de −1 a +1 s:** en los sujetos 1 y 16 la potencia del TRF se concentra en 170–220 ms (proporción de potencia fuera/dentro de 0–350 ms: 0,23–0,25). En el sujeto 2 el TRF es casi plano (proporción 0,69) y su máximo cae en retardos negativos (−46 a −78 ms), lo que es fisiológicamente imposible.
+- **Sin resolver:** puede ser un sujeto con muy poco seguimiento o un problema de sincronización del EEG que varía entre trials. **No verificado.**
+
+**Decisión:** el análisis principal usa **los 20 sujetos** (sin exclusiones a posteriori). Se dará también el resultado **sin el sujeto 2** como comprobación. Las comparaciones de B3 son dentro de cada sujeto, así que un sujeto sin señal añade ruido pero no sesgo.
+
+**Mastoides dudosas:** 7 de 600 trials (sujetos 4 ×3, 11, 13, 14, 20) tienen correlación entre mastoides < 0,5 o amplitud > 3 ×. Se mantienen: son pocos y ninguno es extremo.
