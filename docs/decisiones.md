@@ -53,3 +53,15 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 **Pendiente (Semana 1):**
 - `audio2`: averiguar por qué no encaja (¿deriva de tempo? ¿los 17 pistas con `smpte_offset` y cambios de tempo?).
 - Entre el tiempo 0 de cada MIDI y el inicio del estímulo hay un desfase distinto en cada pieza: unos −0,16 s en `audio1`, −0,91 s en `audio2` y −2,23 s en `audio9` (medido con los onsets). Para alinear con el EEG hay que estimarlo pieza a pieza o usar directamente los vectores de onsets de `dataStim.mat`.
+
+## D3 — Alineamiento MIDI ↔ estímulo (2026-10-05)
+
+`src/align_midi.py` empareja las alturas de cada MIDI con la lista de notas del experimento (`stim.data{3,·}`: la altura MIDI en la muestra de inicio, a 64 Hz). Después ajusta `t_estímulo = a·t_midi + b`. Resultados en `results/midi_alignment.csv`:
+
+- **Tempo:** a = 1,0000 en 9 piezas y 0,9998 en `audio4`. No hay cambio de tempo.
+- **Desfase:** b va de −0,004 s (`audio3`, `audio6`) a −2,73 s (`audio8`). En `audio2` es −1,50 s; la estimación anterior (−0,91 s, en D2) era un error de mi método aproximado.
+- **Error del ajuste:** mediana de 0–4 ms (menos de una muestra a 64 Hz, que dura 15,6 ms). El máximo es de 31 ms, en 2 notas de `audio7`.
+- **Notas sin pareja:** 7 de 7.837. `audio2`: 4, en una frase repetida (segundos ~16,5 y ~56,1 del estímulo), donde la MIDI tiene si→la y el experimento una sola nota, si. `audio5`: la primera nota. `audio7`: 2 notas atípicas.
+
+**Decisión:** para los regresores de surprisal se usan **todas** las notas de la MIDI, colocadas con el ajuste lineal (IDyOMpy necesita la secuencia completa como contexto). La columna `matched` de `data/derived/notes/audioK.csv` marca las 7 notas dudosas.
+**Queda resuelto** el pendiente de D2 sobre `audio2`: con el desfase correcto encaja igual que las demás piezas.
