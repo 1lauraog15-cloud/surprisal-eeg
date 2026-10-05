@@ -24,8 +24,8 @@ Fecha de la charla: **por confirmar**.
 |---|---|---|---|
 | B1 | ✓ IDyOMpy (`src/run_idyompy.sh`): 2 corpus × {pitch, length}, `-m 20`; 1,5–3 min por ejecución; 1 IC y 1 entropía por nota (D4, D5). Pendiente: `-m` mayor | 2–3 | — |
 | B2 | ✓ Surprisal/entropía por nota → impulsos a 64 Hz pegados a los onsets del experimento (D7) | 2 | A2, B1 |
-| B3 | TRF onsets vs. onsets + surprisal; estadística entre sujetos | 3 | A4, B2 |
-| B4 | Comparar con el efecto publicado; resultado de la pregunta 1 | 1–2 | B3 |
+| B3 | ✓ TRF AO vs. AO+M con 100 permutaciones (`src/run_trf_surprisal.py`): ΔR ≈ 0 (p = 0,35), pero real > barajado (p = 0,01); altura +, inicio − (D8) | 3 | A4, B2 |
+| B4 | ✓ Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`): d = 1,64 como el artículo, pero explicado por los onsets; la validación por trial infla (D8). Pendiente: figuras | 1–2 | B3 |
 | B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
 
 ## Bloque C — Modelo neuronal pequeño (≈ 9–13 h)

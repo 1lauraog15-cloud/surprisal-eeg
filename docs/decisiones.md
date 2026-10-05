@@ -119,3 +119,35 @@ Comprobaciones hechas:
 - **Secundarias:** O vs O+M (la pregunta 1 tal como está escrita: frente a los onsets solos); AO+Mp y AO+Mo (solo altura o solo inicio); AO+M con el corpus sin corales; la principal sin el sujeto 2 (D6). Wilcoxon unilateral (ΔR > 0) entre sujetos.
 - **Limitación conocida:** un solo λ para todos los rasgos (como el mTRF Toolbox del artículo). Con rasgos de distinta utilidad, una regularización por bloques (*banded ridge*) podría favorecer al modelo grande. No se usa en el análisis principal.
 - **Prueba con el sujeto 1:** AO de B3 reproduce exactamente la r de A4 (0,10561).
+
+## D8 — Resultados de B3/B4: pregunta 1 (2026-10-05)
+
+Medida: ΔR = diferencia de r (media de 64 canales y de las piezas o trials de test). d = d_z (media/DT de las diferencias entre sujetos). n = 20.
+
+**Comparación principal (fijada en D7): AO → AO+M, validación por piezas.**
+- ΔR medio +0,0002 (mediana +0,0000); mejora en 10/20; Wilcoxon p = 0,35; d = 0,10. **El surprisal no mejora la predicción de forma neta.**
+- **Control con valores barajados:** AO+M real supera a AO+M barajado (ΔR medio +0,0023; d = 1,05; Wilcoxon p = 2·10⁻⁴; 16/20). p de grupo por permutación = 0,010, el mínimo posible con 100 permutaciones. Por sujeto: 14/20 con p ≤ 0,05. Añadir 4 rasgos barajados **cuesta** −0,0021 de r (un solo λ para todos los rasgos). **Los valores sí contienen información, pero no compensan su coste.**
+- **Por partes:** solo altura (AO+Mp): +0,0008, 12/20, p = 0,012, d = 0,60. Solo inicio (AO+Mo): −0,0008, 4/20, p = 1,0, d = −0,55. El ritmo de estas piezas es casi constante (mediana de S_o = 0,17 bits), así que la sorpresa de inicio añade sobre todo ruido.
+- **Frente a solo onsets (O → O+M):** +0,0016, 13/20, p = 0,045, d = 0,37. Nominal; no sobrevive a una corrección por las 4 comparaciones secundarias.
+- **Sensibilidad:** sin corales en el entrenamiento, igual (+0,0001; 11/20; p = 0,34). Sin el sujeto 2, igual. Topografía de la ganancia: máxima en T8, C1, C6, FC2, C3; pérdidas en AF7, Fp1, Fpz (zona de artefactos oculares).
+
+**Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`, `results/b3_cv_scheme.csv`):**
+
+| Comparación | Validación por trial (artículo) | Validación por pieza (nuestra) |
+|---|---|---|
+| A → A+M (comparación del artículo) | +0,0050; 19/20; d = **1,64** | +0,0036; 18/20; d = 1,23 |
+| A → A+O (solo onsets, sin surprisal) | +0,0060; 20/20; d = 2,27 | +0,0050; 19/20; d = 2,02 |
+| A+O → A+O+M | +0,0009; 13/20; p = 0,02; d = 0,60 | +0,0000; 10/20; p = 0,35; d = 0,10 |
+| A+O → A+M (M en lugar de onsets) | −0,0002; 10/20; d = −0,09 | −0,0008; 8/20; d = −0,33 |
+
+(medianas de ΔR; sujetos con ΔR > 0)
+
+**Lectura:**
+1. **Con el diseño del artículo reproducimos su efecto:** d = 1,64, el mismo valor que publican (r_AM > r_A, d = 1,64).
+2. **Ese efecto se explica casi entero por el momento de las notas.** Los rasgos M son impulsos en cada nota, y la línea base A del artículo no tiene onsets. Un simple regresor de onsets da una mejora mayor que M, y M no mejora a un modelo que ya tiene onsets.
+3. **La validación por trial infla los efectos del surprisal** (A+O → A+O+M: d = 0,10 por pieza frente a 0,60 por trial). La diferencia de r entre las dos validaciones crece con los regresores por nota (medianas: A +0,0009, A+O +0,0016, A+M +0,0024, A+O+M +0,0026). Es compatible con que las otras repeticiones de la misma pieza, con el mismo estímulo, en el entrenamiento ayuden más a los modelos con información por nota.
+4. **Encaja con Kern et al. (2022, eLife 11:e80935):** incluyen onsets en la línea base, replican en este mismo EEG de Di Liberto, encuentran efectos de sorpresa pequeños (Δr ≈ 0,004 en su MEG) y que añadir la incertidumbre empeora la predicción. El mejor ajuste neural usa un contexto corto (5–10 notas). Leído en el texto completo (Europe PMC, PMC9836393). Sus números exactos del EEG están en su Figura 4, que **no he verificado**.
+
+**Respuesta a la pregunta 1 (provisional):** con una línea base que incluye los onsets y validación por piezas, el surprisal de IDyOMpy **no mejora de forma neta** la predicción del EEG. Sus valores, sobre todo los de altura, contienen información detectable frente a valores barajados, pero el efecto es pequeño.
+
+**Limitaciones:** IDyOMpy ≠ IDyOM Lisp (D4, D5); `-m 20`; un solo λ para todos los rasgos; medida promediada en 64 canales; 100 permutaciones (p mínimo 0,0099).
