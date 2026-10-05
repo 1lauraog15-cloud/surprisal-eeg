@@ -104,3 +104,18 @@ Comprobaciones hechas:
 **Decisión:** el análisis principal usa **los 20 sujetos** (sin exclusiones a posteriori). Se dará también el resultado **sin el sujeto 2** como comprobación. Las comparaciones de B3 son dentro de cada sujeto, así que un sujeto sin señal añade ruido pero no sesgo.
 
 **Mastoides dudosas:** 7 de 600 trials (sujetos 4 ×3, 11, 13, 14, 20) tienen correlación entre mastoides < 0,5 o amplitud > 3 ×. Se mantienen: son pocos y ninguno es extremo.
+
+## D7 — Regresores de surprisal (B2) y diseño de la comparación (B3), fijados antes de ver los resultados (2026-10-05)
+
+**Regresores (B2, `src/features.py`):** 4 trenes de impulsos a 64 Hz, como los rasgos M de Di Liberto et al. (2020): S_p y H_p (sorpresa y entropía de la altura), S_o y H_o (sorpresa y entropía del momento de inicio). Cada impulso va en la muestra de la nota y su altura es el valor de IDyOMpy (`largeWestern`, `-m 20`).
+- **Tiempo:** la muestra del ajuste lineal (D3) se pega al onset más cercano de `dataStim.mat` si está a ≤ 1 muestra. Así 7.812 de 7.839 notas coinciden exactamente con el regresor de onsets y las 27 restantes conservan la muestra del ajuste. No hay dos notas en la misma muestra. Motivo: si los impulsos melódicos estuvieran desplazados respecto a los onsets, podrían mejorar la predicción solo por corregir ese desfase.
+- **Escala:** cada rasgo se divide por su desviación típica global. Las notas con p = 0 se recortan (D5: 2 de altura, 1 de inicio). La primera nota de cada pieza tiene S_o = H_o = 0 (todavía no hay intervalo).
+- **Descripción por nota:** S_p media 2,89 bits (DT 2,06); H_p 1,92; S_o 0,50 (mediana 0,17: el ritmo es casi siempre predecible); H_o 0,49. Correlaciones: S_p–H_p 0,62, S_o–H_o 0,42, entre altura e inicio ≤ 0,26.
+- **Sensibilidad al corpus (D1):** con y sin corales de Bach, los valores por nota correlacionan r ≥ 0,995. Se espera que el análisis de sensibilidad dé prácticamente lo mismo.
+
+**Diseño de B3 (`src/run_trf_surprisal.py`):**
+- **Comparación principal:** AO (envolvente + derivada + onsets) frente a AO+M (AO + las 4 medidas melódicas). Medida: ΔR = diferencia de r, media de 64 canales y de las 10 piezas de test. Validación anidada dejando fuera piezas, igual que en A4.
+- **Control por permutación:** 100 versiones de AO+M con los valores melódicos **barajados entre las notas de cada pieza** (las 4 medidas juntas; los tiempos no cambian), las mismas en todos los sujetos. Separa "los valores del surprisal importan" de "tener más impulsos por nota ayuda". p de grupo = (1 + nº de permutaciones con ΔR medio ≥ real) / 101.
+- **Secundarias:** O vs O+M (la pregunta 1 tal como está escrita: frente a los onsets solos); AO+Mp y AO+Mo (solo altura o solo inicio); AO+M con el corpus sin corales; la principal sin el sujeto 2 (D6). Wilcoxon unilateral (ΔR > 0) entre sujetos.
+- **Limitación conocida:** un solo λ para todos los rasgos (como el mTRF Toolbox del artículo). Con rasgos de distinta utilidad, una regularización por bloques (*banded ridge*) podría favorecer al modelo grande. No se usa en el análisis principal.
+- **Prueba con el sujeto 1:** AO de B3 reproduce exactamente la r de A4 (0,10561).

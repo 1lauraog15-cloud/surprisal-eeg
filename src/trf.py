@@ -61,6 +61,21 @@ class Stats:
         return cls(*zip(*s), groups)
 
 
+def stats_by_piece(stims_by_piece, eegs, trial_piece, lags):
+    """Como Stats.from_data, pero el estímulo con retardos y su X'X se calculan una vez por
+    pieza: todas las repeticiones (y todos los sujetos) comparten el mismo estímulo."""
+    Xc = [x - x.mean(0) for x in (lag_matrix(s, lags) for s in stims_by_piece)]
+    XtX_p = [x.T @ x for x in Xc]
+    XtX, XtY, yy = [], [], []
+    for y, p in zip(eegs, trial_piece):
+        assert len(y) == len(Xc[p]), "el EEG y el estímulo deben tener la misma longitud"
+        yc = y - y.mean(0)
+        XtX.append(XtX_p[p])
+        XtY.append(Xc[p].T @ yc)
+        yy.append((yc ** 2).sum(0))
+    return Stats(XtX, XtY, yy, trial_piece)
+
+
 def ridge_weights(XtX, XtY, lambdas):
     """Pesos [λ, P, C] con una sola descomposición. λ se escala por la media de diag(X'X)."""
     s, V = np.linalg.eigh(XtX)

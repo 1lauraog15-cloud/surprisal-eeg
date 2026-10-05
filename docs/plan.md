@@ -23,7 +23,7 @@ Fecha de la charla: **por confirmar**.
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
 | B1 | ✓ IDyOMpy (`src/run_idyompy.sh`): 2 corpus × {pitch, length}, `-m 20`; 1,5–3 min por ejecución; 1 IC y 1 entropía por nota (D4, D5). Pendiente: `-m` mayor | 2–3 | — |
-| B2 | Surprisal/entropía por nota → vectores a 64 Hz alineados con el EEG | 2 | A2, B1 |
+| B2 | ✓ Surprisal/entropía por nota → impulsos a 64 Hz pegados a los onsets del experimento (D7) | 2 | A2, B1 |
 | B3 | TRF onsets vs. onsets + surprisal; estadística entre sujetos | 3 | A4, B2 |
 | B4 | Comparar con el efecto publicado; resultado de la pregunta 1 | 1–2 | B3 |
 | B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
