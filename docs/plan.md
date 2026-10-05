@@ -17,7 +17,7 @@ Fecha de la charla: **por confirmar**.
 | A2 | ✓ Alinear MIDI ↔ notas de `dataStim.mat`: 7.832 de 7.839 notas emparejadas, error < 1 muestra (D3) | 2–4 | — |
 | A3 | ✓ Módulo TRF (`src/trf.py`) + pruebas simuladas (`tests/test_trf.py`): recupera el kernel (r = 0,998) y da r ≈ 0 con ruido. Prueba en sub01 (onsets): r = 0,09, máximo fronto-central | 3–4 | — |
 | A4 | ✓ TRF base (`src/run_trf_baseline.py`, 100 permutaciones): mediana r = 0,073 onsets, 0,077 envolvente, 0,082 ambos; 19/20 sujetos > azar (sub02 no) | 2–3 | A1, A3 |
-| A5 | Figuras: r por sujeto, topografía, pesos del TRF | 1,5 | A4 |
+| A5 | ✓ Figuras (`notebooks/a5_figuras.ipynb` → `results/figures/`): r por sujeto, diferencias, topografías, TRF de onsets | 1,5 | A4 |
 
 ## Bloque B — Surprisal con IDyOMpy (≈ 8–11 h, +4–8 h si se compara con Lisp)
 | # | Tarea | Horas | Depende de |
