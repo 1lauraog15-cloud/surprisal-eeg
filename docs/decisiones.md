@@ -1,6 +1,6 @@
 # Registro de decisiones
 
-## D1 — Corpus de entrenamiento de IDyOMpy para las melodías de Bach (2026-10-05)
+## D1 — Corpus de entrenamiento de IDyOMpy para las melodías de Bach
 
 ### Decisión
 - **Corpus principal (modelo de largo plazo, LTM):** `IDyOMpy/dataset/largeWestern/` (953 melodías).
@@ -39,7 +39,7 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 - `pretty_midi` avisa de que hay eventos de tempo en pistas que no son la primera, así que los tiempos que calcula podrían estar mal. Para alinear con el EEG usaré los vectores de onsets de `dataStim.mat`, que ya están a 64 Hz, y los compararé con lo que salga de las MIDI.
 
 
-## D2 — Qué MIDI usar como estímulos: las de Dryad (2026-10-05)
+## D2 — Qué MIDI usar como estímulos: las de Dryad
 
 `src/prepare_data.py` compara las MIDI de Dryad con las que trae IDyOMpy. Resultado: 8 son idénticas y **2 no**.
 
@@ -54,7 +54,7 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 - `audio2`: averiguar por qué no encaja (¿deriva de tempo? ¿los 17 pistas con `smpte_offset` y cambios de tempo?).
 - Entre el tiempo 0 de cada MIDI y el inicio del estímulo hay un desfase distinto en cada pieza: unos −0,16 s en `audio1`, −0,91 s en `audio2` y −2,23 s en `audio9` (medido con los onsets). Para alinear con el EEG hay que estimarlo pieza a pieza o usar directamente los vectores de onsets de `dataStim.mat`.
 
-## D3 — Alineamiento MIDI ↔ estímulo (2026-10-05)
+## D3 — Alineamiento MIDI ↔ estímulo
 
 `src/align_midi.py` empareja las alturas de cada MIDI con la lista de notas del experimento (`stim.data{3,·}`: la altura MIDI en la muestra de inicio, a 64 Hz). Después ajusta `t_estímulo = a·t_midi + b`. Resultados en `results/midi_alignment.csv`:
 
@@ -66,7 +66,7 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 **Decisión:** para los regresores de surprisal se usan **todas** las notas de la MIDI, colocadas con el ajuste lineal (IDyOMpy necesita la secuencia completa como contexto). La columna `matched` de `data/derived/notes/audioK.csv` marca las 7 notas dudosas.
 **Queda resuelto** el pendiente de D2 sobre `audio2`: con el desfase correcto encaja igual que las demás piezas.
 
-## D4 — Cómo se ejecuta IDyOMpy: MIDI sin solapes, un viewpoint cada vez y un parche (2026-10-05)
+## D4 — Cómo se ejecuta IDyOMpy: MIDI sin solapes, un viewpoint cada vez y un parche
 
 **1. MIDI sin solapes (`src/make_mono_midi.py` → `data/derived/midi_mono/`).** IDyOMpy descarta **en silencio** cualquier MIDI en la que una nota termine después de que empiece la siguiente (`myMidi.getRepresentationFromNotes` lanza un error que `data.parse` cuenta como "archivo saltado"). Con las MIDI de Dryad pasaba en `audio2` (2 solapes de 1 tick) y `audio9` (3 solapes de 59 ticks): son ligados, no acordes. Probablemente por eso las versiones de `IDyOMpy/stimuli/eLife/` de esas dos piezas están editadas (y cambian notas, ver D2).
 **Solución:** adelantar el final de la nota que se solapa hasta el inicio de la siguiente. **Comprobado:** IDyOMpy lee las 10 piezas, con alturas, intervalos entre inicios y silencio inicial idénticos a los de las MIDI originales.
@@ -84,7 +84,7 @@ El parche añade una línea (`p2, e2 = None, None` al principio de cada nota): s
 - Si un contexto no se ha visto nunca, usa p = 1/30 y entropía = 4,9 bits (valores fijos en el código).
 - Encuentra 6 melodías duplicadas en `largeWestern` y las ignora.
 
-## D5 — Notas con probabilidad cero en IDyOMpy (2026-10-05)
+## D5 — Notas con probabilidad cero en IDyOMpy
 
 IDyOMpy no reserva probabilidad para símbolos que no aparecen en el entrenamiento: les asigna p = 0, y el IC sale ≈ 52 bits (−log2 del épsilon numérico). En B1 pasa en **3 de 7.839 notas** (igual con los dos corpus):
 - altura: `audio1` nota 1021 (MIDI 93) y `audio3` nota 280 (MIDI 92). El corpus `largeWestern` va de 47 a 86, es decir, de 41 a 91 con la transposición de ±6 del aumento de datos;
@@ -92,7 +92,7 @@ IDyOMpy no reserva probabilidad para símbolos que no aparecen en el entrenamien
 
 **Decisión (para B2):** recortar el IC de esas notas al máximo del resto de notas de esa ejecución (unos 10–14 bits). Si no, un solo valor de 52 bits dominaría la escala del regresor. IDyOM Lisp no tiene este problema, porque su método (PPM) reserva probabilidad para lo no visto. Es otra diferencia entre implementaciones.
 
-## D6 — Exclusiones: ninguna; el sujeto 2 como comprobación (2026-10-05)
+## D6 — Exclusiones: ninguna; el sujeto 2 como comprobación
 
 **El sujeto 2** es el único cuyo TRF base no supera el azar (A4: r = 0,003–0,007; p = 0,06–0,26 según el modelo). Di Liberto et al. (2020) también tienen un sujeto sin seguimiento significativo, pero es el **S20**, no el S2 (no sé si su numeración coincide con la de los archivos).
 
@@ -105,7 +105,7 @@ Comprobaciones hechas:
 
 **Mastoides dudosas:** 7 de 600 trials (sujetos 4 ×3, 11, 13, 14, 20) tienen correlación entre mastoides < 0,5 o amplitud > 3 ×. Se mantienen: son pocos y ninguno es extremo.
 
-## D7 — Regresores de surprisal (B2) y diseño de la comparación (B3), fijados antes de ver los resultados (2026-10-05)
+## D7 — Regresores de surprisal (B2) y diseño de la comparación (B3), fijados antes de ver los resultados
 
 **Regresores (B2, `src/features.py`):** 4 trenes de impulsos a 64 Hz, como los rasgos M de Di Liberto et al. (2020): S_p y H_p (sorpresa y entropía de la altura), S_o y H_o (sorpresa y entropía del momento de inicio). Cada impulso va en la muestra de la nota y su altura es el valor de IDyOMpy (`largeWestern`, `-m 20`).
 - **Tiempo:** la muestra del ajuste lineal (D3) se pega al onset más cercano de `dataStim.mat` si está a ≤ 1 muestra. Así 7.812 de 7.839 notas coinciden exactamente con el regresor de onsets y las 27 restantes conservan la muestra del ajuste. No hay dos notas en la misma muestra. Motivo: si los impulsos melódicos estuvieran desplazados respecto a los onsets, podrían mejorar la predicción solo por corregir ese desfase.
@@ -120,7 +120,7 @@ Comprobaciones hechas:
 - **Limitación conocida:** un solo λ para todos los rasgos (como el mTRF Toolbox del artículo). Con rasgos de distinta utilidad, una regularización por bloques (*banded ridge*) podría favorecer al modelo grande. No se usa en el análisis principal.
 - **Prueba con el sujeto 1:** AO de B3 reproduce exactamente la r de A4 (0,10561).
 
-## D8 — Resultados de B3/B4: pregunta 1 (2026-10-05)
+## D8 — Resultados de B3/B4: pregunta 1
 
 Medida: ΔR = diferencia de r (media de 64 canales y de las piezas o trials de test). d = d_z (media/DT de las diferencias entre sujetos). n = 20.
 
