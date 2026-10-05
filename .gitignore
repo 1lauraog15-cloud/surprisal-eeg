@@ -1,0 +1,11 @@
+# Datos: no se suben a git (pesan ~6 GB; están en Dryad, doi:10.5061/dryad.g1jwstqmh)
+data/
+
+# IDyOMpy es un repo aparte (GPL-3.0); lo usamos como herramienta externa
+IDyOMpy/
+
+# Python / Jupyter / macOS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
