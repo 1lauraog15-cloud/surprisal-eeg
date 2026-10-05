@@ -13,7 +13,7 @@ Fecha de la charla: **por confirmar**.
 ## Bloque A — EEG y TRF base (≈ 9–13 h)
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
-| A1 | Preprocesar los 20 sujetos y revisar canales interpolados | 0,5 | — |
+| A1 | ✓ Preprocesar los 20 sujetos (0–1 canales interpolados por trial de media; `Iz` el más frecuente). Pendiente: revisar las mastoides | 0,5 | — |
 | A2 | Alinear MIDI ↔ onsets de `dataStim.mat` (desfase por pieza) ⚠️ `audio2` no encaja | 2–4 | — |
 | A3 | Módulo TRF: ridge con retardos 0–350 ms, λ elegido dentro del entrenamiento, validación dejando fuera piezas enteras; test con datos simulados | 3–4 | — |
 | A4 | TRF base: onsets; envolvente + derivada; nivel de azar por permutación | 2–3 | A1, A3 |
