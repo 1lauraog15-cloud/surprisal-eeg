@@ -83,3 +83,11 @@ El parche añade una línea (`p2, e2 = None, None` al principio de cada nota): s
 - Al entrenar, IDyOMpy **aumenta los datos**: transpone cada melodía de −6 a +5 semitonos y añade versiones al doble/mitad de velocidad (`data.augmentData`).
 - Si un contexto no se ha visto nunca, usa p = 1/30 y entropía = 4,9 bits (valores fijos en el código).
 - Encuentra 6 melodías duplicadas en `largeWestern` y las ignora.
+
+## D5 — Notas con probabilidad cero en IDyOMpy (2026-10-05)
+
+IDyOMpy no reserva probabilidad para símbolos que no aparecen en el entrenamiento: les asigna p = 0, y el IC sale ≈ 52 bits (−log2 del épsilon numérico). En B1 pasa en **3 de 7.839 notas** (igual con los dos corpus):
+- altura: `audio1` nota 1021 (MIDI 93) y `audio3` nota 280 (MIDI 92). El corpus `largeWestern` va de 47 a 86, es decir, de 41 a 91 con la transposición de ±6 del aumento de datos;
+- intervalo entre inicios: `audio1` nota 295 (un intervalo que no aparece en el corpus).
+
+**Decisión (para B2):** recortar el IC de esas notas al máximo del resto de notas de esa ejecución (unos 10–14 bits). Si no, un solo valor de 52 bits dominaría la escala del regresor. IDyOM Lisp no tiene este problema, porque su método (PPM) reserva probabilidad para lo no visto. Es otra diferencia entre implementaciones.

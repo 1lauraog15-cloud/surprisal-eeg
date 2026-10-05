@@ -16,13 +16,13 @@ Fecha de la charla: **por confirmar**.
 | A1 | ✓ Preprocesar los 20 sujetos (0–1 canales interpolados por trial de media; `Iz` el más frecuente). Pendiente: revisar las mastoides | 0,5 | — |
 | A2 | ✓ Alinear MIDI ↔ notas de `dataStim.mat`: 7.832 de 7.839 notas emparejadas, error < 1 muestra (D3) | 2–4 | — |
 | A3 | ✓ Módulo TRF (`src/trf.py`) + pruebas simuladas (`tests/test_trf.py`): recupera el kernel (r = 0,998) y da r ≈ 0 con ruido. Prueba en sub01 (onsets): r = 0,09, máximo fronto-central | 3–4 | — |
-| A4 | TRF base: onsets; envolvente + derivada; nivel de azar por permutación | 2–3 | A1, A3 |
+| A4 | ✓ TRF base (`src/run_trf_baseline.py`, 100 permutaciones): mediana r = 0,073 onsets, 0,077 envolvente, 0,082 ambos; 19/20 sujetos > azar (sub02 no) | 2–3 | A1, A3 |
 | A5 | Figuras: r por sujeto, topografía, pesos del TRF | 1,5 | A4 |
 
 ## Bloque B — Surprisal con IDyOMpy (≈ 8–11 h, +4–8 h si se compara con Lisp)
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
-| B1 | IDyOMpy sobre las MIDI de Dryad: `largeWestern`, `largeWestern_wt_bach`, `-m` 20 vs. mayor ⚠️ tiempo de cálculo desconocido | 2–3 | — |
+| B1 | ✓ IDyOMpy (`src/run_idyompy.sh`): 2 corpus × {pitch, length}, `-m 20`; 1,5–3 min por ejecución; 1 IC y 1 entropía por nota (D4, D5). Pendiente: `-m` mayor | 2–3 | — |
 | B2 | Surprisal/entropía por nota → vectores a 64 Hz alineados con el EEG | 2 | A2, B1 |
 | B3 | TRF onsets vs. onsets + surprisal; estadística entre sujetos | 3 | A4, B2 |
 | B4 | Comparar con el efecto publicado; resultado de la pregunta 1 | 1–2 | B3 |
