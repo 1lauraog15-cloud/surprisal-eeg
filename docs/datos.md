@@ -17,8 +17,9 @@
 
 ## Discrepancias y lagunas (resolver al abrir los .mat)
 1. **Versión:** el README del archivo dice *Version 1.1 (9 June 2021)*; la ficha web de Dryad dice *1.2 (24 June 2021)*.
-2. **Organización de `stim`:** el README pone `stim{1}.data`, `stim{2}.data`, `stim{3}.data` (una celda por rasgo); la ficha web pone `stim.data{rasgo, trial}`. Hay que mirar cuál es la real.
+2. ✓ **Organización de `stim`:** el README estaba desactualizado y la ficha web acierta: `stim.data` es una matriz de celdas 3 × 30 (rasgo × trial). Rasgos (`stim.names`): envolvente, onsets de nota y onsets × altura. `stim.stimIdxs` = pieza 1–10 de cada trial; `stim.repIdxs` = repetición 1–3. Los trials están ordenados así: piezas 1–10 en la repetición 1, luego en la 2 y luego en la 3. `stim.fs` = 64.
 3. "*speech envelope*" es texto heredado de una plantilla: aquí es la envolvente del audio musical.
 4. Las valoraciones de familiaridad están marcadas como "(TODO)": **no vienen** en el dataset.
-5. El nombre de la variable con el orden de presentación no aparece en el README.
+5. El nombre de la variable con el orden de presentación no aparece en el README, y en `dataStim.mat` no está: hay que buscarla en `dataSubN.mat`.
+7. 2 de las 10 MIDI de IDyOMpy (`audio2`, `audio9`) son distintas de las de Dryad. Ver `decisiones.md`, D2.
 6. Los datos intracraneales (ECoG) del artículo **no** forman parte de este dataset.

@@ -5,7 +5,7 @@
 ### Decisión
 - **Corpus principal (modelo de largo plazo, LTM):** `IDyOMpy/dataset/largeWestern/` (953 melodías).
 - **Análisis de sensibilidad:** `IDyOMpy/dataset/largeWestern_wt_bach/` (772 melodías, el mismo corpus sin los corales de Bach).
-- **Estímulos a evaluar (`-s`):** las 10 MIDI de Di Liberto et al. (2020). Por ahora, `IDyOMpy/stimuli/eLife/audio1–10.mid`. Pendiente: comprobar que son idénticas a las de Dryad (ver "Pendiente").
+- **Estímulos a evaluar (`-s`):** las 10 MIDI **de Dryad** (`data/raw/midi/`), **no** las de `IDyOMpy/stimuli/eLife/`. Ver D2.
 
 ### Qué dice cada fuente
 | Fuente | Qué dice del corpus | Estado |
@@ -38,5 +38,18 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 - `audio1.mid` y `audio3.mid` tienen momentos con 2 notas sonando a la vez (probablemente solapes de legato). Hay que revisarlo, porque IDyOM asume melodías monofónicas.
 - `pretty_midi` avisa de que hay eventos de tempo en pistas que no son la primera, así que los tiempos que calcula podrían estar mal. Para alinear con el EEG usaré los vectores de onsets de `dataStim.mat`, que ya están a 64 Hz, y los compararé con lo que salga de las MIDI.
 
-### Pendiente
-- Descargar `diliBach_midi_4dryad.zip` (Dryad) y comprobar que sus MIDI son idénticas a `stimuli/eLife/`.
+
+## D2 — Qué MIDI usar como estímulos: las de Dryad (2026-10-05)
+
+`src/prepare_data.py` compara las MIDI de Dryad con las que trae IDyOMpy. Resultado: 8 son idénticas y **2 no**.
+
+| Pieza | Diferencia (Dryad → IDyOMpy) | Contra los onsets del experimento (`dataStim.mat`, `stim.data{2,·}`) |
+|---|---|---|
+| `audio9` | 338 → 336 notas: 3 alturas cambiadas y varias notas que faltan (en torno a los segundos 25, 58 y 76) | Dryad encaja **perfectamente** (0 notas sin pareja, con ±20 ms de margen). IDyOMpy: 2 notas de la MIDI sin pareja en el experimento y 4 del experimento sin pareja en la MIDI |
+| `audio2` | 891 → 888 notas: a IDyOMpy le faltan 3 notas hacia el segundo 58; además el archivo está reescrito (1 pista en vez de 17) | **Ninguna de las dos encaja bien** (unas 72 notas sin pareja en ambas), así que no sirve para elegir |
+
+**Decisión:** uso las MIDI de Dryad. Dryad las presenta como *"the original MIDI files used for the experiment"*, y en `audio9` lo confirman los datos.
+
+**Pendiente (Semana 1):**
+- `audio2`: averiguar por qué no encaja (¿deriva de tempo? ¿los 17 pistas con `smpte_offset` y cambios de tempo?).
+- Entre el tiempo 0 de cada MIDI y el inicio del estímulo hay un desfase distinto en cada pieza: unos −0,16 s en `audio1`, −0,91 s en `audio2` y −2,23 s en `audio9` (medido con los onsets). Para alinear con el EEG hay que estimarlo pieza a pieza o usar directamente los vectores de onsets de `dataStim.mat`.
