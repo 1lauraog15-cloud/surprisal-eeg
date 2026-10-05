@@ -1,10 +1,10 @@
 # Plan de trabajo
 
-Las horas son **estimaciones**, no medidas.
-Las tareas con ⚠️ tienen riesgo de alargarse; el motivo está al lado.
-Fecha de la charla: **por confirmar**.
+El plan se mide en **tareas y horas, no en fechas**: el ritmo de trabajo es irregular.
+Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo de alargarse; el motivo está al lado.
+✓ = hecho.
 
-## Hecho (5 oct.)
+## Preparación (hecho)
 - Datos descargados y verificados; resumen del dataset (`docs/datos.md`).
 - Corpus de IDyOMpy decidido (D1) y MIDI de Dryad como estímulos (D2).
 - Entornos `idyompy` y `surprisal`; repo git local.
@@ -19,14 +19,16 @@ Fecha de la charla: **por confirmar**.
 | A4 | ✓ TRF base (`src/run_trf_baseline.py`, 100 permutaciones): mediana r = 0,073 onsets, 0,077 envolvente, 0,082 ambos; 19/20 sujetos > azar (sub02 no) | 2–3 | A1, A3 |
 | A5 | ✓ Figuras (`notebooks/a5_figuras.ipynb` → `results/figures/`): r por sujeto, diferencias, topografías, TRF de onsets | 1,5 | A4 |
 
-## Bloque B — Surprisal con IDyOMpy (≈ 8–11 h, +4–8 h si se compara con Lisp)
+## Bloque B — Surprisal con IDyOMpy (≈ 10–14 h, +4–8 h si se compara con Lisp)
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
-| B1 | ✓ IDyOMpy (`src/run_idyompy.sh`): 2 corpus × {pitch, length}, `-m 20`; 1,5–3 min por ejecución; 1 IC y 1 entropía por nota (D4, D5). Pendiente: `-m` mayor | 2–3 | — |
+| B1 | ✓ IDyOMpy (`src/run_idyompy.sh`): 2 corpus × {pitch, length}, `-m 20`; 1,5–3 min por ejecución; 1 IC y 1 entropía por nota (D4, D5). Otros contextos: B7 | 2–3 | — |
 | B2 | ✓ Surprisal/entropía por nota → impulsos a 64 Hz pegados a los onsets del experimento (D7) | 2 | A2, B1 |
 | B3 | ✓ TRF AO vs. AO+M con 100 permutaciones (`src/run_trf_surprisal.py`): ΔR ≈ 0 (p = 0,35), pero real > barajado (p = 0,01); altura +, inicio − (D8) | 3 | A4, B2 |
-| B4 | ✓ Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`): d = 1,64 como el artículo, pero explicado por los onsets; la validación por trial infla (D8). Pendiente: figuras | 1–2 | B3 |
+| B4 | ✓ Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`): d = 1,64 como el artículo, pero explicado por los onsets; la validación por trial infla (D8) | 1–2 | B3 |
 | B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
+| B6 | Figuras de B3/B4: onsets frente a surprisal; validación por trial frente a pieza | 1,5 | B4 |
+| B7 | Sensibilidad al contexto de IDyOMpy (`-m 5`, `-m 10`; Kern et al. 2022 encuentran contexto corto) | 1 | B3 |
 
 ## Bloque C — Modelo neuronal pequeño (≈ 9–13 h)
 | # | Tarea | Horas | Depende de |
@@ -51,11 +53,10 @@ Fecha de la charla: **por confirmar**.
 | E3 | Ensayo y ajustes | 2 | E2 |
 
 ## Totales
-- **Núcleo (A + B sin B5 + C + E):** ≈ 36–51 h.
-- **Con la extensión flamenca (D):** ≈ 44–63 h. Es lo mismo que el presupuesto (6 semanas × 10 h = 60 h), sin margen.
+- **Núcleo (A + B sin B5 + C + E):** ≈ 39–54 h.
+- **Con la extensión flamenca (D):** ≈ 47–66 h, en torno al presupuesto de unas 60 h, sin margen.
 - **Si hay que recortar:** primero B5; después, reducir D a solo IDyOMpy (sin el modelo neuronal).
 
 ## Orden propuesto
-A → B → C → D → E. A2 y A3 se pueden hacer en paralelo, igual que B1 y A3.
-Un ritmo intensivo (varios días seguidos) lo acorta mucho en tiempo de calendario,
-pero el riesgo está en las tareas ⚠️, no en las horas.
+A → B → C → D → E. Dentro de cada bloque, las tareas sin dependencias se pueden adelantar.
+El riesgo está en las tareas ⚠️, no en las horas.
