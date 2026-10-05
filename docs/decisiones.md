@@ -61,7 +61,7 @@ Además, de memoria y sin comprobar: los 152 `nova` coinciden con el número de 
 - **Tempo:** a = 1,0000 en 9 piezas y 0,9998 en `audio4`. No hay cambio de tempo.
 - **Desfase:** b va de −0,004 s (`audio3`, `audio6`) a −2,73 s (`audio8`). En `audio2` es −1,50 s; la estimación anterior (−0,91 s, en D2) era un error de mi método aproximado.
 - **Error del ajuste:** mediana de 0–4 ms (menos de una muestra a 64 Hz, que dura 15,6 ms). El máximo es de 31 ms, en 2 notas de `audio7`.
-- **Notas sin pareja:** 7 de 7.837. `audio2`: 4, en una frase repetida (segundos ~16,5 y ~56,1 del estímulo), donde la MIDI tiene si→la y el experimento una sola nota, si. `audio5`: la primera nota. `audio7`: 2 notas atípicas.
+- **Notas sin pareja:** 7 de 7.839. `audio2`: 4, en una frase repetida (segundos ~16,5 y ~56,1 del estímulo), donde la MIDI tiene si→la y el experimento una sola nota, si. `audio5`: la primera nota. `audio7`: 2 notas atípicas.
 
 **Decisión:** para los regresores de surprisal se usan **todas** las notas de la MIDI, colocadas con el ajuste lineal (IDyOMpy necesita la secuencia completa como contexto). La columna `matched` de `data/derived/notes/audioK.csv` marca las 7 notas dudosas.
 **Queda resuelto** el pendiente de D2 sobre `audio2`: con el desfase correcto encaja igual que las demás piezas.
