@@ -1,0 +1,192 @@
+"""B5: IDyOM original (Lisp) frente a IDyOMpy, nota a nota y como predictor de la música.
+
+1. Convierte la salida de IDyOM (src/idyom_lisp/run_idyom.lisp) al formato de B1
+   (pickle: pieza -> [IC por nota, entropía por nota]), para que la ruta del EEG la lea igual.
+   Ritmo: como en IDyOMpy (D7), la primera nota de cada pieza no tiene intervalo -> IC = H = 0.
+2. Acuerdo nota a nota (altura y ritmo por separado): Pearson, Spearman, MAE, RMSE y % de notas
+   con |diferencia| > 1 y > 2 bits. En ritmo se excluye la primera nota de cada pieza.
+   El IC de IDyOMpy es el que entra en el EEG (con las notas de p = 0 recortadas, D5).
+3. Predicción de la música: sorpresa media por nota (entropía cruzada, bits) por pieza.
+4. Mayores desacuerdos, con causas comprobadas usando variantes que apagan una diferencia:
+   IDyOMpy sin aumento de datos, y solo el modelo de largo plazo en ambas implementaciones.
+
+Uso:    python src/compare_idyom_lisp.py
+Salida: data/derived/idyom_lisp/lisp_<vp>_m<orden>[_ltm].pickle
+        results/b5_agreement.csv, b5_music_prediction.csv, b5_top_disagreements.csv
+        results/figures/b5_*.png
+"""
+import pickle
+from glob import glob
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy.stats import pearsonr, spearmanr, wilcoxon
+
+import features as F
+
+LISP = F.ROOT / "data" / "derived" / "idyom_lisp"
+RES, FIG = F.ROOT / "results", F.ROOT / "results" / "figures"
+VP = {"pitch": "cpitch", "length": "bioi"}                 # IDyOMpy -> IDyOM
+PIECES = [f"audio{p}" for p in range(1, 11)]
+PY_VARIANTS = {"B1": "largeWestern_{vp}_m20", "diag": "diag_{vp}_m20", "_noaug": "diag_{vp}_m20_noaug",
+               "_ltm": "diag_{vp}_m20_ltm", "_noaug_ltm": "diag_{vp}_m20_noaug_ltm"}
+
+
+def lisp_to_pickle(vp, run):
+    """run = 'm20', 'mnil' o 'm20_ltm'. Devuelve el dict y lo guarda en formato B1."""
+    t = VP[vp]
+    d = pd.read_csv(glob(str(LISP / "out" / run / f"2-{t}-{t}-*.dat"))[0], sep=" ")
+    out = {}
+    for name in PIECES:
+        x = d[d["melody.name"] == name].sort_values("note.id")
+        ic, h = x[f"{t}.ic"].to_numpy(float).copy(), x[f"{t}.entropy"].to_numpy(float).copy()
+        if vp == "length":
+            ic[0], h[0] = 0.0, 0.0
+        out[name] = [list(ic), list(h)]
+    with open(LISP / f"lisp_{vp}_{run}.pickle", "wb") as f:
+        pickle.dump(out, f)
+    return out
+
+
+def load_py(tag):
+    with open(F.IDYOMPY / f"{tag}.pickle", "rb") as f:
+        return pickle.load(f)
+
+
+def flat(res, k, vp, clip=True):
+    """Vector de IC (k=0) o entropía (k=1) de todas las notas; sin la 1.ª nota de cada pieza en ritmo."""
+    v = [np.asarray(res[n][k], float)[(1 if vp == "length" else 0):] for n in PIECES]
+    v = np.concatenate(v)
+    if clip and k == 0:
+        v = np.minimum(v, v[v < F.IC_ZERO_P].max())          # igual que en el EEG (D5)
+    return v
+
+
+def agreement(a, b):
+    d = a - b
+    return dict(pearson=pearsonr(a, b)[0], spearman=spearmanr(a, b)[0], MAE=np.abs(d).mean(),
+                RMSE=np.sqrt((d ** 2).mean()), mean_a=a.mean(), mean_b=b.mean(),
+                pct_gt1=100 * (np.abs(d) > 1).mean(), pct_gt2=100 * (np.abs(d) > 2).mean(), n=len(a))
+
+
+def main():
+    lisp = {(vp, run): lisp_to_pickle(vp, run) for vp in VP for run in ["m20", "mnil", "m20_ltm"]}
+    py = {(vp, v): load_py(f.format(vp=vp)) for vp in VP for v, f in PY_VARIANTS.items()}
+
+    # 0) el script de diagnóstico reproduce B1 exactamente
+    for vp in VP:
+        same = all(np.allclose(py[(vp, "B1")][n][k], py[(vp, "diag")][n][k]) for n in PIECES for k in (0, 1))
+        print(f"diagnóstico reproduce B1 ({vp}): {same}")
+
+    # 1) acuerdo nota a nota
+    pairs = [("IDyOMpy (B1)", "B1", "IDyOM m20", "m20"),            # comparación principal
+             ("IDyOMpy (B1)", "B1", "IDyOM sin límite", "mnil"),
+             ("IDyOMpy sin aumento", "_noaug", "IDyOM m20", "m20"),
+             ("IDyOMpy solo LTM", "_ltm", "IDyOM solo LTM", "m20_ltm"),
+             ("IDyOMpy sin aumento, solo LTM", "_noaug_ltm", "IDyOM solo LTM", "m20_ltm")]
+    rows = []
+    for vp in VP:
+        for la, pv, lb, lr in pairs:
+            for k, meas in [(0, "IC"), (1, "entropía")]:
+                rows.append(dict(viewpoint=vp, medida=meas, a=la, b=lb,
+                                 **agreement(flat(py[(vp, pv)], k, vp), flat(lisp[(vp, lr)], k, vp))))
+        rows.append(dict(viewpoint=vp, medida="IC", a="IDyOM m20", b="IDyOM sin límite",
+                         **agreement(flat(lisp[(vp, "m20")], 0, vp), flat(lisp[(vp, "mnil")], 0, vp))))
+    ag = pd.DataFrame(rows)
+    ag.to_csv(RES / "b5_agreement.csv", index=False, float_format="%.4f")
+    print(ag[ag.medida == "IC"].round(3).to_string(index=False))
+
+    # 2) predicción de la música: sorpresa media por nota y pieza
+    mp = []
+    for vp in VP:
+        for name in PIECES:
+            s = slice(1, None) if vp == "length" else slice(None)
+            raw = np.asarray(py[(vp, "B1")][name][0])[s]
+            mp.append(dict(viewpoint=vp, pieza=name,
+                           IDyOMpy=np.minimum(raw, F.IC_ZERO_P).mean(),          # sin los 52 bits de p = 0
+                           IDyOMpy_p0=int((raw >= F.IC_ZERO_P).sum()),
+                           IDyOM_m20=np.mean(lisp[(vp, "m20")][name][0][s]),
+                           IDyOM_sin_limite=np.mean(lisp[(vp, "mnil")][name][0][s])))
+    mp = pd.DataFrame(mp)
+    mp.to_csv(RES / "b5_music_prediction.csv", index=False, float_format="%.4f")
+    for vp in VP:
+        x = mp[mp.viewpoint == vp]
+        print(f"\nSorpresa media por nota ({vp}): IDyOMpy {x.IDyOMpy.mean():.3f}, IDyOM m20 {x.IDyOM_m20.mean():.3f}, "
+              f"IDyOM sin límite {x.IDyOM_sin_limite.mean():.3f} bits; IDyOM m20 mejor en "
+              f"{(x.IDyOM_m20 < x.IDyOMpy).sum()}/10 piezas (Wilcoxon p = {wilcoxon(x.IDyOM_m20, x.IDyOMpy).pvalue:.3f})")
+
+    # 3) mayores desacuerdos y causas comprobadas
+    top = []
+    for vp in VP:
+        t = VP[vp]
+        d = pd.read_csv(glob(str(LISP / "out" / "m20" / f"2-{t}-{t}-*.dat"))[0], sep=" ")
+        for name in PIECES:
+            x = d[d["melody.name"] == name].sort_values("note.id").reset_index(drop=True)
+            raw = np.asarray(py[(vp, "B1")][name][0])
+            ic = {key: np.asarray(src[key][name][0]) for src, key in
+                  [(lisp, (vp, "m20")), (py, (vp, "_noaug")), (py, (vp, "_ltm")), (lisp, (vp, "m20_ltm"))]}
+            df = pd.DataFrame(dict(viewpoint=vp, pieza=name, nota=np.arange(len(x)), altura=x.cpitch,
+                                   bioi=x.bioi, IDyOMpy=np.minimum(raw, 14.0), IDyOMpy_p0=raw >= F.IC_ZERO_P,
+                                   IDyOM=ic[(vp, "m20")], py_noaug=ic[(vp, "_noaug")],
+                                   py_ltm=ic[(vp, "_ltm")], lisp_ltm=ic[(vp, "m20_ltm")],
+                                   orden_ltm=x[f"{t}.order.ltm.{t}"], orden_stm=x[f"{t}.order.stm.{t}"],
+                                   peso_ltm=x[f"{t}.weight.ltm"]))
+            top.append(df.iloc[1:] if vp == "length" else df)
+    top = pd.concat(top, ignore_index=True)
+    top["dif"] = top.IDyOMpy - top.IDyOM
+    top["causa"] = top.apply(cause, axis=1)
+    big = top[np.abs(top.dif) > 2]
+    print("\nNotas con |dif| > 2 bits, por causa comprobada:")
+    print(big.groupby(["viewpoint", "causa"]).size().to_string())
+    worst = top.reindex(top.dif.abs().sort_values(ascending=False).index).groupby("viewpoint").head(15)
+    worst.to_csv(RES / "b5_top_disagreements.csv", index=False, float_format="%.3f")
+    print(worst[["viewpoint", "pieza", "nota", "altura", "bioi", "IDyOMpy", "IDyOM", "py_noaug",
+                 "py_ltm", "lisp_ltm", "orden_ltm", "orden_stm", "causa"]].round(2).to_string(index=False))
+
+    figures(py, lisp)
+
+
+def cause(r):
+    """Etiqueta comprobada para un desacuerdo: la diferencia que, apagada sola, lo reduce a menos
+    de la mitad (orden de comprobación: p = 0, aumento de datos, STM/combinación)."""
+    if r.IDyOMpy_p0:
+        return "p = 0 en IDyOMpy (D5)"
+    d = abs(r.IDyOMpy - r.IDyOM)
+    if abs(r.py_noaug - r.IDyOM) < d / 2:
+        return "aumento de datos de IDyOMpy"
+    if abs(r.py_ltm - r.lisp_ltm) < d / 2:
+        return "STM / combinación LTM-STM"
+    return "no se resuelve apagando una sola diferencia"
+
+
+def figures(py, lisp):
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 10, "axes.spines.top": False,
+                         "axes.spines.right": False, "figure.facecolor": "#fcfcfb", "axes.facecolor": "#fcfcfb"})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), layout="constrained")
+    for ax, vp, lab in [(axes[0], "pitch", "Altura"), (axes[1], "length", "Ritmo (intervalo entre inicios)")]:
+        a, b = flat(py[(vp, "B1")], 0, vp), flat(lisp[(vp, "m20")], 0, vp)
+        lim = [0, max(a.max(), b.max()) * 1.03]
+        ax.plot(lim, lim, color="#898781", lw=1, zorder=1)
+        ax.scatter(b, a, s=6, color="#2a78d6", alpha=0.25, lw=0, zorder=2)
+        ax.set_xlim(lim), ax.set_ylim(lim), ax.set_aspect("equal")
+        ax.set_xlabel("IDyOM original, m = 20 (bits)"), ax.set_ylabel("IDyOMpy (bits)")
+        ax.set_title(f"{lab}: r = {pearsonr(a, b)[0]:.2f}, Spearman = {spearmanr(a, b)[0]:.2f}",
+                     loc="left", fontsize=10)
+    fig.suptitle("Surprisal nota a nota: IDyOMpy frente a IDyOM original (línea gris = identidad)",
+                 x=0.01, ha="left", fontsize=11)
+    fig.savefig(FIG / "b5_scatter_idyompy_vs_idyom.png", dpi=200)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained")
+    for ax, vp, lab in [(axes[0], "pitch", "Altura"), (axes[1], "length", "Ritmo")]:
+        a, b = flat(py[(vp, "B1")], 0, vp), flat(lisp[(vp, "m20")], 0, vp)
+        bins = np.linspace(0, max(a.max(), b.max()), 40)
+        ax.hist(b, bins=bins, color="#eb6834", alpha=0.6, label="IDyOM original (m = 20)")
+        ax.hist(a, bins=bins, color="#2a78d6", alpha=0.6, label="IDyOMpy")
+        ax.set_xlabel("Surprisal (bits)"), ax.set_ylabel("Nº de notas"), ax.set_title(lab, loc="left")
+        ax.legend(frameon=False, fontsize=9)
+    fig.savefig(FIG / "b5_distribuciones.png", dpi=200)
+
+
+if __name__ == "__main__":
+    main()

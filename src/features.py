@@ -55,12 +55,14 @@ def acoustic_features(stim=None):
     return {k: [v / np.concatenate(vs).std() for v in vs] for k, vs in feats.items()}
 
 
-def note_tables(corpus="largeWestern", max_order=20, stim=None):
+def note_tables(corpus="largeWestern", max_order=20, stim=None, files=None):
     """Lista de 10 DataFrames (pieza 0..9), una fila por nota: tiempo, muestra a 64 Hz y
     S_p, H_p, S_o, H_o de IDyOMpy. El IC de las notas con p = 0 se recorta al máximo del
     resto de notas de esa ejecución (D5); la columna clipped las marca.
     sample_stim: la muestra del onset del experimento más cercano si está a <= 1 muestra
-    (así los impulsos melódicos coinciden con el regresor de onsets); si no, la del ajuste."""
+    (así los impulsos melódicos coinciden con el regresor de onsets); si no, la del ajuste.
+    files (opcional): {"pitch": ruta, "length": ruta} para leer el surprisal de otra fuente con el
+    mismo formato (p. ej. IDyOM original, B5); si no, el de IDyOMpy (B1)."""
     stim = load_stim() if stim is None else stim
     tables = [pd.read_csv(NOTES / f"audio{p + 1}.csv") for p in range(N_PIECES)]
     for p, t in enumerate(tables):
@@ -68,7 +70,8 @@ def note_tables(corpus="largeWestern", max_order=20, stim=None):
         nearest = on[np.abs(t["sample"].to_numpy()[:, None] - on[None]).argmin(1)]
         t["sample_stim"] = np.where(np.abs(nearest - t["sample"]) <= 1, nearest, t["sample"])
     for vp, (s_col, h_col) in {"pitch": ("S_p", "H_p"), "length": ("S_o", "H_o")}.items():
-        with open(IDYOMPY / f"{corpus}_{vp}_m{max_order}.pickle", "rb") as f:
+        path = files[vp] if files else IDYOMPY / f"{corpus}_{vp}_m{max_order}.pickle"
+        with open(path, "rb") as f:
             res = pickle.load(f)
         ic = [np.asarray(res[f"audio{p + 1}"][0], float) for p in range(N_PIECES)]
         cap = np.concatenate(ic)[np.concatenate(ic) < IC_ZERO_P].max()
