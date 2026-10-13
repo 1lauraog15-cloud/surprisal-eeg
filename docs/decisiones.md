@@ -168,3 +168,80 @@ IDyOMpy reentrenado con `-m 5` y `-m 10` (solo `largeWestern`; 0 archivos saltad
 - **Más contexto predice mejor la música** (la sorpresa media baja de 3,24 a 2,89 bits), **pero no predice mejor el EEG:** con las 4 medidas, la mejora sobre AO cae de d = 0,42 (5 notas) a 0,10 (20 notas). Va en la misma dirección que Kern et al. (2022): el cerebro parece usar un contexto corto.
 - **La parte de altura es estable** (d = 0,60–0,73 con los tres contextos). Lo que cambia con el contexto es sobre todo la parte rítmica.
 - **Precauciones:** las diferencias entre contextos no se han contrastado estadísticamente entre sí. Son 3 contextos probados en los mismos datos, así que la mejor opción (5 notas para AO+M) no debe presentarse como resultado confirmatorio. Incluso en el mejor caso el efecto es pequeño (mediana +0,0007 de r). **No cambia la respuesta a la pregunta 1 (D8).**
+
+## D10 — B5: IDyOM original (Lisp) frente a IDyOMpy
+
+**Objetivo:** comprobar si la respuesta a la pregunta 1 (D8) depende de usar IDyOMpy en vez del IDyOM original de Pearce. Se cambia **solo la fuente del surprisal**; preprocesado, sujetos, trials, rasgos acústicos, onsets, TRF, retardos, regularización, validación por piezas, medida y estadística son los de B3. Todo el bloque se reproduce con `bash src/run_b5.sh`.
+
+**Instalación** (fuera del repo): SBCL 2.6.9 (Homebrew, que añadió `xz` como dependencia), Quicklisp en `~/quicklisp`, IDyOM v1.8 (release oficial de `mtpearce/idyom`, GPL-3.0) en `~/quicklisp/local-projects/`. Sin Emacs y sin `~/.sbclrc`: los scripts cargan Quicklisp explícitamente. SQLite funcionó sin instalar nada más. La base de datos y las cachés de IDyOM van en `data/derived/idyom_lisp/` (ignorado por git).
+
+**Configuración de IDyOM** (`src/idyom_lisp/run_idyom.lisp`), elegida para igualar la de IDyOMpy (B1), sin aceptar valores por defecto a ciegas:
+
+| Aspecto | IDyOMpy (B1) | IDyOM original | ¿Igual? |
+|---|---|---|---|
+| Corpus de entrenamiento | `largeWestern`, 947 melodías (descarta 6 duplicados de altura) | las mismas 947 (`src/prepare_idyom_lisp.py`, mismo criterio y orden) | sí |
+| Melodías de test | `data/derived/midi_mono` (10) | las mismas | sí, nota a nota (7.839 notas, mismas alturas y orden) |
+| Fuga test → entrenamiento | no | `:k 1` (por defecto `:k 10` entrenaría con las otras piezas de Bach) | sí |
+| Modelos | LTM fijo + STM | `:models :both` (por defecto `:both+` actualiza el LTM con el test) | sí |
+| Altura | MIDI (`pitch`) | `cpitch` → `cpitch` | sí |
+| Ritmo | `length` = intervalo entre inicios, 24 por negra | `bioi` → `bioi`, 96 por redonda (= 24 por negra). IDyOM no permite predecir `onset` desde `bioi` | sí, salvo 6 de 7.829 intervalos (`audio7`, ±1 unidad por redondeo: IDyOM redondea inicios, IDyOMpy intervalos) |
+| Primera nota (ritmo) | sin intervalo → IC = H = 0 (D7) | se pone a 0 igual al convertir | sí |
+| Contexto | `-m 20` (LTM y STM) | `:order-bound 20` (principal); sin límite (secundario: por defecto de IDyOM y del artículo) | sí |
+| Unidades | bits | bits (comprobado: IC = −log2 p) | sí |
+| **Aumento de datos** | transposición −6…+5 y variantes de tempo | ninguno | **no** (no existe en IDyOM) |
+| **Suavizado y combinación** | mezcla de órdenes ponderada por entropía; LTM-STM ponderada por entropía; entropía aproximada | PPM (escape C con mezcla en LTM; X con exclusión de actualización en STM); combinación geométrica con sesgo 7 | **no** (por diseño) |
+| **Alfabeto / p = 0** | solo el del entrenamiento → p = 0 en 3 notas (D5) | incluye las alturas del test → ninguna p = 0 | **no** |
+
+**1. Acuerdo nota a nota (IDyOMpy B1 frente a IDyOM, contexto 20; `results/b5_agreement.csv`, figuras `b5_scatter_idyompy_vs_idyom.png` y `b5_distribuciones.png`):**
+
+| | Pearson | Spearman | MAE | RMSE | Media IDyOMpy / IDyOM | \|dif\| > 2 bits |
+|---|---|---|---|---|---|---|
+| IC altura | 0,57 | 0,57 | 2,05 | 3,21 | 2,89 / 4,25 | 31,2 % |
+| IC ritmo | 0,67 | 0,77 | 0,61 | 1,71 | 0,50 / 0,91 | 6,0 % |
+| Entropía altura | 0,07 | 0,09 | 1,05 | 1,39 | 1,92 / 2,75 | — |
+| Entropía ritmo | 0,51 | 0,63 | 0,55 | 0,80 | 0,49 / 0,87 | — |
+
+**2. Origen de las diferencias — comprobado con variantes que apagan una diferencia cada vez** (`src/run_idyompy_variant.py`; el script reproduce B1 exactamente con todo encendido). Pearson del IC:
+
+| Comparación | Altura | Ritmo |
+|---|---|---|
+| IDyOMpy (B1) vs IDyOM | 0,57 | 0,67 |
+| IDyOMpy sin aumento vs IDyOM | 0,75 | 0,90 |
+| Solo LTM en ambos | 0,73 | 0,69 |
+| **Sin aumento y solo LTM** | **0,97** | **0,985** |
+| IDyOM contexto 20 vs sin límite | 0,97 | 0,91 |
+
+- **Comprobado:** con el aumento de datos apagado y sin STM, las dos implementaciones casi coinciden. Las diferencias vienen sobre todo del **aumento de datos de IDyOMpy** y del **STM / la combinación LTM-STM**, no del núcleo del modelo de largo plazo.
+- **Comprobado:** los mayores desacuerdos (15 peores de altura, `results/b5_top_disagreements.csv`) son notas agudas (MIDI 80–88; el corpus llega a 86 y las piezas a 93). IDyOM les da 16–21 bits (su LTM sin STM, 17–21); IDyOMpy, 1–5. En IDyOMpy sin aumento, varias de ellas pasan a p = 0. La transposición amplía el registro del corpus y la combinación de IDyOMpy pesa más el STM.
+- **Comprobado:** p = 0 en IDyOMpy afecta a 1 de las notas con |dif| > 2 bits; el redondeo rítmico, a 6 intervalos.
+- **Hipótesis (no comprobada):** el bajo acuerdo en la entropía (0,07 en altura; 0,80 incluso sin aumento y solo LTM) se debe a la entropía aproximada de IDyOMpy (`-g 1` calcula la exacta; no se ha probado).
+- Entre las notas con |dif| > 2 bits: altura 421 por aumento, 803 por STM/combinación, 1.220 no se resuelven apagando una sola diferencia, 1 por p = 0; ritmo 167, 72 y 233.
+
+**3. Predicción de la música** (sorpresa media por nota = entropía cruzada, bits; media de las 10 piezas; `results/b5_music_prediction.csv`):
+
+| | IDyOMpy | IDyOM contexto 20 | IDyOM sin límite |
+|---|---|---|---|
+| Altura | 2,99 | 4,43 | 4,29 |
+| Ritmo | 0,68 | 1,24 | 1,22 |
+
+IDyOMpy predice mejor las melodías de Bach en 10/10 piezas para la altura (Wilcoxon p = 0,002) y 8/10 para el ritmo (p = 0,010). Sus 3 notas con p = 0 se cuentan aquí como 40 bits; la entropía cruzada real sería infinita. **Predecir mejor la música no implica predecir mejor el EEG** (ver punto 4; y D9).
+
+**4. EEG** (`results/b3_trf_surprisal_lisp_m20.*`, `_lisp_mnil.*`; IDyOMpy repetido en `_idyompy.*`, que reproduce B3 exactamente: las 140 r y las 100 permutaciones). Mediana de ΔR; sujetos con ΔR > 0; Wilcoxon unilateral; d = d_z:
+
+| Fuente | AO → AO+M (principal) | AO → AO+Mp (altura) | AO → AO+Mo (ritmo) | O → O+M |
+|---|---|---|---|---|
+| IDyOMpy | +0,0000; 10/20; p = 0,35; d = 0,10 | +0,0008; 12/20; p = 0,012; d = 0,60 | −0,0008; 4/20; d = −0,55 | +0,0016; 13/20; p = 0,045; d = 0,37 |
+| IDyOM, contexto 20 | +0,0000; 10/20; p = 0,38; d = 0,04 | +0,0011; 15/20; p = 0,006; d = 0,67 | −0,0011; 3/20; d = −0,58 | +0,0017; 14/20; p = 0,006; d = 0,65 |
+| IDyOM, sin límite | −0,0001; 9/20; p = 0,52; d = 0,05 | +0,0010; 14/20; p = 0,009; d = 0,59 | −0,0011; 3/20; d = −0,90 | +0,0010; 14/20; p = 0,009; d = 0,64 |
+
+- **Diferencia directa IDyOM − IDyOMpy en ΔR**, por sujeto: AO+M media −0,0001 (Wilcoxon bilateral p = 0,81); AO+Mp +0,0002 (p = 0,78). No hay diferencia.
+- **Control barajado** (100 permutaciones, las mismas en todos los sujetos; p de grupo mínimo = 0,010):
+  - IDyOM: AO+M real +0,0001 frente a barajado −0,0022 (d = 1,00; 16/20 sujetos p ≤ 0,05); altura +0,0011 frente a −0,0008 (d = 1,40; 16/20); ritmo −0,0010 frente a −0,0015 (d = 0,36; 4/20). p de grupo = 0,010 en los tres.
+  - IDyOMpy: AO+M d = 1,05 (14/20); altura d = 1,20 (10/20); ritmo d = 0,36 (7/20). p de grupo = 0,010 en los tres.
+  - Sin el sujeto 2, igual.
+
+**Clasificación del resultado: B.** Las implementaciones difieren numéricamente (r = 0,57–0,67 nota a nota; IDyOMpy predice mejor la música), pero **la conclusión de EEG no cambia**: con la línea base que incluye onsets y validación por piezas, el surprisal no mejora de forma neta la predicción con ninguna de las dos (ni con IDyOM sin límite de contexto); la parte de altura aporta un efecto pequeño y consistente (d ≈ 0,6–0,7) y la de ritmo resta; los valores reales superan a los barajados con ambas.
+
+**Limitaciones:** el aumento de datos y la combinación de modelos no se pueden igualar entre implementaciones (por eso se usaron variantes diagnósticas); solo se comparó la configuración `cpitch`/`bioi` (IDyOM suele usar más viewpoints, p. ej. intervalos, que podrían predecir mejor la música); entropía de IDyOMpy aproximada; las variantes de IDyOMpy fallan si se ejecutan a la vez (comparten `.TEMP`), así que `run_b5.sh` las ejecuta en serie.
+
+**Resumen para README/diapositivas:** *Repetimos el análisis con el IDyOM original de Pearce, con la misma configuración que IDyOMpy. Las dos implementaciones dan sorpresas nota a nota solo moderadamente parecidas (r ≈ 0,6), y casi idénticas (r ≈ 0,97) cuando se apagan el aumento de datos de IDyOMpy y el modelo de corto plazo. IDyOMpy predice mejor la música. Sin embargo, el resultado de EEG es el mismo con las dos: una vez controlado el momento de cada nota, la sorpresa melódica no mejora de forma neta la predicción del EEG; solo la sorpresa de altura aporta un efecto pequeño y consistente.*

@@ -26,7 +26,7 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 | B2 | ✓ Surprisal/entropía por nota → impulsos a 64 Hz pegados a los onsets del experimento (D7) | 2 | A2, B1 |
 | B3 | ✓ TRF AO vs. AO+M con 100 permutaciones (`src/run_trf_surprisal.py`): ΔR ≈ 0 (p = 0,35), pero real > barajado (p = 0,01); altura +, inicio − (D8) | 3 | A4, B2 |
 | B4 | ✓ Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`): d = 1,64 como el artículo, pero explicado por los onsets; la validación por trial infla (D8) | 1–2 | B3 |
-| B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
+| B5 | ✓ IDyOM original (Lisp) frente a IDyOMpy (`src/run_b5.sh`): difieren nota a nota (r ≈ 0,6), pero la conclusión de EEG no cambia (resultado B, D10) | 4–8 | B1 |
 | B6 | ✓ Figuras de B3/B4 (`notebooks/b6_figuras.ipynb` → `results/figures/`): onsets frente a surprisal, control barajado, altura frente a ritmo, TRF del surprisal | 1,5 | B4 |
 | B7 | ✓ Contexto de IDyOMpy (`-m` 5, 10, 20): más contexto predice mejor la música pero no el EEG; altura estable (D9) | 1 | B3 |
 
