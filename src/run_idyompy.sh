@@ -8,6 +8,7 @@
 # Resto de opciones por defecto: -q 24, -m 20, LTM + STM, entropía aproximada.
 #
 # Uso (desde la carpeta del proyecto):  bash src/run_idyompy.sh
+# Otro contexto o corpus:  MAX_ORDER=10 CORPORA=largeWestern bash src/run_idyompy.sh
 # Salida: data/derived/idyompy/<corpus>_<viewpoint>_m<orden>.pickle  y logs/
 set -euo pipefail
 
@@ -15,10 +16,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/data/derived/idyompy"
 TEST="$ROOT/data/derived/midi_mono"     # MIDI de Dryad sin solapes (src/make_mono_midi.py)
 MAX_ORDER="${MAX_ORDER:-20}"
+CORPORA="${CORPORA:-largeWestern largeWestern_wt_bach}"
 mkdir -p "$OUT/logs"
 cd "$ROOT/IDyOMpy"                      # IDyOMpy usa rutas relativas (models/, out/)
 
-for corpus in largeWestern largeWestern_wt_bach; do
+for corpus in $CORPORA; do
   for vp in pitch length; do
     tag="${corpus}_${vp}_m${MAX_ORDER}"
     echo "== $tag  ($(date '+%H:%M:%S'))"

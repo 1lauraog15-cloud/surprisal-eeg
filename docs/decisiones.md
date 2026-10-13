@@ -151,3 +151,20 @@ Medida: ΔR = diferencia de r (media de 64 canales y de las piezas o trials de t
 **Respuesta a la pregunta 1 (provisional):** con una línea base que incluye los onsets y validación por piezas, el surprisal de IDyOMpy **no mejora de forma neta** la predicción del EEG. Sus valores, sobre todo los de altura, contienen información detectable frente a valores barajados, pero el efecto es pequeño.
 
 **Limitaciones:** IDyOMpy ≠ IDyOM Lisp (D4, D5); `-m 20`; un solo λ para todos los rasgos; medida promediada en 64 canales; 100 permutaciones (p mínimo 0,0099).
+
+## D9 — Sensibilidad al contexto de IDyOMpy (B7)
+
+IDyOMpy reentrenado con `-m 5` y `-m 10` (solo `largeWestern`; 0 archivos saltados), comparado con `-m 20`. `src/run_context_length.py`, `results/b7_context_length.csv`. Validación por pieza, sin permutaciones (descriptivo).
+
+| Contexto | Sorpresa media por nota (S_p / S_o, bits) | AO → AO+M | AO → AO+Mp (solo altura) |
+|---|---|---|---|
+| 5 notas | 3,24 / 0,58 | mediana +0,0007; 14/20; p = 0,05; d = 0,42 | +0,0004; 15/20; p = 0,01; d = 0,66 |
+| 10 notas | 3,04 / 0,53 | +0,0003; 12/20; p = 0,18; d = 0,23 | +0,0010; 14/20; p < 0,01; d = 0,73 |
+| 20 notas | 2,89 / 0,50 | +0,0000; 10/20; p = 0,35; d = 0,10 | +0,0008; 12/20; p = 0,01; d = 0,60 |
+
+(p = Wilcoxon unilateral ΔR > 0; con `-m 20` se reproducen exactamente los valores de D8.)
+
+**Lectura:**
+- **Más contexto predice mejor la música** (la sorpresa media baja de 3,24 a 2,89 bits), **pero no predice mejor el EEG:** con las 4 medidas, la mejora sobre AO cae de d = 0,42 (5 notas) a 0,10 (20 notas). Va en la misma dirección que Kern et al. (2022): el cerebro parece usar un contexto corto.
+- **La parte de altura es estable** (d = 0,60–0,73 con los tres contextos). Lo que cambia con el contexto es sobre todo la parte rítmica.
+- **Precauciones:** las diferencias entre contextos no se han contrastado estadísticamente entre sí. Son 3 contextos probados en los mismos datos, así que la mejor opción (5 notas para AO+M) no debe presentarse como resultado confirmatorio. Incluso en el mejor caso el efecto es pequeño (mediana +0,0007 de r). **No cambia la respuesta a la pregunta 1 (D8).**

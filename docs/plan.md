@@ -28,7 +28,7 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 | B4 | ✓ Réplica del diseño del artículo (`src/run_trf_cv_scheme.py`): d = 1,64 como el artículo, pero explicado por los onsets; la validación por trial infla (D8) | 1–2 | B3 |
 | B5 | *(Opcional)* Instalar IDyOM Lisp y comparar salidas ⚠️ instalación pesada (SBCL, base de datos) | 4–8 | B1 |
 | B6 | ✓ Figuras de B3/B4 (`notebooks/b6_figuras.ipynb` → `results/figures/`): onsets frente a surprisal, control barajado, altura frente a ritmo, TRF del surprisal | 1,5 | B4 |
-| B7 | Sensibilidad al contexto de IDyOMpy (`-m 5`, `-m 10`; Kern et al. 2022 encuentran contexto corto) | 1 | B3 |
+| B7 | ✓ Contexto de IDyOMpy (`-m` 5, 10, 20): más contexto predice mejor la música pero no el EEG; altura estable (D9) | 1 | B3 |
 
 ## Bloque C — Modelo neuronal pequeño (≈ 9–13 h)
 | # | Tarea | Horas | Depende de |
