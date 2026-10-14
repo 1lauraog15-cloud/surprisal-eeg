@@ -1,0 +1,241 @@
+viewpoint,modelo,pieza,bits
+pitch,GRU sin aumento,audio1,5.2881
+pitch,GRU sin aumento,audio2,4.8873
+pitch,GRU sin aumento,audio3,5.3533
+pitch,GRU sin aumento,audio4,4.2386
+pitch,GRU sin aumento,audio5,3.8585
+pitch,GRU sin aumento,audio6,4.5848
+pitch,GRU sin aumento,audio7,4.7683
+pitch,GRU sin aumento,audio8,4.0408
+pitch,GRU sin aumento,audio9,5.7669
+pitch,GRU sin aumento,audio10,5.1786
+pitch,GRU con aumento,audio1,4.2088
+pitch,GRU con aumento,audio2,3.8313
+pitch,GRU con aumento,audio3,3.4849
+pitch,GRU con aumento,audio4,3.9160
+pitch,GRU con aumento,audio5,3.6880
+pitch,GRU con aumento,audio6,4.1074
+pitch,GRU con aumento,audio7,3.9344
+pitch,GRU con aumento,audio8,3.7927
+pitch,GRU con aumento,audio9,3.3826
+pitch,GRU con aumento,audio10,3.8261
+pitch,IDyOMpy,audio1,3.1818
+pitch,IDyOMpy,audio2,3.0875
+pitch,IDyOMpy,audio3,3.5675
+pitch,IDyOMpy,audio4,2.9044
+pitch,IDyOMpy,audio5,3.5743
+pitch,IDyOMpy,audio6,2.4197
+pitch,IDyOMpy,audio7,3.1194
+pitch,IDyOMpy,audio8,2.6602
+pitch,IDyOMpy,audio9,2.4882
+pitch,IDyOMpy,audio10,2.9509
+pitch,IDyOMpy sin aumento,audio1,4.2843
+pitch,IDyOMpy sin aumento,audio2,3.7938
+pitch,IDyOMpy sin aumento,audio3,5.5604
+pitch,IDyOMpy sin aumento,audio4,3.1918
+pitch,IDyOMpy sin aumento,audio5,3.6812
+pitch,IDyOMpy sin aumento,audio6,2.5134
+pitch,IDyOMpy sin aumento,audio7,4.4714
+pitch,IDyOMpy sin aumento,audio8,2.8228
+pitch,IDyOMpy sin aumento,audio9,4.8569
+pitch,IDyOMpy sin aumento,audio10,4.0743
+pitch,IDyOMpy solo LTM,audio1,4.8232
+pitch,IDyOMpy solo LTM,audio2,4.1525
+pitch,IDyOMpy solo LTM,audio3,4.2517
+pitch,IDyOMpy solo LTM,audio4,4.0606
+pitch,IDyOMpy solo LTM,audio5,3.6738
+pitch,IDyOMpy solo LTM,audio6,4.1132
+pitch,IDyOMpy solo LTM,audio7,4.1266
+pitch,IDyOMpy solo LTM,audio8,4.0497
+pitch,IDyOMpy solo LTM,audio9,4.0003
+pitch,IDyOMpy solo LTM,audio10,4.1743
+pitch,"IDyOMpy sin aumento, solo LTM",audio1,6.4231
+pitch,"IDyOMpy sin aumento, solo LTM",audio2,5.4990
+pitch,"IDyOMpy sin aumento, solo LTM",audio3,7.0126
+pitch,"IDyOMpy sin aumento, solo LTM",audio4,4.7504
+pitch,"IDyOMpy sin aumento, solo LTM",audio5,3.8828
+pitch,"IDyOMpy sin aumento, solo LTM",audio6,4.3787
+pitch,"IDyOMpy sin aumento, solo LTM",audio7,6.1657
+pitch,"IDyOMpy sin aumento, solo LTM",audio8,4.4261
+pitch,"IDyOMpy sin aumento, solo LTM",audio9,8.3425
+pitch,"IDyOMpy sin aumento, solo LTM",audio10,6.7624
+pitch,IDyOM,audio1,4.9430
+pitch,IDyOM,audio2,4.4821
+pitch,IDyOM,audio3,4.7875
+pitch,IDyOM,audio4,4.1551
+pitch,IDyOM,audio5,3.8670
+pitch,IDyOM,audio6,3.7906
+pitch,IDyOM,audio7,4.8955
+pitch,IDyOM,audio8,3.5479
+pitch,IDyOM,audio9,5.3838
+pitch,IDyOM,audio10,4.3999
+pitch,IDyOM solo LTM,audio1,6.2416
+pitch,IDyOM solo LTM,audio2,5.4809
+pitch,IDyOM solo LTM,audio3,6.0024
+pitch,IDyOM solo LTM,audio4,4.9864
+pitch,IDyOM solo LTM,audio5,4.0877
+pitch,IDyOM solo LTM,audio6,4.7265
+pitch,IDyOM solo LTM,audio7,5.8851
+pitch,IDyOM solo LTM,audio8,4.5845
+pitch,IDyOM solo LTM,audio9,7.7919
+pitch,IDyOM solo LTM,audio10,6.9716
+pitch,GRU sin aumento s2027,audio1,4.6993
+pitch,GRU sin aumento s2027,audio2,4.4041
+pitch,GRU sin aumento s2027,audio3,4.3883
+pitch,GRU sin aumento s2027,audio4,4.0641
+pitch,GRU sin aumento s2027,audio5,3.6977
+pitch,GRU sin aumento s2027,audio6,4.3481
+pitch,GRU sin aumento s2027,audio7,4.6723
+pitch,GRU sin aumento s2027,audio8,3.9479
+pitch,GRU sin aumento s2027,audio9,4.9615
+pitch,GRU sin aumento s2027,audio10,4.6102
+pitch,GRU sin aumento s2028,audio1,4.8805
+pitch,GRU sin aumento s2028,audio2,4.4156
+pitch,GRU sin aumento s2028,audio3,4.8632
+pitch,GRU sin aumento s2028,audio4,4.1837
+pitch,GRU sin aumento s2028,audio5,3.7786
+pitch,GRU sin aumento s2028,audio6,4.3842
+pitch,GRU sin aumento s2028,audio7,4.8355
+pitch,GRU sin aumento s2028,audio8,4.0821
+pitch,GRU sin aumento s2028,audio9,5.5066
+pitch,GRU sin aumento s2028,audio10,4.9602
+pitch,GRU con aumento s2027,audio1,4.1896
+pitch,GRU con aumento s2027,audio2,3.8230
+pitch,GRU con aumento s2027,audio3,3.4280
+pitch,GRU con aumento s2027,audio4,3.9261
+pitch,GRU con aumento s2027,audio5,3.5019
+pitch,GRU con aumento s2027,audio6,4.0380
+pitch,GRU con aumento s2027,audio7,3.9109
+pitch,GRU con aumento s2027,audio8,3.7442
+pitch,GRU con aumento s2027,audio9,3.3727
+pitch,GRU con aumento s2027,audio10,3.6476
+pitch,GRU con aumento s2028,audio1,4.1916
+pitch,GRU con aumento s2028,audio2,3.8610
+pitch,GRU con aumento s2028,audio3,3.6823
+pitch,GRU con aumento s2028,audio4,3.8276
+pitch,GRU con aumento s2028,audio5,3.6492
+pitch,GRU con aumento s2028,audio6,4.1326
+pitch,GRU con aumento s2028,audio7,3.9861
+pitch,GRU con aumento s2028,audio8,3.8671
+pitch,GRU con aumento s2028,audio9,3.6022
+pitch,GRU con aumento s2028,audio10,3.8628
+length,GRU sin aumento,audio1,0.2191
+length,GRU sin aumento,audio2,0.4612
+length,GRU sin aumento,audio3,1.0358
+length,GRU sin aumento,audio4,0.8649
+length,GRU sin aumento,audio5,2.3120
+length,GRU sin aumento,audio6,0.1296
+length,GRU sin aumento,audio7,11.5903
+length,GRU sin aumento,audio8,0.2579
+length,GRU sin aumento,audio9,1.6963
+length,GRU sin aumento,audio10,0.9430
+length,GRU con aumento,audio1,0.1617
+length,GRU con aumento,audio2,0.5962
+length,GRU con aumento,audio3,1.1195
+length,GRU con aumento,audio4,1.0045
+length,GRU con aumento,audio5,0.7237
+length,GRU con aumento,audio6,0.2492
+length,GRU con aumento,audio7,5.4853
+length,GRU con aumento,audio8,0.2912
+length,GRU con aumento,audio9,1.7105
+length,GRU con aumento,audio10,0.7800
+length,IDyOMpy,audio1,0.1826
+length,IDyOMpy,audio2,0.4130
+length,IDyOMpy,audio3,0.8588
+length,IDyOMpy,audio4,0.7894
+length,IDyOMpy,audio5,0.6811
+length,IDyOMpy,audio6,0.1227
+length,IDyOMpy,audio7,1.5085
+length,IDyOMpy,audio8,0.2100
+length,IDyOMpy,audio9,1.3441
+length,IDyOMpy,audio10,0.6977
+length,IDyOMpy sin aumento,audio1,0.2811
+length,IDyOMpy sin aumento,audio2,0.5886
+length,IDyOMpy sin aumento,audio3,0.9056
+length,IDyOMpy sin aumento,audio4,0.8868
+length,IDyOMpy sin aumento,audio5,1.1924
+length,IDyOMpy sin aumento,audio6,0.1877
+length,IDyOMpy sin aumento,audio7,4.1702
+length,IDyOMpy sin aumento,audio8,0.2721
+length,IDyOMpy sin aumento,audio9,1.2945
+length,IDyOMpy sin aumento,audio10,0.6873
+length,IDyOMpy solo LTM,audio1,0.4628
+length,IDyOMpy solo LTM,audio2,0.6571
+length,IDyOMpy solo LTM,audio3,0.9577
+length,IDyOMpy solo LTM,audio4,0.9838
+length,IDyOMpy solo LTM,audio5,0.9571
+length,IDyOMpy solo LTM,audio6,0.4267
+length,IDyOMpy solo LTM,audio7,2.1316
+length,IDyOMpy solo LTM,audio8,0.4785
+length,IDyOMpy solo LTM,audio9,1.8698
+length,IDyOMpy solo LTM,audio10,0.9241
+length,"IDyOMpy sin aumento, solo LTM",audio1,0.8191
+length,"IDyOMpy sin aumento, solo LTM",audio2,1.0518
+length,"IDyOMpy sin aumento, solo LTM",audio3,1.0726
+length,"IDyOMpy sin aumento, solo LTM",audio4,1.1904
+length,"IDyOMpy sin aumento, solo LTM",audio5,2.5318
+length,"IDyOMpy sin aumento, solo LTM",audio6,0.7384
+length,"IDyOMpy sin aumento, solo LTM",audio7,6.8349
+length,"IDyOMpy sin aumento, solo LTM",audio8,0.8020
+length,"IDyOMpy sin aumento, solo LTM",audio9,1.7702
+length,"IDyOMpy sin aumento, solo LTM",audio10,0.9133
+length,IDyOM,audio1,0.1224
+length,IDyOM,audio2,0.7145
+length,IDyOM,audio3,1.1222
+length,IDyOM,audio4,1.1986
+length,IDyOM,audio5,1.8520
+length,IDyOM,audio6,0.0928
+length,IDyOM,audio7,4.3201
+length,IDyOM,audio8,0.3099
+length,IDyOM,audio9,1.8074
+length,IDyOM,audio10,0.8381
+length,IDyOM solo LTM,audio1,1.1804
+length,IDyOM solo LTM,audio2,1.3052
+length,IDyOM solo LTM,audio3,1.1570
+length,IDyOM solo LTM,audio4,1.3964
+length,IDyOM solo LTM,audio5,2.7951
+length,IDyOM solo LTM,audio6,1.1250
+length,IDyOM solo LTM,audio7,5.7928
+length,IDyOM solo LTM,audio8,1.1389
+length,IDyOM solo LTM,audio9,1.9065
+length,IDyOM solo LTM,audio10,0.9260
+length,GRU sin aumento s2027,audio1,0.2131
+length,GRU sin aumento s2027,audio2,0.4695
+length,GRU sin aumento s2027,audio3,0.8433
+length,GRU sin aumento s2027,audio4,0.9396
+length,GRU sin aumento s2027,audio5,1.6981
+length,GRU sin aumento s2027,audio6,0.1091
+length,GRU sin aumento s2027,audio7,9.4969
+length,GRU sin aumento s2027,audio8,0.2793
+length,GRU sin aumento s2027,audio9,1.7853
+length,GRU sin aumento s2027,audio10,0.8634
+length,GRU sin aumento s2028,audio1,0.5550
+length,GRU sin aumento s2028,audio2,0.5942
+length,GRU sin aumento s2028,audio3,0.9700
+length,GRU sin aumento s2028,audio4,0.9331
+length,GRU sin aumento s2028,audio5,1.9439
+length,GRU sin aumento s2028,audio6,0.4198
+length,GRU sin aumento s2028,audio7,9.7633
+length,GRU sin aumento s2028,audio8,0.5973
+length,GRU sin aumento s2028,audio9,1.6498
+length,GRU sin aumento s2028,audio10,0.8862
+length,GRU con aumento s2027,audio1,0.1474
+length,GRU con aumento s2027,audio2,0.5037
+length,GRU con aumento s2027,audio3,0.9322
+length,GRU con aumento s2027,audio4,0.9735
+length,GRU con aumento s2027,audio5,0.6715
+length,GRU con aumento s2027,audio6,0.1460
+length,GRU con aumento s2027,audio7,1.4244
+length,GRU con aumento s2027,audio8,0.2549
+length,GRU con aumento s2027,audio9,1.6094
+length,GRU con aumento s2027,audio10,0.9880
+length,GRU con aumento s2028,audio1,0.1519
+length,GRU con aumento s2028,audio2,0.5295
+length,GRU con aumento s2028,audio3,1.0964
+length,GRU con aumento s2028,audio4,0.8755
+length,GRU con aumento s2028,audio5,0.7274
+length,GRU con aumento s2028,audio6,0.1807
+length,GRU con aumento s2028,audio7,1.4222
+length,GRU con aumento s2028,audio8,0.2950
+length,GRU con aumento s2028,audio9,1.6101
+length,GRU con aumento s2028,audio10,0.8862

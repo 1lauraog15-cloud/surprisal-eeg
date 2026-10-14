@@ -1,0 +1,15 @@
+viewpoint,a,b,pearson,spearman
+pitch,GRU sin aumento,IDyOMpy,0.427,0.352
+pitch,GRU sin aumento,IDyOM,0.683,0.650
+pitch,GRU sin aumento,IDyOM solo LTM,0.752,0.737
+pitch,GRU con aumento,IDyOMpy,0.428,0.381
+pitch,GRU con aumento,IDyOM,0.511,0.573
+pitch,GRU con aumento,IDyOM solo LTM,0.482,0.576
+pitch,GRU con aumento,GRU sin aumento,0.654,0.671
+length,GRU sin aumento,IDyOMpy,0.504,0.571
+length,GRU sin aumento,IDyOM,0.649,0.600
+length,GRU sin aumento,IDyOM solo LTM,0.655,0.276
+length,GRU con aumento,IDyOMpy,0.511,0.494
+length,GRU con aumento,IDyOM,0.443,0.474
+length,GRU con aumento,IDyOM solo LTM,0.418,0.331
+length,GRU con aumento,GRU sin aumento,0.627,0.767

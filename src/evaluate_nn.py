@@ -42,7 +42,7 @@ CAP = 40.0                                                 # IDyOMpy con p = 0 (
 
 
 def load_model(stream, cond, hidden, seed):
-    ck = torch.load(NN / f"{stream}_{cond}_h{hidden}_s{seed}.pt")
+    ck = torch.load(RES / "nn" / "models" / f"{stream}_{cond}_h{hidden}_s{seed}.pt")   # congelados
     m = SeqGRU(VOCAB[stream], hidden=hidden)
     m.load_state_dict(ck["state_dict"])
     return m.eval()
