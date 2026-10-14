@@ -49,7 +49,8 @@ OUT = F.ROOT / "results"
 LISP = F.ROOT / "data" / "derived" / "idyom_lisp"
 SOURCES = {"idyompy": None,                                        # B1 (por defecto)
            **{f"lisp_{r}": {vp: LISP / f"lisp_{vp}_{r}.pickle" for vp in ("pitch", "length")}
-              for r in ("m20", "mnil")},                            # IDyOM original (B5)
+              for r in ("m20", "mnil", "m20_ltm")},                 # IDyOM original (B5); _ltm = solo LTM
+           "idyompy_ltm": {vp: F.IDYOMPY / f"diag_{vp}_m20_ltm.pickle" for vp in ("pitch", "length")},
            **{f"nn_{c}{s}": {vp: F.ROOT / "data" / "derived" / "nn" / f"nn_{c}{s}_{vp}.pickle"
                              for vp in ("pitch", "length")}
               for c in ("noaug", "aug") for s in ("", "_s2027", "_s2028")}}   # GRU congelada (bloque C)

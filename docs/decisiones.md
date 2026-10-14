@@ -280,3 +280,56 @@ IDyOMpy predice mejor las melodías de Bach en 10/10 piezas para la altura (Wilc
 - Surprisal = −log₂ P (bits); entropía de la distribución predictiva (bits).
 - C1: sorpresa media por nota y por pieza; comparación pareada en las 10 piezas frente a IDyOMpy e IDyOM completos y frente a sus versiones solo LTM (B5).
 - C2: el pipeline de B3/B5 sin cambios (`run_trf_surprisal.py --source`): AO, AO+Mp, AO+Mo y AO+M, con M = sorpresa y entropía, como en B3; control barajado con 100 permutaciones por separado para M, Mp y Mo.
+
+## D12 — Resultados del bloque C: GRU frente a IDyOM en música (C1) y en EEG (C2)
+
+Diseño fijado en D11. Orden de los commits: diseño (D11) → modelos entrenados y congelados por validación (`results/nn/models/`, con SHA-256 en `MANIFEST.json`) → evaluación en Bach (C1) → EEG (C2). Ninguna decisión se tomó mirando Bach ni el EEG.
+
+**Entrenamiento** (`src/train_nn.py`; `results/nn/training_summary.csv`, `curves.csv`, figura `c_training_curves.png`):
+- 24 modelos; todos pararon solos (épocas 32–172). La variación entre semillas en la validación es < 0,02 bits.
+- Selección (regla de D11): altura sin aumento → 128 (2,474 frente a 2,506 bits); altura con aumento → 128 (2,413 frente a 2,477); ritmo sin aumento → **64** (128 solo un 0,4 % mejor: 1,071 frente a 1,075); ritmo con aumento → 128 (1,074 frente a 1,098).
+- Parámetros: altura 82.848; ritmo 37.569 (h64) o 93.313 (h128).
+
+**C1 — Predicción de la música** (`src/evaluate_nn.py`; `results/nn/c1_*.csv`; figuras `c_music_prediction.png` y `c_scatter_gru_vs_idyom.png`). Sorpresa media por nota (media de las 10 piezas, bits):
+
+| Modelo | Altura | Ritmo |
+|---|---|---|
+| IDyOM | 4,43 | 1,24 |
+| IDyOM solo LTM | 5,68 | 1,87 |
+| IDyOMpy sin aumento | 3,93 | 1,05 |
+| IDyOMpy | **3,00** | **0,68** |
+| IDyOMpy solo LTM | 4,14 | 0,99 |
+| GRU sin aumento (s2026; s2027, s2028) | 4,80 (4,38; 4,59) | 1,95 (1,67; 1,83) |
+| GRU con aumento (s2026; s2027, s2028) | 3,82 (3,76; 3,87) | 1,21 (0,77; 0,78) |
+
+- Altura: la GRU sin aumento es peor que IDyOM (2/10 piezas mejor; Wilcoxon p = 0,014) y que IDyOMpy sin aumento (1/10), pero mejor que sus versiones solo LTM (10/10 y 9/10). La GRU con aumento es peor que IDyOMpy (1/10; p = 0,004), mejor que IDyOMpy solo LTM (9/10) y mejor que IDyOM (8/10; p = 0,037).
+- Ritmo: la GRU sin aumento no difiere de IDyOM (5/10; p = 0,92); la GRU con aumento es peor que IDyOMpy (1/10; p = 0,004). La media rítmica la domina `audio7` (ornamentos con intervalos de 2 y 3 unidades, raros en el corpus): GRU 9,5–11,6 bits sin aumento y 1,4–5,5 con aumento, frente a 4,3 (IDyOM) y 1,5 (IDyOMpy). En el test, el ritmo varía mucho entre semillas aunque la validación sea casi idéntica: la generalización a Bach es inestable.
+- Acuerdo nota a nota (Pearson): altura GRU sin aumento–IDyOM 0,68, –IDyOM solo LTM 0,75, –IDyOMpy 0,43; GRU con aumento–IDyOMpy 0,43. Ritmo 0,42–0,65.
+- Desacuerdos (descriptivo, `c1_disagreements.csv`): en ritmo, el 54–64 % de los desacuerdos > 2 bits son intervalos raros (< 1 % en el corpus), a los que la GRU da mucha más sorpresa (+3,1 a +5,8 bits de media). En altura, la GRU sin aumento se sorprende más que IDyOM en el registro agudo (MIDI ≥ 85: +2,2 bits frente a +0,4 en el resto), y la GRU con aumento más que IDyOMpy en los saltos de más de 7 semitonos (+1,9 frente a +0,9). Sin patrón al principio de las piezas ni en las notas repetidas.
+- **Respuesta a C1: D.** La red no predice la música mejor que IDyOM. Supera a los modelos de solo largo plazo, pero no a los completos, que aprenden dentro de cada pieza (STM); una red recurrente no tiene ese mecanismo.
+
+**C2 — EEG** (`run_trf_surprisal.py --source nn_noaug|nn_aug`, sin cambios en el pipeline; `src/compare_c.py`; `results/nn/c2_eeg.csv`, `c2_pairwise.csv`; figura `c_disociacion.png`). Ganancia sobre AO (envolvente + onsets), validación por piezas; d = d_z; control con 100 permutaciones:
+
+| Fuente | Altura (AO+Mp) | Ritmo (AO+Mo) | Las cuatro (AO+M) |
+|---|---|---|---|
+| IDyOM | d = 0,67; 15/20; p = 0,006 | d = −0,58; 3/20 | d = 0,04; 10/20; p = 0,38 |
+| IDyOMpy | d = 0,60; 12/20; p = 0,012 | d = −0,55; 4/20 | d = 0,10; 10/20; p = 0,35 |
+| GRU sin aumento | d = 0,59; 16/20; p = 0,008 | d = −0,91; 4/20 | d = −0,16; 7/20; p = 0,83 |
+| **GRU con aumento** | **d = 1,15; 16/20; p < 0,0001** | **d = −2,52; 0/20** | d = −0,26; 6/20; p = 0,92 |
+
+- **Control barajado:** el surprisal real de altura supera al barajado con todas las fuentes (p de grupo = 0,01; GRU con aumento: d real−barajado = 1,56). En ritmo, la GRU con aumento es **peor** que su versión barajada (p = 1,0) y la GRU sin aumento no se distingue (p = 0,09).
+- **Comparación directa (Wilcoxon bilateral):** la altura de la GRU con aumento supera a IDyOMpy en 19/20 sujetos (p = 0,0004) y a IDyOM en 16/20 (p = 0,002). La GRU sin aumento no difiere de IDyOM en altura (p = 0,52).
+- **Estabilidad (semillas 2027 y 2028, sin permutaciones):**
+  - Altura de la GRU con aumento: d = 1,33 y 1,37; supera a IDyOMpy en 20/20 y 18/20 sujetos. **Robusto.**
+  - Ritmo de la GRU con aumento: d = −0,16 y −0,14 (frente a −2,52 con la semilla 2026), y por eso las cuatro medidas dan d = +0,77 y +0,87 (16/20, p < 0,001). El modelo rítmico de la semilla 2026 es una anomalía: también es el que peor predijo el ritmo de Bach. **El resultado de las cuatro medidas depende de la semilla: no es robusto.**
+  - GRU sin aumento: altura d = 0,93 y 0,93; ritmo −0,70 y −0,77; las cuatro +0,27 y +0,22.
+
+**Disociación música ↔ EEG (la pregunta central del bloque):** el orden en predicción musical (IDyOMpy < GRU con aumento < IDyOM < GRU sin aumento, en bits de altura) **no** coincide con el orden en EEG (GRU con aumento > IDyOM ≈ IDyOMpy ≈ GRU sin aumento). IDyOMpy, el mejor prediciendo la música, no es el mejor explicando el EEG; la GRU con aumento, peor en música que IDyOMpy, explica mejor la parte de altura del EEG, de forma robusta entre semillas. Predecir mejor la música no implica predecir mejor el EEG.
+
+**Análisis exploratorio (no estaba en D11; sin permutaciones):** EEG con el surprisal de los modelos de solo largo plazo de B5. Altura: IDyOMpy solo LTM d = 1,08 (17/20; música 4,14 bits) frente a IDyOMpy completo d = 0,60 (música 3,00 bits); IDyOM solo LTM d = 0,49 frente a 0,67. Dentro de IDyOMpy, quitar el STM empeora la predicción musical y mejora la del EEG. Los dos modelos con más ganancia en el EEG (GRU con aumento, IDyOMpy solo LTM) comparten no adaptarse a la pieza y haber visto transposiciones al entrenar. **Hipótesis, no conclusión:** con IDyOM (sin aumento) quitar el STM no ayuda, y la GRU con aumento sigue superando a IDyOMpy solo LTM (17/20).
+
+**Clasificación (D11):** música → **D** (la red no supera a IDyOM en música). EEG → la red no explica mejor el EEG en conjunto (resultado dependiente de la semilla), pero su sorpresa de **altura** sí, de forma robusta, pese a predecir peor la música que IDyOMpy. No se puede concluir que el cerebro implemente esa arquitectura: comparamos estimaciones computacionales de expectativa.
+
+**Limitaciones:** corpus pequeño (42.763 notas) y de otro estilo que el test; la GRU no aprende dentro de la pieza; el modelo rítmico es inestable fuera de dominio; `audio7` domina la media rítmica; un solo λ para todos los rasgos (como en B3); muchas comparaciones (las de altura de la GRU con aumento sobreviven a corregir por ≈ 15 pruebas); el análisis exploratorio no estaba previsto.
+
+**Resumen para README/diapositivas:** *Entrenamos redes recurrentes pequeñas con el mismo corpus que IDyOM y las congelamos antes de mirar Bach o el EEG. La red no predice la música mejor que IDyOM: le falta el aprendizaje dentro de cada pieza. Aun así, su sorpresa de altura explica el EEG mejor que la de IDyOM e IDyOMpy, de forma estable entre semillas. El modelo que mejor predice la música (IDyOMpy) no es el que mejor predice el cerebro: la calidad como modelo de la música y la correspondencia con la respuesta neural son dos cosas distintas.*

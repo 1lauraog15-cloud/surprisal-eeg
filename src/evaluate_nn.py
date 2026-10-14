@@ -84,7 +84,7 @@ def per_piece(res_vp, vp):
 def main():
     selection = json.loads((RES / "nn" / "selection.json").read_text())
     test = D.load_test()
-    for k, n in enumerate(PIECES):                            # mismo orden de notas que el EEG
+    for n in PIECES:                                          # mismo orden de notas que el EEG
         assert (test[n][0] == pd.read_csv(D.ROOT / "data" / "derived" / "notes" / f"{n}.csv").pitch).all()
     nn = nn_results(test, selection)
     refs = {name: {vp: pickle.load(open(str(path).format(vp=vp), "rb")) for vp in STREAM_VP.values()}
