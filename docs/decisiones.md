@@ -333,3 +333,26 @@ Diseño fijado en D11. Orden de los commits: diseño (D11) → modelos entrenado
 **Limitaciones:** corpus pequeño (42.763 notas) y de otro estilo que el test; la GRU no aprende dentro de la pieza; el modelo rítmico es inestable fuera de dominio; `audio7` domina la media rítmica; un solo λ para todos los rasgos (como en B3); muchas comparaciones (las de altura de la GRU con aumento sobreviven a corregir por ≈ 15 pruebas); el análisis exploratorio no estaba previsto.
 
 **Resumen para README/diapositivas:** *Entrenamos redes recurrentes pequeñas con el mismo corpus que IDyOM y las congelamos antes de mirar Bach o el EEG. La red no predice la música mejor que IDyOM: le falta el aprendizaje dentro de cada pieza. Aun así, su sorpresa de altura explica el EEG mejor que la de IDyOM e IDyOMpy, de forma estable entre semillas. El modelo que mejor predice la música (IDyOMpy) no es el que mejor predice el cerebro: la calidad como modelo de la música y la correspondencia con la respuesta neural son dos cosas distintas.*
+
+## D13 — Auditoría C3: robustez del resultado de altura de la GRU con aumento
+
+Sin entrenar nada ni elegir nada; mismo surprisal congelado (semilla 2026) y mismo pipeline (`src/audit_c3.py`, que reproduce exactamente los valores de C2; `results/nn/c3_*.csv`).
+
+1. **Dropout:** se aplica como capa aparte, `nn.Dropout(0.2)`, sobre la salida de la GRU antes de la capa lineal. Está activo al entrenar y apagado al evaluar (comprobado). `nn.GRU` tiene `dropout = 0` (con 1 capa no tendría efecto): **no hay dropout recurrente**, como estaba diseñado.
+2. **Dejando fuera cada pieza** (se quita del entrenamiento y del test; 10 versiones):
+   - frente a AO: d = 0,88–1,33 (16–18/20 sujetos; p ≤ 0,0012);
+   - frente a IDyOMpy: d = 0,89–2,07 (18–20/20; p ≤ 0,0009);
+   - frente a IDyOM: d = 0,53–1,60 (15–20/20; p ≤ 0,011; el mínimo, sin `audio9`).
+   Ninguna pieza sostiene el resultado por sí sola.
+3. **Dejando fuera cada sujeto:** frente a AO, d = 1,09–1,25; frente a IDyOMpy, 1,18–1,58; frente a IDyOM, 0,77–1,26. Ningún sujeto lo sostiene por sí solo.
+4. **Por pieza (descriptivo):** la ventaja media de la GRU sobre IDyOMpy es positiva en las 10 piezas (de +0,0001 en `audio5` a +0,0034 en `audio1`); la GRU es mejor en 10–20 de los 20 sujetos según la pieza. El efecto está repartido, no concentrado.
+5. **Desacuerdo nota a nota frente a contribución al EEG:** no se puede hacer limpiamente con este pipeline. El TRF evalúa la predicción de una señal continua, y las respuestas de notas sucesivas se solapan (una nota cada ~150 ms con una ventana de 350 ms), así que no hay una contribución por nota separable. Aproximación descriptiva por pieza (n = 10): la correlación entre el desacuerdo medio de surprisal de altura y la ventaja en el EEG es r = +0,55. No es un contraste.
+6. **Ritmo:** en música, 1,21 / 0,77 / 0,78 bits (semillas 2026 / 2027 / 2028). Sin `audio7`: 0,74 / 0,69 / 0,71. En `audio7`: 5,49 / 1,42 / 1,42. En EEG: d = −2,52 / −0,16 / −0,14. Con la semilla 2026 y **sin `audio7`, la penalización desaparece** (d = +0,05; 11/20), con cualquier otra pieza excluida sigue (d de −2,75 a −1,60). El control barajado (semilla 2026) da real peor que barajado (p = 1,0). El aumento de datos multiplica las semicorcheas del entrenamiento (de 2.740 a 27.433; D11). **Clasificación: inestable** (depende de la semilla y de una sola pieza con ornamentos raros).
+7. **Veredicto.** Se mantiene: *"La GRU con aumento no predijo la música mejor que IDyOMpy, pero su sorpresa de altura aportó una predicción incremental del EEG, más allá de la acústica y los onsets, mayor que la de IDyOMpy e IDyOM y estable entre semillas."* Matices:
+   - el efecto es pequeño en términos absolutos (ΔR medio +0,0023 sobre r ≈ 0,08);
+   - frente a IDyOM es más débil que frente a IDyOMpy (d mínimo 0,53);
+   - un solo conjunto de datos (20 sujetos, 10 piezas de un compositor) y muchas comparaciones;
+   - un solo λ;
+   - la GRU predice la altura de Bach **mejor que IDyOM**, aunque peor que IDyOMpy;
+   - la explicación "sin STM + transposiciones" es **solo una hipótesis** (D12, análisis exploratorio);
+   - no implica que el cerebro implemente una GRU.

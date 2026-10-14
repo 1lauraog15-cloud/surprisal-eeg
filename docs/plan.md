@@ -36,6 +36,7 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 | C1 | ✓ PyTorch 2.14.1 (conda-forge) y corpus como secuencias (`src/nn_data.py`); comprobación del aumento de IDyOMpy (D11) | 2–3 | — |
 | C2 | ✓ 24 GRU entrenadas y congeladas por validación; en Bach no superan a IDyOM (resultado D), solo a los modelos de solo LTM (D12) | 4–6 | C1 |
 | C3 | ✓ EEG: la sorpresa de altura de la GRU con aumento explica mejor el EEG que IDyOM/IDyOMpy (robusto entre semillas); el ritmo resta; disociación música ↔ EEG (D12) | 2–3 | B3, C2 |
+| C3b | ✓ Auditoría de robustez del resultado de altura (`src/audit_c3.py`): estable dejando fuera piezas y sujetos; ritmo inestable (D13) | 1 | C3 |
 
 ## Bloque D — Extensión flamenca: enculturación simulada (≈ 8–12 h)
 *No es evidencia en humanos: no hay EEG de oyentes flamencos.*
