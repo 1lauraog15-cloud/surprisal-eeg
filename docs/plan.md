@@ -33,9 +33,9 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 ## Bloque C — Modelo neuronal pequeño (≈ 9–13 h)
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
-| C1 | Instalar PyTorch (≈ 1 GB) y convertir el corpus a secuencias (altura, intervalo temporal) | 2–3 | — |
-| C2 | LSTM o transformer pequeño; validación por piezas; comparar su predicción de notas con IDyOMpy | 4–6 | C1 |
-| C3 | Surprisal del modelo → TRF; comparar con IDyOMpy (pregunta 2) | 2–3 | B3, C2 |
+| C1 | ✓ PyTorch 2.14.1 (conda-forge) y corpus como secuencias (`src/nn_data.py`); comprobación del aumento de IDyOMpy (D11) | 2–3 | — |
+| C2 | GRU de altura y de ritmo, con y sin aumento; validación por melodías; predicción de Bach frente a IDyOMpy e IDyOM (pregunta C1) | 4–6 | C1 |
+| C3 | Surprisal de la red → TRF con el pipeline de B3/B5 y control barajado (pregunta C2) | 2–3 | B3, C2 |
 
 ## Bloque D — Extensión flamenca: enculturación simulada (≈ 8–12 h)
 *No es evidencia en humanos: no hay EEG de oyentes flamencos.*

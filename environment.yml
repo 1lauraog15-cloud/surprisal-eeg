@@ -13,6 +13,8 @@ dependencies:
   - matplotlib
   - scikit-learn
   - mne              # EEG: canales, montaje, filtros, TRF (ReceptiveField)
+  - pytorch=2.14.1   # bloque C (GRU). De conda-forge, no de PyPI: la rueda de PyPI trae su propio
+                     # libomp, que choca con el de conda-forge (OMP Error #15) y aborta el proceso
   - jupyterlab
   - ipykernel
   - pip
@@ -20,4 +22,3 @@ dependencies:
       # leer las MIDI de los estímulos. Desde PyPI: la versión de conda-forge
       # (0.2.9) no funciona con NumPy 2 ni con setuptools >= 81
       - pretty_midi>=0.2.10
-  # PyTorch se añadirá en la semana 3, si hace falta

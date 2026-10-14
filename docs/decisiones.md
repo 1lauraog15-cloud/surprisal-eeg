@@ -245,3 +245,38 @@ IDyOMpy predice mejor las melodías de Bach en 10/10 piezas para la altura (Wilc
 **Limitaciones:** el aumento de datos y la combinación de modelos no se pueden igualar entre implementaciones (por eso se usaron variantes diagnósticas); solo se comparó la configuración `cpitch`/`bioi` (IDyOM suele usar más viewpoints, p. ej. intervalos, que podrían predecir mejor la música); entropía de IDyOMpy aproximada; las variantes de IDyOMpy fallan si se ejecutan a la vez (comparten `.TEMP`), así que `run_b5.sh` las ejecuta en serie.
 
 **Resumen para README/diapositivas:** *Repetimos el análisis con el IDyOM original de Pearce, con la misma configuración que IDyOMpy. Las dos implementaciones dan sorpresas nota a nota solo moderadamente parecidas (r ≈ 0,6), y casi idénticas (r ≈ 0,97) cuando se apagan el aumento de datos de IDyOMpy y el modelo de corto plazo. IDyOMpy predice mejor la música. Sin embargo, el resultado de EEG es el mismo con las dos: una vez controlado el momento de cada nota, la sorpresa melódica no mejora de forma neta la predicción del EEG; solo la sorpresa de altura aporta un efecto pequeño y consistente.*
+
+## D11 — Bloque C: diseño del modelo neuronal, fijado antes de entrenar
+
+**Preguntas separadas.** C1: ¿predice una red pequeña la música (las 10 piezas de Bach, nunca vistas) mejor que IDyOM? C2: ¿explica su surprisal el EEG mejor que el de IDyOM, con acústica y onsets ya controlados? "Mejor" en C1 no implica "mejor" en C2.
+
+**Datos y fugas**
+- Entrenamiento: las mismas 947 melodías que IDyOMpy e IDyOM (`data/derived/idyom_lisp/corpus_largeWestern`; 42.763 notas; longitud 8–185, mediana 42; alturas 47–86; 21 valores de intervalo). Ningún estímulo está en el corpus: el fragmento común más largo con cualquier melodía mide 7–11 intervalos de altura (patrones genéricos, como en D1).
+- Test: las 10 piezas de Bach (7.839 notas; 301–1.604 notas; alturas 55–93). 7 alturas (67 notas) y 3 intervalos (16 notas) del test no aparecen en el entrenamiento. Hay un cambio grande de estilo: en Bach dominan las semicorcheas (73 % de los intervalos); en el corpus, el 6,5 %.
+- División 85/15 **por melodía**, estratificada por subcorpus, semilla 2026. El aumento de datos se aplica **después** de dividir y solo al entrenamiento; la validación usa siempre las melodías originales.
+- **Bach es test, no validación:** ninguna decisión (arquitectura, aumento, hiperparámetros, época, semilla) se toma mirando las piezas de Bach. **El EEG queda cerrado** hasta que los modelos estén congelados.
+
+**Representación (la misma que IDyOMpy/IDyOM, `src/nn_data.py`):** altura MIDI; intervalo entre inicios en 1/24 de negra. Dos redes separadas: la de altura solo ve alturas y la de ritmo solo intervalos (como `cpitch` y `bioi`), así no reciben información que IDyOM no tenía y el surprisal de altura y el de ritmo salen por separado. Vocabularios fijados a priori: 128 alturas MIDI y los intervalos 0–192, más un símbolo de inicio. Entrada = inicio + secuencia[:-1]; objetivo = secuencia. La primera nota no tiene intervalo: no se predice y su surprisal rítmico es 0 (igual que D7).
+
+**Dos condiciones co-principales (el aumento es una variable experimental, no una técnica):**
+- **Sin aumento:** se compara sobre todo con IDyOM (y su LTM), que tampoco aumenta datos.
+- **Con aumento:** el mismo de IDyOMpy, para comparar en un régimen de datos equivalente. Altura: transposiciones de −6 a +5 semitonos. Ritmo: las variantes de tempo de IDyOMpy (`data.augmentRythm`).
+
+**Comprobación de las variantes de tempo de IDyOMpy** (con su propio código y con nuestra réplica, que da exactamente lo mismo):
+- `length` en IDyOMpy son exactamente los intervalos entre inicios (`score.duration[:-1]`; las 947 listas coinciden con nuestra representación). La rama se decide con su media: > 24 → ×½ y ×¼ (219 melodías); < 10 → ×2 y ×4 (15); resto → ×½ (713). La rama "< 7" nunca se alcanza. En total, 1.181 variantes.
+- **Consecuencia:** el aumento casi siempre acelera. Las semicorcheas pasan de 2.740 a 27.433 (2.740 + 24.693). El ritmo de entrenamiento se parece mucho más al de Bach. No es una fuga (la regla es fija y no mira el test), pero explica parte de la ventaja rítmica de IDyOMpy y hay que contarlo.
+- Efectos menores: el redondeo crea valores nuevos (1, 2, 10, 15, 21, 33; el 2 y el 21 aparecen en el test); solo 4 melodías cambian de proporciones; 2 variantes coinciden con una melodía original y 21 se repiten entre sí; ningún intervalo se vuelve 0; el máximo (144) cabe en el vocabulario. No obliga a cambiar el diseño.
+
+**Modelo y entrenamiento (`src/nn_model.py`, `src/train_nn.py`):**
+- GRU de 1 capa, embedding 32, estado oculto 64; única alternativa: estado oculto 128.
+- Dropout 0,2 sobre la salida de la GRU; Adam (lr = 1e-3); lotes de 32 melodías con relleno y máscara.
+- Parada temprana sobre la pérdida de validación (paciencia 10, máximo 200 épocas). Checkpoint = época con menor pérdida de validación.
+- 2 flujos (altura, ritmo) × 2 condiciones × 2 tamaños × 3 semillas (2026, 2027, 2028) = 24 entrenamientos.
+- **Regla de tamaño:** para cada flujo y condición, el tamaño con menor pérdida de validación media en las 3 semillas; si la diferencia relativa es < 1 %, se elige 64 (el más pequeño).
+- **Regla del modelo que entra al EEG:** la semilla 2026 del tamaño elegido, para cada condición. Las semillas 2027 y 2028 solo miden estabilidad (música y, sin permutaciones, EEG); nunca se eligen.
+
+**Evaluación:**
+- Cada pieza de Bach se procesa entera de principio a fin (la red no aprende dentro de la pieza: solo tiene su estado interno, sin un equivalente al STM de IDyOM).
+- Surprisal = −log₂ P (bits); entropía de la distribución predictiva (bits).
+- C1: sorpresa media por nota y por pieza; comparación pareada en las 10 piezas frente a IDyOMpy e IDyOM completos y frente a sus versiones solo LTM (B5).
+- C2: el pipeline de B3/B5 sin cambios (`run_trf_surprisal.py --source`): AO, AO+Mp, AO+Mo y AO+M, con M = sorpresa y entropía, como en B3; control barajado con 100 permutaciones por separado para M, Mp y Mo.
