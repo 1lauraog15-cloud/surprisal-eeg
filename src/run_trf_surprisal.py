@@ -19,7 +19,7 @@ B5: --source cambia SOLO la fuente del surprisal (IDyOM original en vez de IDyOM
 demás es idéntico. --perm-models repite el control barajado también para AO+Mp y AO+Mo.
 
 Uso:    python src/run_trf_surprisal.py [sujetos ...] [--perm 100]
-                [--source idyompy|lisp_m20|lisp_mnil] [--perm-models AO+M AO+Mp AO+Mo]
+                [--source idyompy|lisp_m20|lisp_mnil|nn_aug|nn_noaug|...] [--perm-models AO+M AO+Mp AO+Mo]
 Salida: results/b3_trf_surprisal[_<source>].csv  (r por sujeto y modelo)
         results/b3_trf_surprisal[_<source>].npz  (r por canal, pesos de AO+M, ΔR nulos)
         (sin sufijo solo con las opciones por defecto, que reproducen B3)
@@ -49,7 +49,10 @@ OUT = F.ROOT / "results"
 LISP = F.ROOT / "data" / "derived" / "idyom_lisp"
 SOURCES = {"idyompy": None,                                        # B1 (por defecto)
            **{f"lisp_{r}": {vp: LISP / f"lisp_{vp}_{r}.pickle" for vp in ("pitch", "length")}
-              for r in ("m20", "mnil")}}                            # IDyOM original (B5)
+              for r in ("m20", "mnil")},                            # IDyOM original (B5)
+           **{f"nn_{c}{s}": {vp: F.ROOT / "data" / "derived" / "nn" / f"nn_{c}{s}_{vp}.pickle"
+                             for vp in ("pitch", "length")}
+              for c in ("noaug", "aug") for s in ("", "_s2027", "_s2028")}}   # GRU congelada (bloque C)
 
 
 def build_features(stim, source="idyompy"):

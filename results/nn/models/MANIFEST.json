@@ -1,0 +1,17 @@
+{
+ "regla": "D11: tama\u00f1o por validaci\u00f3n media (empate <1% -> 64); EEG = semilla 2026; 2027/2028 = estabilidad",
+ "sha256": {
+  "pitch_aug_h128_s2026.pt": "dc78adb71bf9fe0cff0ccba46ce5ec7636a1ee348f560857bffe2bc792850461",
+  "pitch_aug_h128_s2027.pt": "7d897ca2d7f66420dae716b1ca6f685aef32b1c58a25faa9e01c03b97ec0ac5c",
+  "pitch_aug_h128_s2028.pt": "83c55a50385e84796a88f7871244d0076815edf393003914e9a9364cebe769ff",
+  "pitch_noaug_h128_s2026.pt": "6954aca11060a51ed9cec965e3ac789e72b2703c315685a72138b0acf5cb76c7",
+  "pitch_noaug_h128_s2027.pt": "d68b2de4091f82d0cfbe3a0c0355a3f3e72bafdd5d8715030d7d0a3b682f52bc",
+  "pitch_noaug_h128_s2028.pt": "f68f55386b4ca8e4b36e0ba2d88cd60e5842960279fdc2f472f6acd2da0283c3",
+  "rhythm_aug_h128_s2026.pt": "bd82f26a22024002b4c1014b3a27e4ddcc96a0c445eb1068f6e95f64a3bc6196",
+  "rhythm_aug_h128_s2027.pt": "263fd4b2677c98c8992b55bb9112010a7911c0959ef47fbe831508d308bf6e89",
+  "rhythm_aug_h128_s2028.pt": "dcb2332801160bbb3f3d18b5d22dbb2418d6b7a82270f061bf06a20899e5bd52",
+  "rhythm_noaug_h64_s2026.pt": "f8bd8454e30cba2ab9526501c2738d2999516b6cbb8a69b2d946888a4a411f52",
+  "rhythm_noaug_h64_s2027.pt": "76f080d8b2e66d51625d8464764675b91cb1a88eb32e973ebb5866d365ca25d2",
+  "rhythm_noaug_h64_s2028.pt": "f5ef8581468e1c44fa97a5cc8202fd31e661a7170cf09472687bb25541353aa1"
+ }
+}

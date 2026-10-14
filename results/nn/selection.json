@@ -1,0 +1,34 @@
+{
+ "pitch_aug": {
+  "hidden": 128,
+  "seed": 2026,
+  "val_bits_mean": {
+   "64": 2.47696,
+   "128": 2.41292
+  }
+ },
+ "pitch_noaug": {
+  "hidden": 128,
+  "seed": 2026,
+  "val_bits_mean": {
+   "64": 2.50566,
+   "128": 2.47408
+  }
+ },
+ "rhythm_aug": {
+  "hidden": 128,
+  "seed": 2026,
+  "val_bits_mean": {
+   "64": 1.09845,
+   "128": 1.07438
+  }
+ },
+ "rhythm_noaug": {
+  "hidden": 64,
+  "seed": 2026,
+  "val_bits_mean": {
+   "64": 1.07515,
+   "128": 1.07053
+  }
+ }
+}
