@@ -46,6 +46,7 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 | D2 | ✓ Split flamenco por cantaor y corpus occidental igualado en notas (`src/d_split.py`, D14) | 1–2 | D1 |
 | D3 | ✓ GRU occidental y GRU flamenca, mismo procedimiento que C, congeladas (`src/d_train.py`) | 1 | C, D2 |
 | D4 | ✓ Matriz de predicción, ΔS en Bach frente a registro e intervalo, ejemplos y figuras (`src/d_evaluate.py`): cada modelo predice mejor su corpus; en Bach la diferencia es sobre todo registro (D15) | 2–3 | D3 |
+| D5 | ✓ Auditoría final (`src/d_audit_final.py`): cifras de registro verificadas y estables en 3 semillas; p de la interacción retirado; bloque D cerrado como exploratorio (D16) | 1 | D4 |
 
 ## Bloque E — Comunicación (≈ 10–14 h)
 | # | Tarea | Horas | Depende de |

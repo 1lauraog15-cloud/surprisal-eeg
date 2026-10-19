@@ -414,7 +414,7 @@ Prueba de concepto pequeña: **la misma arquitectura, con la misma cantidad de e
 **Entrenamiento:**
 - 6 GRU: occidental y flamenca × 3 semillas, con 82.848 parámetros cada una.
 - Ninguna llega al máximo de épocas: las flamencas paran en las épocas 58–72 y las occidentales en las 27–33.
-- No se eligió nada: tamaño, semilla principal y procedimiento venían fijados de C y D14.
+- No se eligió nada en D: tamaño, semilla principal y procedimiento venían fijados de C y D14. *(Corregido en D16: el tamaño 128 se eligió en C con un conjunto que en D es el test occidental.)*
 - La flamenca con semilla 2026 se reentrenó tras una interrupción y reprodujo la misma época, con pesos iguales salvo diferencias de 10⁻⁷.
 
 **Matriz de predicción (bits/nota, semilla 2026; entre paréntesis, el rango de las 3 semillas):**
@@ -427,8 +427,8 @@ Prueba de concepto pequeña: **la misma arquitectura, con la misma cantidad de e
 - **Especificidad de corpus: sí.** ΔS = S_flamenco − S_occidental:
   - en el test occidental: +0,50 bits, con ΔS > 0 en 128 de 132 melodías;
   - en el flamenco automático: −0,47 (12/12 pistas);
-  - en el flamenco manual: −0,34 (20/20 grabaciones);
-  - la interacción occidental frente a flamenco da p < 10⁻⁶ (Mann-Whitney) en las 3 semillas.
+  - en el flamenco manual: −0,34 (20/20 grabaciones con la semilla 2026; 19/20 con la 2027);
+  - ~~la interacción occidental frente a flamenco da p < 10⁻⁶ (Mann-Whitney) en las 3 semillas~~ *(retirado en D16: el resultado se informa de forma descriptiva).*
 - **Robustez:** el cruce no depende del registro (todas las notas de los tests musicales están en el soporte común) ni de los casi-duplicados (con ellos, +0,51).
 - **Transcripción:**
   - el patrón aparece con la transcripción manual;
@@ -437,8 +437,8 @@ Prueba de concepto pequeña: **la misma arquitectura, con la misma cantidad de e
 
 **Bach (D8):**
 - En conjunto sorprende más al modelo flamenco: ΔS = +1,35 bits por nota, positivo en las 10 piezas. Pero **es sobre todo registro**:
-  - las 1.047 notas fuera del soporte común (> Sol#5) aportan el 77 % del ΔS total (+7,8 bits por nota);
-  - dentro del soporte común, ΔS = +0,35;
+  - las 1.047 notas fuera del soporte común (> Sol#5) aportan el 77 % del ΔS total, **con signo** (+7,8 bits por nota); con valores absolutos, el 45 % (D16);
+  - dentro del soporte común, ΔS = +0,35 (0,35–0,64 según la semilla);
   - en el núcleo del corpus flamenco (Sol3–Do5, percentiles 1–99 de su train; exploratorio), ΔS = −0,20 (−0,12 y −0,52 con las otras semillas): ahí Bach **no** sorprende más al modelo flamenco.
 - Dentro del soporte común, la altura explica el 33 % de la varianza de ΔS por nota, el intervalo el 23 % y los dos juntos el 51 %.
 - En el núcleo, el intervalo pesa más que la altura (30 % frente a 15 %):
@@ -452,7 +452,7 @@ Prueba de concepto pequeña: **la misma arquitectura, con la misma cantidad de e
 - Bach se parece poco a los dos: 1,6 % de repeticiones frente a ~22 %, y un salto medio de 3,7 semitonos.
 
 **Ejemplos (D9, regla de D14):**
-- Las 8 notas de Bach con mayor |ΔS| dentro del soporte común son todas agudas (Fa#5–Sol#5, el techo del soporte común), casi siempre al principio de una pieza o tras un pasaje agudo, con ΔS de +8,5 a +11,5 bits.
+- Las 8 notas de Bach con mayor |ΔS| dentro del soporte común son todas agudas (Fa#5–Sol#5, el techo del soporte común), 4 de ellas entre las 5 primeras notas de una pieza y las otras 4 justo después de notas agudas (La5–Do6), con ΔS de +8,5 a +11,5 bits.
 - La regla no encontró ejemplos de "misma altura, distinta expectativa melódica": el desacuerdo más fuerte es de registro.
 
 **Afirmación aceptable:** *entrenar la misma arquitectura, con la misma cantidad de notas, en corpus distintos produce expectativas estadísticas distintas: cada modelo predice mejor su propio corpus, también con transcripción manual. Sobre Bach, la mayor parte de la diferencia se explica por el registro.* Es una demostración computacional de enculturación simulada, no evidencia sobre oyentes.
@@ -466,3 +466,73 @@ Prueba de concepto pequeña: **la misma arquitectura, con la misma cantidad de e
 - 7 de los 15 cantaores del test manual están en el train flamenco.
 - El registro de Bach está fuera del rango del cante.
 - El análisis por bandas de registro es exploratorio.
+
+## D16 — Auditoría final del bloque D y cierre
+
+Sin entrenar ni reentrenar nada. `src/d_audit_final.py` lee las predicciones por nota ya guardadas (`results/d/d8_bach_notes.csv`) y escribe `results/d/d10_register_audit.csv` y `d10_seed_stability.csv`. Las figuras se regeneraron con los modelos congelados, y todos los CSV de resultados salieron idénticos byte a byte.
+
+**1. Descomposición por registro en Bach (comprobada):**
+- Todas las cifras usan las mismas **7.839 notas**, alineadas con las MIDI de Bach.
+- **Soporte común:** la intersección de las alturas de train vistas tras el aumento (−6..+5). Flamenco 47–80 y occidental 42–89; las dos sin huecos, así que el rango 47–80 y el conjunto observado coinciden exactamente.
+- **Fuera del soporte:** 1.047 notas, todas más agudas que Sol#5.
+- **Núcleo flamenco:** percentiles 1–99 del train flamenco sin aumento (55–72). **Borde:** 73–80.
+- Las medias ponderadas de los grupos reproducen exactamente la media global.
+- El 77 % del informe era el aporte **con signo** (suma del ΔS del grupo dividida por la suma total). Con valores absolutos, el aporte es del 45 %.
+
+| Semilla 2026 | N | ΔS medio | ΔS sumado | Aporte con signo | Aporte absoluto |
+|---|---|---|---|---|---|
+| Todo Bach | 7.839 | +1,355 | 10.626 | 100 % | 100 % |
+| Soporte común | 6.792 | +0,354 | 2.407 | 23 % | 55 % |
+| Fuera del soporte | 1.047 | +7,849 | 8.218 | 77 % | 45 % |
+| Núcleo flamenco (55–72) | 3.577 | −0,198 | −710 | −7 % | 25 % |
+| Borde (73–80) | 3.215 | +0,970 | 3.117 | 29 % | 31 % |
+
+**2. Estabilidad entre semillas (sin elegir ninguna):**
+
+| Semilla | S occidental en Bach | S flamenco en Bach | ΔS global | ΔS soporte común | Aporte fuera (con signo) | ΔS núcleo |
+|---|---|---|---|---|---|---|
+| 2026 | 4,008 | 5,363 | +1,36 | +0,35 | 77 % | −0,20 |
+| 2027 | 4,008 | 5,837 | +1,83 | +0,64 | 70 % | −0,12 |
+| 2028 | 4,096 | 5,814 | +1,72 | +0,59 | 70 % | −0,52 |
+
+- Las medias occidentales de 2026 y 2027 coinciden por casualidad (4,0079 frente a 4,0084). Son modelos distintos: 6 hashes diferentes y una correlación por nota de 0,88.
+- **La interpretación es estable:** en las tres semillas, el 70–77 % del ΔS neto viene de las notas fuera del soporte. Sumando el borde, las notas por encima del núcleo flamenco explican más del 100 % del ΔS neto, porque en el núcleo ΔS es negativo en las tres semillas.
+- **Matiz:** esto vale para la diferencia **neta** (media). Nota a nota hay desacuerdos de los dos signos también dentro del núcleo: el 25 % del |ΔS| total. No se han identificado como diferencias de gramática melódica.
+
+**3. Predicción cruzada (comprobada):**
+- En las tres semillas, el modelo occidental predice mejor el test occidental, y el flamenco predice mejor el flamenco automático y el manual.
+- Por secuencia gana el modelo del propio corpus en:
+  - el test occidental: 128–131 de 132 melodías;
+  - el flamenco automático: 12/12 pistas (8 cantaores);
+  - el flamenco manual: 19–20 de 20 grabaciones (15 cantaores).
+- **Corrección sobre selección de modelos:** ni Bach ni los tests de D se usaron para nada en D. Pero el tamaño oculto (128 frente a 64) se eligió en C con la pérdida de validación de C, y esas 143 melodías son el test occidental de D. Ningún peso de D las ha visto, el tamaño es el mismo para los dos modelos y la diferencia entre tamaños en C fue de 0,06 bits, frente a una ventaja occidental de 0,50 bits en D. Se documenta como una contaminación menor del test occidental, no como sesgo demostrado.
+
+**4. Validez estadística de la interacción (corregida):**
+- La unidad era la secuencia, no la nota, y ΔS es una diferencia pareada (los dos modelos sobre la misma secuencia). Eso estaba bien.
+- Pero el p de Mann-Whitney (≈ 10⁻⁸ y 10⁻¹²) no está justificado como afirmación general:
+  - trata como independientes pistas que comparten cantaor (12 pistas de 8 cantaores; 20 de 15);
+  - pesa igual secuencias cortas y largas;
+  - y sobre todo es condicional a dos modelos entrenados con un solo corpus de cada tipo: no recoge la variabilidad de entrenamiento ni de muestreo de corpus, y por eso no generaliza a "occidental" frente a "flamenco".
+- **Se retira el p** y el resultado se informa de forma descriptiva: el número de secuencias en las que gana el modelo del propio corpus, igual en las tres semillas.
+
+**5. Figuras:**
+- Los títulos son descriptivos, los ejes llevan unidades y los valores coinciden con la auditoría (semilla 2026, barras con el rango de 3 semillas). Se añadió la etiqueta del eje x.
+- `d_bach_ejemplo.png` muestra un desacuerdo de **registro**: notas por encima del núcleo flamenco, al principio de una pieza. Se retituló para decirlo explícitamente.
+- **Recomendación: no usarla en la charla como ejemplo de expectativa melódica.** El mensaje de Bach ya lo da el panel derecho de `d_matriz_registro.png`. No se buscó otro ejemplo.
+
+**6. Confusiones que siguen (no se eliminan con experimentos nuevos):**
+- Los corpus de entrenamiento difieren en la longitud de las secuencias: pistas enteras de ~280 notas frente a melodías de ~42.
+- Difieren en registro: el cante, más grave y estrecho, frente al corpus occidental.
+- La transcripción automática del flamenco tiene muchos errores: 39–46 % de acuerdo en inicio y altura con la manual, y más saltos de octava.
+- El test manual tiene grabaciones no vistas, pero 7 de sus 15 cantaores están en el train flamenco.
+- La microtonalidad ya se perdió al transcribir en semitonos.
+- El flamenco mezcla 10 familias de estilo.
+- Son dos corpus concretos (canciones populares y corales europeas frente a cante de antologías), no representaciones completas de dos culturas musicales.
+- Igualar el número de notas no iguala toda la experiencia estadística: número y longitud de secuencias, pasos de gradiente por época, variedad de tonalidades y estilos.
+- No se ha medido enculturación humana ni EEG de oyentes flamencos.
+
+**7. Afirmación final defendible:**
+*Dos redes idénticas, entrenadas con el mismo número de notas de un corpus occidental (canciones populares y corales) y de un corpus de cante flamenco transcrito automáticamente, desarrollaron ventajas predictivas específicas de su corpus: cada una predijo mejor el material no visto de su propio corpus, en las tres semillas y también con transcripciones manuales. Sobre Bach, la mayor parte de la diferencia neta de sorpresa (70–77 %) se debe a notas fuera del rango de alturas compartido; en el registro central del corpus flamenco, el modelo flamenco no se sorprendió más que el occidental. No se identificaron diferencias claras de expectativa melódica.*
+- Es enculturación simulada, no evidencia sobre oyentes, cerebros ni culturas musicales completas.
+
+**Decisión:** el bloque D se cierra como prueba de concepto exploratoria. Lo siguiente es preparar la charla (bloque E), sin más modelos.
