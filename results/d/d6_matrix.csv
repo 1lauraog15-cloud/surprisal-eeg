@@ -1,0 +1,43 @@
+modelo,semilla,test,notas,bits
+Occidental,2026,Occidental,6127,2.4654
+Occidental,2026,Occidental (con casi-duplicados),6434,2.4665
+Occidental,2026,Flamenco automático,3374,3.3817
+Occidental,2026,Flamenco manual,6025,2.7723
+Occidental,2026,"Mismas 20, automática",4856,3.1161
+Occidental,2026,Bach,7839,4.0079
+Occidental,2026,Bach (soporte común),6792,3.8189
+Occidental,2027,Occidental,6127,2.4671
+Occidental,2027,Occidental (con casi-duplicados),6434,2.4676
+Occidental,2027,Flamenco automático,3374,3.3952
+Occidental,2027,Flamenco manual,6025,2.7503
+Occidental,2027,"Mismas 20, automática",4856,3.0983
+Occidental,2027,Bach,7839,4.0084
+Occidental,2027,Bach (soporte común),6792,3.8244
+Occidental,2028,Occidental,6127,2.4750
+Occidental,2028,Occidental (con casi-duplicados),6434,2.4760
+Occidental,2028,Flamenco automático,3374,3.3402
+Occidental,2028,Flamenco manual,6025,2.7236
+Occidental,2028,"Mismas 20, automática",4856,3.1031
+Occidental,2028,Bach,7839,4.0960
+Occidental,2028,Bach (soporte común),6792,3.8869
+Flamenco,2026,Occidental,6127,2.9302
+Flamenco,2026,Occidental (con casi-duplicados),6434,2.9395
+Flamenco,2026,Flamenco automático,3374,2.8965
+Flamenco,2026,Flamenco manual,6025,2.4379
+Flamenco,2026,"Mismas 20, automática",4856,2.7239
+Flamenco,2026,Bach,7839,5.3634
+Flamenco,2026,Bach (soporte común),6792,4.1734
+Flamenco,2027,Occidental,6127,2.9294
+Flamenco,2027,Occidental (con casi-duplicados),6434,2.9401
+Flamenco,2027,Flamenco automático,3374,2.8839
+Flamenco,2027,Flamenco manual,6025,2.4360
+Flamenco,2027,"Mismas 20, automática",4856,2.7241
+Flamenco,2027,Bach,7839,5.8370
+Flamenco,2027,Bach (soporte común),6792,4.4652
+Flamenco,2028,Occidental,6127,2.9215
+Flamenco,2028,Occidental (con casi-duplicados),6434,2.9300
+Flamenco,2028,Flamenco automático,3374,2.8928
+Flamenco,2028,Flamenco manual,6025,2.4446
+Flamenco,2028,"Mismas 20, automática",4856,2.7246
+Flamenco,2028,Bach,7839,5.8143
+Flamenco,2028,Bach (soporte común),6792,4.4784

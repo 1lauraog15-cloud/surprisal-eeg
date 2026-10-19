@@ -1,0 +1,81 @@
+key,artist,singer,family,notes,set
+001_FernandoTerremoto_Fandangos,Fernando Terremoto,fernando terremoto,Fandangos,220,val
+002_ManuelSotoSordera_Fandangos,Manuel Soto,manuel soto,Fandangos,257,train
+003_RafaelRomero_Fandangos,Rafael Romero,rafael romero,Fandangos,203,test
+005_Fosforito_Fandangos,Fosforito,fosforito,Fandangos,233,train
+010_ManoloCaracol_Fandangos,Manolo Caracol,manolo caracol,Fandangos,206,train
+011_AntonioMairena_TientosTangos,Antonio Mairena,antonio mairena,Tientos,274,train
+012_AurelioSelles_TientosTangos,Aurelio Selles,aurelio selles,Tientos,413,test
+013_ManuelSotoSordera_TientosTangos,Manuel Soto,manuel soto,Tientos,491,train
+014_FernandoTerremoto_TientosTangos,Fernando Terremoto,fernando terremoto,Tientos,166,val
+015_LuisTorresJoselero_TientosTangos,Luis Torres Joselero,luis torres joselero,Tientos,304,train
+016_DiegoClavel_TientosTangos,Diego Clavel,diego clavel,Tientos,404,train
+020_Camaron_TientosTangos,Camarón de La Isla,camarón de la isla,Tientos,191,train
+021_JuanTalega_Soleares,Juan Talega,juan talega,Soleares,320,test
+022_TioGregorioBorrico_Soleares,Tio Gregorio Borrico,tio gregorio borrico,Soleares,291,test
+023_PerrateDeUtrera_Soleares,Perrate de Utrera,perrate de utrera,Soleares,234,train
+025_SantiagoDanday_Soleares,Santiago Donday,santiago donday,Soleares,300,train
+026_FernandoTerremoto_Soleares,Fernando Terremoto,fernando terremoto,Soleares,197,val
+027_ManuelSotoSordero_Soleares,Manuel Soto,manuel soto,Soleares,470,train
+028_TiaAnicaLaPirinaca_Soleares,Tia Anica la Piriñaca,tia anica la piriñaca,Soleares,406,train
+029_JoseMenese_Soleares,Jose Menese,jose menese,Soleares,456,train
+031_ManuelAgujetas_Seguiriyas,Manuel Agujetas,manuel agujetas,Seguiriyas,194,train
+032_FernandoTerremoto_Seguiriyas,Fernando Terremoto,fernando terremoto,Seguiriyas,305,val
+033_ManuelAgujetas_Seguiriyas,Manuel Agujetas,manuel agujetas,Seguiriyas,196,train
+034_JoseMenese_Seguiriyas,Jose Menese,jose menese,Seguiriyas,465,train
+035_DiegoClavel_Seguiriyas,Diego Clavel,diego clavel,Seguiriyas,447,train
+036_JuanTalega_Seguiriyas,Juan Talega,juan talega,Seguiriyas,387,test
+037_TomasTorre_Seguiriyas,Tomas Torre,tomas torre,Seguiriyas,467,train
+038_TiaAnicaLaPirinaca_Seguiriyas,Tia Anica la Piriñaca,tia anica la piriñaca,Seguiriyas,669,train
+041_ElLebrijano_Alegrias,Juan Peña El Lebrijano,juan peña el lebrijano,Alegrías,283,test
+042_AntonioMairena_Alegrias,Antonio Mairena,antonio mairena,Alegrías,376,train
+044_ManuelSotoSordera_Alegrias,Manuel Soto,manuel soto,Alegrías,222,train
+045_AntonioMairena_Alegrias,Antonio Mairena,antonio mairena,Alegrías,302,train
+046_ManuelSotoSordera_Alegrias,Manuel Soto,manuel soto,Alegrías,277,train
+047_ManuelAgujetas_Alegrias,Manuel Agujetas,manuel agujetas,Alegrías,303,train
+048_MariaVargas_Alegrias,Maria Vargas,maria vargas,Alegrías,290,train
+050_Fosforito_Alegrias,Fosforito,fosforito,Alegrías,311,train
+051_BernardaDeUtrera_Buerias,Bernarda de Utrera,bernarda de utrera,Bulerías,297,train
+054_FernandaDeUtrera_Bulerias,Fernanda de Utrera,fernanda de utrera,Bulerías,432,train
+056_LaPerlaDeCadiz_Bulerias,La Perla de Cádiz,la perla de cádiz,Bulerías,353,test
+057_TerremotoDeJerez_Bulerias,Fernando Terremoto,fernando terremoto,Bulerías,360,val
+058_LaPaqueraDeJerez_Bulerias,La Paquera de Jerez,la paquera de jerez,Bulerías,296,train
+059_AntonioMairena_Buleria,Antonio Mairena,antonio mairena,Bulerías,526,train
+060_CarmenLinares_Bulerias,Carmen Linares,carmen linares,Bulerías,491,train
+061_FernandoTerremoto_CantesMineros,Fernando Terremoto,fernando terremoto,Cantes mineros,197,val
+062_JoseMenese_CantesMineros,Jose Menese,jose menese,Cantes mineros,326,train
+063_ElLebrijano_CantesMineros,Juan Peña,juan peña el lebrijano,Cantes mineros,157,test
+064_Camaron_CantesMineros,Camarón de la Isla,camarón de la isla,Cantes mineros,176,train
+065_Fosforito_CantesMineros,Fosforito,fosforito,Cantes mineros,279,train
+066_AntonioPinana_CantesMineros,Antonio Piñana,antonio piñana,Cantes mineros,322,train
+067_AntonioPinana_CantesMineros,Antonio Piñana,antonio piñana,Cantes mineros,302,train
+068_JuanitoValderrama_CantesMineros,Juanito Valderrama,juanito valderrama,Cantes mineros,406,train
+069_EnriqueOrozco_CantesMineros,Enrique Orozco,enrique orozco,Cantes mineros,144,train
+070_LuisDeCordoba_CantesMineros,Luis de Córdoba,luis de córdoba,Cantes mineros,287,train
+071_PericonDeCadiz_CantesAmericanos,Pericon de Cadiz,pericon de cadiz,Cantes,173,train
+073_Camaron_CantesAmericanos,Camarón de la Isla,camarón de la isla,Cantes,289,train
+074_PepeMarchena_CantesAmericanos,Pepe Marchena,pepe marchena,Cantes,243,train
+075_PepeDeLaMatrona_CantesAmericanos,Pepe de La Matrona,pepe de la matrona,Cantes,474,train
+076_LuisDeCordoba_CantesAmericanos,Luis de Córdoba,luis de córdoba,Cantes,307,train
+077_JunaitoCalderrama_CantesAmericanos,Juanito Valderrama,juanito valderrama,Cantes,301,train
+078_Juanito Valderrama_CantesAmericanos,Juanito Valderrama,juanito valderrama,Cantes,256,train
+079_Pepe Aznalcollar _CantesAmericanos,Pepe Aznalcollar,pepe aznalcollar,Cantes,270,test
+080_RafaelRomero _CantesAmericanos,Rafael Romero,rafael romero,Cantes,238,test
+081_AntonioMairena_MalaguenasGranainas,Antonio Mairena,antonio mairena,Malagueñas-Granaínas,329,train
+082_LuisCaballero_MalagenasGranainas,Luis Caballero,luis caballero,Malagueñas-Granaínas,206,test
+085_GabrielMoreno_MalaguenasGranainas,Gabriel Moreno,gabriel moreno,Malagueñas-Granaínas,228,train
+086_JacintoAlmaden_MalaguenasGranainas,Jacinto Almadén,jacinto almadén,Malagueñas-Granaínas,265,train
+087_Cobitos_MalaguenasGranainas,Cobitos,cobitos,Malagueñas-Granaínas,210,val
+088_JacintoAlmaden_MalaguenasGranainas,Jacinto Almadén,jacinto almadén,Malagueñas-Granaínas,144,train
+089_JoseVidal_MalaguenasGranainas,José Vidal,josé vidal,Malagueñas-Granaínas,146,train
+090_AntonioDeCanillas_MalaguenasGranainas,Antonio de Canillas,antonio de canillas,Malagueñas-Granaínas,249,train
+091_PepeDeLaMatrona_Tonas,Pepe de la Matrona,pepe de la matrona,Tonas,187,train
+092_AntonioMairenaTonas,Antonio Mairena,antonio mairena,Tonas,222,train
+093_Gabriel Moreno_Tonas,Gabriel Moreno,gabriel moreno,Tonas,93,train
+094_RamonMedrano_Tonas,Ramon Medrano,ramon medrano,Tonas,280,val
+095_ElBorrico_Tonas,Tio Gregorio Borrico,tio gregorio borrico,Tonas,253,test
+096_AntonioMairena_Tonas,Antonio Mairena,antonio mairena,Tonas,139,train
+097_DiegoClavel_Tonas,Diego Clavel,diego clavel,Tonas,468,train
+098_ManuelAgujetas_Tonas,Manuel Agujetas,manuel agujetas,Tonas,268,train
+099_JoseMenese_Tonas,Jose Menese,jose menese,Tonas,498,train
+100_ManoloZapata_Tonas,Manolo Zapata,manolo zapata,Tonas,134,train

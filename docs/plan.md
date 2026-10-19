@@ -38,13 +38,14 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 | C3 | ✓ EEG: la sorpresa de altura de la GRU con aumento explica mejor el EEG que IDyOM/IDyOMpy (robusto entre semillas); el ritmo resta; disociación música ↔ EEG (D12) | 2–3 | B3, C2 |
 | C3b | ✓ Auditoría de robustez del resultado de altura (`src/audit_c3.py`): estable dejando fuera piezas y sujetos; ritmo inestable (D13) | 1 | C3 |
 
-## Bloque D — Extensión flamenca: enculturación simulada (≈ 8–12 h)
-*No es evidencia en humanos: no hay EEG de oyentes flamencos.*
+## Bloque D — Extensión flamenca: enculturación simulada, prueba de concepto pequeña
+*Solo altura y solo la GRU de C. No es evidencia en humanos: no hay oyentes flamencos ni EEG en este bloque.*
 | # | Tarea | Horas | Depende de |
 |---|---|---|---|
-| D1 | TONAS y cante100: qué anotaciones traen, licencias, descarga ⚠️ sin verificar | 2–3 | — |
-| D2 | Pasar a secuencias de notas comparables ⚠️ microtonalidad y ritmo libre del cante | 3–5 | D1 |
-| D3 | Entrenar IDyOMpy y el modelo neuronal con flamenco; comparar el surprisal sobre Bach | 3–4 | B1, C2, D2 |
+| D1 | ✓ Auditoría de cante100 y cante2midi (`src/d_audit.py`): las 20 de cante2midi están en cante100 → solo test | 1–2 | — |
+| D2 | ✓ Split flamenco por cantaor y corpus occidental igualado en notas (`src/d_split.py`, D14) | 1–2 | D1 |
+| D3 | ✓ GRU occidental y GRU flamenca, mismo procedimiento que C, congeladas (`src/d_train.py`) | 1 | C, D2 |
+| D4 | ✓ Matriz de predicción, ΔS en Bach frente a registro e intervalo, ejemplos y figuras (`src/d_evaluate.py`): cada modelo predice mejor su corpus; en Bach la diferencia es sobre todo registro (D15) | 2–3 | D3 |
 
 ## Bloque E — Comunicación (≈ 10–14 h)
 | # | Tarea | Horas | Depende de |
@@ -56,7 +57,7 @@ Las horas son **estimaciones**, no medidas. Las tareas con ⚠️ tienen riesgo 
 ## Totales
 - **Núcleo (A + B sin B5 + C + E):** ≈ 39–54 h.
 - **Con la extensión flamenca (D):** ≈ 47–66 h, en torno al presupuesto de unas 60 h, sin margen.
-- **Si hay que recortar:** primero B5; después, reducir D a solo IDyOMpy (sin el modelo neuronal).
+- **Si hay que recortar:** primero B5; D ya está reducido a una prueba de concepto (solo altura, solo la GRU).
 
 ## Orden propuesto
 A → B → C → D → E. Dentro de cada bloque, las tareas sin dependencias se pueden adelantar.

@@ -1,0 +1,21 @@
+cante2midi,cante100,familia,mismo_musicbrainz,misma_fuente,mismo_titulo,notas_manual,notas_auto,precision_inicio,exhaustividad_inicio,precision_inicio_altura,exhaustividad_inicio_altura,auto_cante2midi_igual_a_cante100
+01_GabrielMoreno_YoNoTeHeDaoMotivos,018_GabrielMoreno_TientosTangos,Tientos,True,True,True,397,336,0.729,0.617,0.592,0.501,False
+02_BernardoElDeLosLobitos_LosPecesMueranDePena,083_BernardoElDeLosLobitos_MalaguenasGranainas,Malagueñas-Granaínas,True,True,True,185,170,0.676,0.622,0.518,0.476,False
+03_BernardoElDeLosLobitos_PorLasTrenzasDeTuPelo,084_BernardoElDeLosLobitos_MalaguenasGranainas,Malagueñas-Granaínas,True,True,True,181,216,0.528,0.630,0.394,0.470,False
+04_AngelDeAlora_LosCaminosEstanMuyMalos,072_AngelDeAlora_CantesAmericanos,Cantes,True,True,True,367,347,0.715,0.676,0.481,0.455,False
+05_Antonio Mairena_Verguenza,039_AntonioMairena_Seguiriyas,Seguiriyas,True,True,True,165,152,0.684,0.630,0.553,0.509,False
+06_ElSordera_QueLloresPorMiQuerer,004_ManuelSotoSordera_Fandangos,Fandangos,True,True,True,248,212,0.703,0.601,0.590,0.504,False
+07_AurelioSelles_MeDicenAMi,040_AurelioSelles_Seguiriyas,Seguiriyas,True,True,True,273,264,0.739,0.714,0.545,0.527,False
+08_PericonDeCadiz_MeMetieronEnUnVapor,055_PericonDeCadiz_Bulerias,Bulerías,True,True,True,310,247,0.737,0.587,0.551,0.439,False
+09_AntonioMairena_MeVienePersiguiendo,030_AntonioMairena_Soleares,Soleares,True,True,True,363,152,0.105,0.044,0.007,0.003,False
+10_Camaron_TusOjillosNegros,049_Camaron_Alegrias,Alegrías,True,True,True,526,367,0.613,0.428,0.490,0.342,False
+11_ElBeniDeCadiz_LoVanAPrendeManana,043_ElBeniDeCadiz_Alegrias,Alegrías,True,True,True,403,227,0.604,0.340,0.432,0.243,False
+12_Joselero_MeJuzganConsejoDeGuerra,024_LuisTorresJoselero_Soleares,Soleares,True,True,True,311,312,0.628,0.630,0.474,0.476,False
+13_Turronero_OlivaresDelCampo,052_ElTurronero_Bulerias,Bulerías,True,True,True,357,272,0.599,0.457,0.485,0.370,False
+14_FernandoTerremoto_PorLoQueYoVoyMirando,053_FernandoTerremoto_Bulerias,Bulerías,True,True,True,227,143,0.734,0.463,0.608,0.383,False
+15_ChatoDeLaIsla_SoloEnElMundo,009_ChatoDeLaIsla_Fandangos,Fandangos,True,True,True,247,219,0.776,0.688,0.648,0.575,False
+16_ManuelSoto_ConLoPoquitoQueHabia,017_ManuelSotoSordera_TientosTangos,Tientos,True,True,True,410,319,0.702,0.546,0.091,0.071,False
+17_Toronjo_MasClaraQueLaVerdad,007_PacoToronjo_Fandangos,Fandangos,True,True,True,173,153,0.634,0.561,0.484,0.428,False
+18_Toronjo_HuelvaComoCapital,008_PacoToronjo_Fandangos,Fandangos,True,True,True,220,231,0.671,0.705,0.532,0.559,False
+19_Fosforito_LaNocheSeTerminaba,019_Fosforito_TientosTangos,Tientos,True,True,True,314,206,0.602,0.395,0.024,0.016,False
+20_Camaron_EnUnaPiedraYoMeAcoste,006_Camaron_Fandangos,Fandangos,True,True,True,348,311,0.717,0.641,0.608,0.543,False

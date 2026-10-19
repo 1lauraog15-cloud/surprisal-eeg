@@ -1,0 +1,11 @@
+{
+ "regla": "D14: misma GRU y procedimiento que C (altura, aumento, h128); principal = semilla 2026",
+ "sha256": {
+  "flamenco_h128_s2026.pt": "9e04fee20b7ff6c450058c67e4959d08f12a87816089dd6613604397936d5dfe",
+  "flamenco_h128_s2027.pt": "35cb74598011627b52eff13452da6c4aa127d650c09dfec2d175ab4273509e39",
+  "flamenco_h128_s2028.pt": "3ebb46e10080c053f5d5201051d55c726b8615bcb5689b13255c8b1538d719ac",
+  "western_h128_s2026.pt": "bf75d0965af47bdc3ca1477a96e49183100b57258a5baf58fe5dd4feeb5ba6ac",
+  "western_h128_s2027.pt": "9a20aeb7cd8da35d9c17e16c5cae91a76f9a02ad9140a8a2873784f35cc0a084",
+  "western_h128_s2028.pt": "4379e44d2a2c2981a899cefebb2cf7b3550ef5239c3bbcfee55b961002247b7c"
+ }
+}

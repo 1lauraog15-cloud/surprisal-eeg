@@ -1,0 +1,176 @@
+test_set,secuencia,intervalos,fragmento_comun,con,fraccion,casi_duplicado
+occidental,chor-005,45,17,chor-004,0.378,False
+occidental,chor-013,29,7,nova_nova059,0.241,False
+occidental,chor-018,42,7,nova_nova084,0.167,False
+occidental,chor-029,29,9,chor-059,0.310,False
+occidental,chor-030,66,10,chor-099,0.152,False
+occidental,chor-032,49,9,chor-093,0.184,False
+occidental,chor-053,38,9,nova_nova001,0.237,False
+occidental,chor-054,43,8,nova_nova007,0.186,False
+occidental,chor-061,42,11,chor-090,0.262,False
+occidental,chor-063,40,8,nova_nova001,0.200,False
+occidental,chor-077,35,23,chor-078,0.657,True
+occidental,chor-106,45,11,chor-031,0.244,False
+occidental,chor-109,97,8,schweiz_suisse35,0.082,False
+occidental,chor-114,39,7,schweiz_suisse28,0.179,False
+occidental,chor-117,32,6,schweiz_suisse08,0.188,False
+occidental,chor-119,51,8,elsass_elsass42,0.157,False
+occidental,chor-122,42,9,nova_nova056,0.214,False
+occidental,chor-126,28,8,chor-074,0.286,False
+occidental,chor-133,39,9,chor-010,0.231,False
+occidental,chor-136,86,10,chor-074,0.116,False
+occidental,chor-137,87,10,jugoslav_jugos088,0.115,False
+occidental,chor-142,51,45,chor-139,0.882,True
+occidental,chor-151,30,12,chor-100,0.400,False
+occidental,chor-157,50,8,chor-075,0.160,False
+occidental,chor-168,42,21,chor-167,0.500,True
+occidental,chor-175,62,30,chor-176,0.484,False
+occidental,chor-182,40,11,chor-118,0.275,False
+occidental,elsass_elsass16,35,8,jugoslav_jugos063,0.229,False
+occidental,elsass_elsass19,21,6,kinder_kindr131,0.286,False
+occidental,elsass_elsass26,31,8,nova_nova001,0.258,False
+occidental,elsass_elsass27,63,7,schweiz_suisse91,0.111,False
+occidental,elsass_elsass36,32,7,schweiz_suisse79,0.219,False
+occidental,elsass_elsass38,58,7,nova_nova059,0.121,False
+occidental,elsass_elsass48,54,8,kinder_kindr187,0.148,False
+occidental,elsass_elsass49,64,10,jugoslav_jugos071,0.156,False
+occidental,elsass_elsass56,50,8,elsass_elsass87,0.160,False
+occidental,elsass_elsass72,42,13,kinder_kindr042,0.310,False
+occidental,elsass_elsass77,26,10,elsass_elsass73,0.385,False
+occidental,elsass_elsass82,68,7,oesterrh_oestr021,0.103,False
+occidental,elsass_elsass83,68,11,nova_nova001,0.162,False
+occidental,elsass_elsass86,85,7,schweiz_suisse48,0.082,False
+occidental,jugoslav_jugos009,25,8,jugoslav_jugos065,0.320,False
+occidental,jugoslav_jugos012,19,7,chor-087,0.368,False
+occidental,jugoslav_jugos018,19,5,oesterrh_oestr024,0.263,False
+occidental,jugoslav_jugos022,17,8,jugoslav_jugos021,0.471,False
+occidental,jugoslav_jugos025,19,7,nova_nova112,0.368,False
+occidental,jugoslav_jugos028,15,7,kinder_kindr080,0.467,False
+occidental,jugoslav_jugos033,17,6,nova_nova029,0.353,False
+occidental,jugoslav_jugos041,19,6,jugoslav_jugos085,0.316,False
+occidental,jugoslav_jugos043,24,7,nova_nova041,0.292,False
+occidental,jugoslav_jugos048,16,7,nova_nova041,0.438,False
+occidental,jugoslav_jugos054,10,6,chor-144,0.600,True
+occidental,jugoslav_jugos056,9,6,schweiz_suisse80,0.667,True
+occidental,jugoslav_jugos061,10,5,elsass_elsass75,0.500,True
+occidental,jugoslav_jugos067,31,31,jugoslav_jugos084,1.000,True
+occidental,jugoslav_jugos072,18,9,elsass_elsass65,0.500,True
+occidental,jugoslav_jugos073,19,7,schweiz_suisse27,0.368,False
+occidental,jugoslav_jugos076,17,6,nova_nova046,0.353,False
+occidental,jugoslav_jugos087,22,12,jugoslav_jugos027,0.545,True
+occidental,kinder_kindr001,29,14,kinder_kindr201,0.483,False
+occidental,kinder_kindr008,32,11,kinder_kindr062,0.344,False
+occidental,kinder_kindr012,28,8,kinder_kindr017,0.286,False
+occidental,kinder_kindr019,42,13,kinder_kindr062,0.310,False
+occidental,kinder_kindr035,33,7,nova_nova056,0.212,False
+occidental,kinder_kindr041,48,6,kinder_kindr135,0.125,False
+occidental,kinder_kindr052,48,9,kinder_kindr036,0.188,False
+occidental,kinder_kindr059,27,7,nova_nova065,0.259,False
+occidental,kinder_kindr063,48,8,nova_nova097,0.167,False
+occidental,kinder_kindr065,29,8,elsass_elsass18,0.276,False
+occidental,kinder_kindr071,30,7,kinder_kindr023,0.233,False
+occidental,kinder_kindr073,23,9,nova_nova018,0.391,False
+occidental,kinder_kindr076,35,6,kinder_kindr095,0.171,False
+occidental,kinder_kindr079,28,7,nova_nova076,0.250,False
+occidental,kinder_kindr088,26,8,chor-021,0.308,False
+occidental,kinder_kindr096,25,9,kinder_kindr158,0.360,False
+occidental,kinder_kindr098,29,12,kinder_kindr155,0.414,False
+occidental,kinder_kindr111,42,8,kinder_kindr095,0.190,False
+occidental,kinder_kindr118,46,8,chor-021,0.174,False
+occidental,kinder_kindr127,84,15,kinder_kindr126,0.179,False
+occidental,kinder_kindr139,55,12,kinder_kindr045,0.218,False
+occidental,kinder_kindr143,51,8,kinder_kindr128,0.157,False
+occidental,kinder_kindr146,34,16,kinder_kindr179,0.471,False
+occidental,kinder_kindr148,51,9,elsass_elsass33,0.176,False
+occidental,kinder_kindr149,26,7,oesterrh_oestr072,0.269,False
+occidental,kinder_kindr152,14,10,kinder_kindr090,0.714,True
+occidental,kinder_kindr164,72,14,kinder_kindr199,0.194,False
+occidental,kinder_kindr165,56,10,kinder_kindr179,0.179,False
+occidental,kinder_kindr178,28,10,kinder_kindr179,0.357,False
+occidental,kinder_kindr196,31,7,schweiz_suisse20,0.226,False
+occidental,kinder_kindr203,53,7,kinder_kindr160,0.132,False
+occidental,kinder_kindr210,21,7,kinder_kindr058,0.333,False
+occidental,nova_nova010,57,8,nova_nova028,0.140,False
+occidental,nova_nova011,61,8,kinder_kindr123,0.131,False
+occidental,nova_nova023,52,6,schweiz_suisse19,0.115,False
+occidental,nova_nova026,36,7,nova_nova077,0.194,False
+occidental,nova_nova034,52,8,oesterrh_oestr015,0.154,False
+occidental,nova_nova035,42,8,nova_nova052,0.190,False
+occidental,nova_nova040,41,10,nova_nova098,0.244,False
+occidental,nova_nova073,115,7,oesterrh_oestr011,0.061,False
+occidental,nova_nova078,69,7,schweiz_suisse19,0.101,False
+occidental,nova_nova081,89,8,nova_nova001,0.090,False
+occidental,nova_nova089,38,7,oesterrh_oestr082,0.184,False
+occidental,nova_nova093,85,8,nova_nova131,0.094,False
+occidental,nova_nova109,77,7,nova_nova052,0.091,False
+occidental,nova_nova111,45,7,chor-124,0.156,False
+occidental,nova_nova115,66,6,nova_nova121a,0.091,False
+occidental,nova_nova116,49,8,kinder_kindr116,0.163,False
+occidental,nova_nova121b,43,7,schweiz_suisse82,0.163,False
+occidental,nova_nova128,62,6,nova_nova131,0.097,False
+occidental,nova_nova133,45,7,kinder_kindr087,0.156,False
+occidental,nova_nova145,59,10,nova_nova083,0.169,False
+occidental,nova_nova147,40,7,chor-075,0.175,False
+occidental,nova_nova148,58,7,schweiz_suisse48,0.121,False
+occidental,nova_nova149,66,13,nova_nova080,0.197,False
+occidental,oesterrh_oestr004,42,19,schweiz_suisse87,0.452,False
+occidental,oesterrh_oestr010,78,6,nova_nova086,0.077,False
+occidental,oesterrh_oestr013,30,5,oesterrh_oestr011,0.167,False
+occidental,oesterrh_oestr025,28,6,chor-174,0.214,False
+occidental,oesterrh_oestr028,77,8,kinder_kindr042,0.104,False
+occidental,oesterrh_oestr031,37,7,schweiz_suisse19,0.189,False
+occidental,oesterrh_oestr033,123,8,elsass_elsass31,0.065,False
+occidental,oesterrh_oestr042,54,52,oesterrh_oestr011,0.963,True
+occidental,oesterrh_oestr044,22,6,nova_nova106,0.273,False
+occidental,oesterrh_oestr045,28,4,oesterrh_oestr086,0.143,False
+occidental,oesterrh_oestr052,28,4,schweiz_suisse91,0.143,False
+occidental,oesterrh_oestr057,41,9,elsass_elsass42,0.220,False
+occidental,oesterrh_oestr063,43,13,oesterrh_oestr071,0.302,False
+occidental,oesterrh_oestr077,45,8,kinder_kindr050,0.178,False
+occidental,oesterrh_oestr094,28,7,kinder_kindr006,0.250,False
+occidental,schweiz_suisse17,115,9,kinder_kindr005,0.078,False
+occidental,schweiz_suisse22,46,11,jugoslav_jugos069,0.239,False
+occidental,schweiz_suisse24,33,6,schweiz_suisse43,0.182,False
+occidental,schweiz_suisse29,43,7,kinder_kindr004,0.163,False
+occidental,schweiz_suisse37,33,16,schweiz_suisse07,0.485,False
+occidental,schweiz_suisse41,52,7,schweiz_suisse35,0.135,False
+occidental,schweiz_suisse50,77,21,schweiz_suisse19,0.273,False
+occidental,schweiz_suisse55,38,9,schweiz_suisse36,0.237,False
+occidental,schweiz_suisse64,42,8,kinder_kindr121,0.190,False
+occidental,schweiz_suisse69,44,12,kinder_kindr064,0.273,False
+occidental,schweiz_suisse70,35,6,elsass_elsass18,0.171,False
+occidental,schweiz_suisse84,73,11,chor-065,0.151,False
+occidental,schweiz_suisse86,31,6,schweiz_suisse87,0.194,False
+occidental,schweiz_suisse92,52,8,schweiz_suisse93,0.154,False
+flamenco automático,003_RafaelRomero_Fandangos,202,9,077_JunaitoCalderrama_CantesAmericanos,0.045,False
+flamenco automático,012_AurelioSelles_TientosTangos,412,11,086_JacintoAlmaden_MalaguenasGranainas,0.027,False
+flamenco automático,021_JuanTalega_Soleares,319,10,096_AntonioMairena_Tonas,0.031,False
+flamenco automático,022_TioGregorioBorrico_Soleares,290,8,032_FernandoTerremoto_Seguiriyas,0.028,False
+flamenco automático,036_JuanTalega_Seguiriyas,386,10,034_JoseMenese_Seguiriyas,0.026,False
+flamenco automático,041_ElLebrijano_Alegrias,282,9,086_JacintoAlmaden_MalaguenasGranainas,0.032,False
+flamenco automático,056_LaPerlaDeCadiz_Bulerias,352,8,073_Camaron_CantesAmericanos,0.023,False
+flamenco automático,063_ElLebrijano_CantesMineros,156,9,088_JacintoAlmaden_MalaguenasGranainas,0.058,False
+flamenco automático,079_Pepe Aznalcollar _CantesAmericanos,269,8,081_AntonioMairena_MalaguenasGranainas,0.030,False
+flamenco automático,080_RafaelRomero _CantesAmericanos,237,7,099_JoseMenese_Tonas,0.030,False
+flamenco automático,082_LuisCaballero_MalagenasGranainas,205,11,067_AntonioPinana_CantesMineros,0.054,False
+flamenco automático,095_ElBorrico_Tonas,252,8,037_TomasTorre_Seguiriyas,0.032,False
+flamenco manual,01_GabrielMoreno_YoNoTeHeDaoMotivos,396,10,081_AntonioMairena_MalaguenasGranainas,0.025,False
+flamenco manual,02_BernardoElDeLosLobitos_LosPecesMueranDePena,184,9,097_DiegoClavel_Tonas,0.049,False
+flamenco manual,03_BernardoElDeLosLobitos_PorLasTrenzasDeTuPelo,180,9,062_JoseMenese_CantesMineros,0.050,False
+flamenco manual,04_AngelDeAlora_LosCaminosEstanMuyMalos,366,10,098_ManuelAgujetas_Tonas,0.027,False
+flamenco manual,05_Antonio Mairena_Verguenza,164,11,002_ManuelSotoSordera_Fandangos,0.067,False
+flamenco manual,06_ElSordera_QueLloresPorMiQuerer,247,9,081_AntonioMairena_MalaguenasGranainas,0.036,False
+flamenco manual,07_AurelioSelles_MeDicenAMi,272,10,096_AntonioMairena_Tonas,0.037,False
+flamenco manual,08_PericonDeCadiz_MeMetieronEnUnVapor,309,9,086_JacintoAlmaden_MalaguenasGranainas,0.029,False
+flamenco manual,09_AntonioMairena_MeVienePersiguiendo,362,10,014_FernandoTerremoto_TientosTangos,0.028,False
+flamenco manual,10_Camaron_TusOjillosNegros,525,9,081_AntonioMairena_MalaguenasGranainas,0.017,False
+flamenco manual,11_ElBeniDeCadiz_LoVanAPrendeManana,402,9,059_AntonioMairena_Buleria,0.022,False
+flamenco manual,12_Joselero_MeJuzganConsejoDeGuerra,310,9,070_LuisDeCordoba_CantesMineros,0.029,False
+flamenco manual,13_Turronero_OlivaresDelCampo,356,7,087_Cobitos_MalaguenasGranainas,0.020,False
+flamenco manual,14_FernandoTerremoto_PorLoQueYoVoyMirando,226,10,073_Camaron_CantesAmericanos,0.044,False
+flamenco manual,15_ChatoDeLaIsla_SoloEnElMundo,246,10,002_ManuelSotoSordera_Fandangos,0.041,False
+flamenco manual,16_ManuelSoto_ConLoPoquitoQueHabia,409,11,067_AntonioPinana_CantesMineros,0.027,False
+flamenco manual,17_Toronjo_MasClaraQueLaVerdad,172,9,027_ManuelSotoSordero_Soleares,0.052,False
+flamenco manual,18_Toronjo_HuelvaComoCapital,219,9,078_Juanito Valderrama_CantesAmericanos,0.041,False
+flamenco manual,19_Fosforito_LaNocheSeTerminaba,313,9,094_RamonMedrano_Tonas,0.029,False
+flamenco manual,20_Camaron_EnUnaPiedraYoMeAcoste,347,8,081_AntonioMairena_MalaguenasGranainas,0.023,False
