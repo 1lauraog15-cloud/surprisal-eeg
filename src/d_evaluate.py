@@ -223,6 +223,7 @@ def figure_matrix(mx, b, lo, hi, nucleus):
         ax.vlines(x, lo_, hi_, color=COLORS[c], lw=2)
         ax.plot(x, main, "o", ms=8, color=COLORS[c], mec="#fcfcfb", mew=1.5, label=f"Modelo {name.lower()}")
     ax.set_xticks(range(len(tests)), labels)
+    ax.set_xlabel("Conjunto de test")
     ax.set_ylabel("Sorpresa media de altura (bits/nota)")
     ax.set_title("Sorpresa media en cada test", loc="left", fontsize=10.5)
     ax.legend(frameon=False, loc="upper left")
@@ -267,15 +268,15 @@ def figure_example(b, ex, lo, hi, nucleus):
     p_lo, p_hi = g.altura.min(), g.altura.max()
     ticks = [t for t in range(p_lo - p_lo % 2, p_hi + 2, 4)]
     a1.set_yticks(ticks, [note_name(t) for t in ticks])
-    a1.set_title(f"La misma melodía de Bach ({top.pieza}, notas {g.nota.min()}–{g.nota.max()})", loc="left",
-                 fontsize=10.5)
+    a1.set_title(f"Ejemplo de la regla D9 ({top.pieza}, notas {g.nota.min()}–{g.nota.max()}): notas agudas, "
+                 "por encima del núcleo del registro flamenco", loc="left", fontsize=10.5)
     for c, name in CORPORA.items():
         a2.plot(g.nota, g[f"S_{c}_{MAIN}"], "o-", ms=5, lw=1.8, color=COLORS[c], label=f"Modelo {name.lower()}")
     for _, r in marks.iterrows():
         a2.axvline(r.nota, color="#c3c2b7", lw=1, ls="--", zorder=0)
     a2.set_ylabel("Sorpresa (bits)")
     a2.set_xlabel("Nota de la pieza")
-    a2.set_title("…y lo que sorprende a cada modelo", loc="left", fontsize=10.5)
+    a2.set_title("Sorpresa de cada modelo en esas mismas notas (semilla 2026)", loc="left", fontsize=10.5)
     a2.legend(frameon=False, ncol=2, loc="lower right", bbox_to_anchor=(1, 1.0))
     a2.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
     a2.grid(axis="y", color="#e9e8e2", lw=0.8)
