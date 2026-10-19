@@ -1,0 +1,7 @@
+corpus,pistas,notas,notas_min,notas_mediana,notas_max,altura_min,altura_max,altura_p1,altura_p99,invalidas,no_enteras,repeticiones,saltos_octava_o_mas,intervalo_abs_medio,solapes,notas_menos_50ms,notas_menos_100ms,huecos_mas_2s
+"cante100 (automática, 100)",100,28607,93,275.500,669,52,77,55.000,72.000,0,0,0.229,0.006,1.922,0.000,0.000,787.000,1517.000
+cante100 sin las 20 de cante2midi (80),80,23751,93,285.000,669,52,77,54.000,72.000,0,0,0.230,0.007,1.927,0.000,0.000,644.000,1298.000
+"cante100, las 20 de cante2midi (automática)",20,4856,143,229.000,367,52,73,55.000,70.000,0,0,0.225,0.005,1.895,0.000,0.000,143.000,219.000
+"cante2midi (manual, 20)",20,6025,165,310.500,526,48,74,55.000,70.000,0,0,0.234,0.001,1.633,580.000,2.000,430.000,160.000
+"occidental (largeWestern, 947)",947,42763,8,42.000,185,47,86,55.000,77.000,0,0,0.219,0.005,2.193,,,,
+Bach (10 piezas),10,7839,301,631.000,1604,55,93,58.000,86.000,0,0,0.016,0.030,3.724,,,,
