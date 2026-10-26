@@ -110,6 +110,13 @@ IDyOM needs SBCL, Quicklisp and IDyOM v1.8 (see D10). Put the Dryad files in `da
 The frozen networks are in `results/nn/models/` and `results/d/models/`, with SHA-256 hashes in
 each `MANIFEST.json`, so blocks C and D can be evaluated without retraining.
 
+## Licence
+
+The code is released under the MIT licence (see [LICENSE](LICENSE)). The datasets are not
+included and keep the terms set by their authors: the Dryad EEG dataset is CC0, and cante100
+and cante2midi come from the Music Technology Group (UPF). IDyOM and IDyOMpy are separate
+projects with their own licences.
+
 ## References
 
 - Di Liberto, G. M., Pelofi, C., Bianco, R., Patel, P., Mehta, A. D., Herrero, J. L.,
