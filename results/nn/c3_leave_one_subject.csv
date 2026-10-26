@@ -1,5 +1,5 @@
-comparacion,d_completo,d_min,d_max,sujeto_que_mas_baja
+comparison,d_full,d_min,d_max,subject_lowering_most
 GRU − AO,1.1463,1.0943,1.2549,14
 GRU − IDyOMpy,1.2339,1.1812,1.5819,17
 GRU − IDyOM,0.8266,0.7746,1.2628,20
-GRU_ritmo − AO,-2.5201,-2.8531,-2.4445,11
+GRU_rhythm − AO,-2.5201,-2.8531,-2.4445,11

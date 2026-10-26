@@ -1,28 +1,28 @@
-"""B3: ¿mejora el surprisal melódico la predicción del EEG? (pregunta 1)
+"""B3: does melodic surprisal improve the prediction of the EEG? (question 1)
 
-Modelos (validación anidada dejando fuera piezas, src/trf.py):
+Models (nested validation leaving out whole pieces, src/trf.py):
   O         onsets
   O+M       onsets + S_p, H_p, S_o, H_o
-  AO        envolvente, derivada, onsets                 <- línea base principal
-  AO+M      AO + S_p, H_p, S_o, H_o                      <- COMPARACIÓN PRINCIPAL (decidida antes)
-  AO+Mp     AO + S_p, H_p           (solo altura)
-  AO+Mo     AO + S_o, H_o           (solo momento de inicio)
-  AO+M_wb   AO+M con IDyOMpy entrenado sin corales (sensibilidad, D1)
-M = sorpresa (S) y entropía (H) de altura (p) y de inicio (o), de IDyOMpy (B1, B2).
+  AO        envelope, derivative, onsets                 <- main baseline
+  AO+M      AO + S_p, H_p, S_o, H_o                      <- MAIN COMPARISON (fixed in advance)
+  AO+Mp     AO + S_p, H_p           (pitch only)
+  AO+Mo     AO + S_o, H_o           (onset timing only)
+  AO+M_wb   AO+M with IDyOMpy trained without the chorales (sensitivity check, D1)
+M = surprisal (S) and entropy (H) of pitch (p) and onset timing (o), from IDyOMpy (B1, B2).
 
-Control por permutación (solo la comparación principal): se barajan los valores melódicos
-entre las notas de cada pieza (las 4 medidas juntas; los tiempos de las notas no cambian),
-con las MISMAS permutaciones en todos los sujetos. Para cada una, ΔR = r(AO+M barajado) − r(AO).
-p de grupo = (1 + nº de permutaciones con ΔR medio >= el real) / (1 + N_PERM).
+Permutation control (main comparison only): the melodic values are shuffled among the notes of
+each piece (the 4 measures together; note times do not change), with the SAME permutations for
+every subject. For each one, ΔR = r(shuffled AO+M) - r(AO).
+Group p = (1 + number of permutations with mean ΔR >= the real one) / (1 + N_PERM).
 
-B5: --source cambia SOLO la fuente del surprisal (IDyOM original en vez de IDyOMpy); todo lo
-demás es idéntico. --perm-models repite el control barajado también para AO+Mp y AO+Mo.
+B5: --source changes ONLY the source of surprisal (the original IDyOM instead of IDyOMpy);
+everything else is identical. --perm-models also repeats the shuffled control for AO+Mp and AO+Mo.
 
-Uso:    python src/run_trf_surprisal.py [sujetos ...] [--perm 100]
+Usage:  python src/run_trf_surprisal.py [subjects ...] [--perm 100]
                 [--source idyompy|lisp_m20|lisp_mnil|nn_aug|nn_noaug|...] [--perm-models AO+M AO+Mp AO+Mo]
-Salida: results/b3_trf_surprisal[_<source>].csv  (r por sujeto y modelo)
-        results/b3_trf_surprisal[_<source>].npz  (r por canal, pesos de AO+M, ΔR nulos)
-        (sin sufijo solo con las opciones por defecto, que reproducen B3)
+Output: results/b3_trf_surprisal[_<source>].csv  (r per subject and model)
+        results/b3_trf_surprisal[_<source>].npz  (r per channel, AO+M weights, null ΔR)
+        (no suffix only with the default options, which reproduce B3)
 """
 import argparse
 
@@ -47,13 +47,13 @@ COMPARISONS = [("AO+M", "AO"), ("O+M", "O"), ("AO+Mp", "AO"), ("AO+Mo", "AO"), (
 SEED = 2026
 OUT = F.ROOT / "results"
 LISP = F.ROOT / "data" / "derived" / "idyom_lisp"
-SOURCES = {"idyompy": None,                                        # B1 (por defecto)
+SOURCES = {"idyompy": None,                                        # B1 (default)
            **{f"lisp_{r}": {vp: LISP / f"lisp_{vp}_{r}.pickle" for vp in ("pitch", "length")}
-              for r in ("m20", "mnil", "m20_ltm")},                 # IDyOM original (B5); _ltm = solo LTM
+              for r in ("m20", "mnil", "m20_ltm")},                 # original IDyOM (B5); _ltm = LTM only
            "idyompy_ltm": {vp: F.IDYOMPY / f"diag_{vp}_m20_ltm.pickle" for vp in ("pitch", "length")},
            **{f"nn_{c}{s}": {vp: F.ROOT / "data" / "derived" / "nn" / f"nn_{c}{s}_{vp}.pickle"
                              for vp in ("pitch", "length")}
-              for c in ("noaug", "aug") for s in ("", "_s2027", "_s2028")}}   # GRU congelada (bloque C)
+              for c in ("noaug", "aug") for s in ("", "_s2027", "_s2028")}}   # frozen GRU (Block C)
 
 
 def build_features(stim, source="idyompy"):
@@ -88,7 +88,7 @@ def main():
     stim = F.load_stim()
     pieces, lags = F.trial_pieces(stim), trf.lag_samples()
     feats, tables, lengths, raw = build_features(stim, args.source)
-    rng = np.random.default_rng(SEED)        # mismas permutaciones para todos los sujetos
+    rng = np.random.default_rng(SEED)        # same permutations for every subject
     perms = [[rng.permutation(len(t)) for t in tables] for _ in range(args.perm)]
 
     rows, r_ch, w_main = [], [], []
@@ -126,24 +126,24 @@ def main():
 
 def summarize(df, nulls, subjects):
     wide = df.pivot(index="subject", columns="model", values="r_mean")
-    print("\nComparaciones (ΔR = diferencia de r, media de 64 canales; Wilcoxon unilateral ΔR > 0):")
+    print("\nComparisons (ΔR = difference in r, mean over 64 channels; one-sided Wilcoxon ΔR > 0):")
     for a, b in [c for c in COMPARISONS if c[0] in wide]:
         d = wide[a] - wide[b]
         p = wilcoxon(d, alternative="greater").pvalue if len(d) > 1 else np.nan
-        print(f"  {a:8s} vs {b:3s}: mediana ΔR = {d.median():+.4f}; ΔR > 0 en {(d > 0).sum()}/{len(d)}; "
+        print(f"  {a:8s} vs {b:3s}: median ΔR = {d.median():+.4f}; ΔR > 0 in {(d > 0).sum()}/{len(d)}; "
               f"Wilcoxon p = {p:.1e}")
     for m, null in nulls.items():
         if not null.size:
             continue
         d = (wide[m] - wide["AO"]).to_numpy()
         p_group = (1 + (null.mean(0) >= d.mean()).sum()) / (1 + null.shape[1])
-        print(f"\n{m} vs AO: ΔR medio real = {d.mean():+.4f}; ΔR medio con surprisal barajado = "
-              f"{null.mean():+.4f} (percentil 95: {np.percentile(null.mean(0), 95):+.4f}); "
-              f"p de grupo = {p_group:.3f}")
+        print(f"\n{m} vs AO: real mean ΔR = {d.mean():+.4f}; mean ΔR with shuffled surprisal = "
+              f"{null.mean():+.4f} (95th percentile: {np.percentile(null.mean(0), 95):+.4f}); "
+              f"group p = {p_group:.3f}")
         keep = np.array(subjects) != 2
         if keep.sum() < len(keep):
             p_g2 = (1 + (null[keep].mean(0) >= d[keep].mean()).sum()) / (1 + null.shape[1])
-            print(f"  sin el sujeto 2: ΔR medio = {d[keep].mean():+.4f}; p de grupo = {p_g2:.3f}")
+            print(f"  without subject 2: mean ΔR = {d[keep].mean():+.4f}; group p = {p_g2:.3f}")
 
 
 if __name__ == "__main__":

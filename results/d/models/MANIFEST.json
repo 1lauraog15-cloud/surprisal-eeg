@@ -1,5 +1,5 @@
 {
- "regla": "D14: misma GRU y procedimiento que C (altura, aumento, h128); principal = semilla 2026",
+ "rule": "D14: same GRU and training procedure as Block C (pitch, augmentation, h128); main model = seed 2026",
  "sha256": {
   "flamenco_h128_s2026.pt": "9e04fee20b7ff6c450058c67e4959d08f12a87816089dd6613604397936d5dfe",
   "flamenco_h128_s2027.pt": "35cb74598011627b52eff13452da6c4aa127d650c09dfec2d175ab4273509e39",

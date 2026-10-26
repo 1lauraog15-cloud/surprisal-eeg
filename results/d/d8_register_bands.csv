@@ -1,4 +1,4 @@
-banda,notas,dS_2026,dS_2027,dS_2028,parte_del_dS_total
-borde del soporte común,3215,0.9696,1.4860,1.8249,0.2934
-fuera del soporte común,1047,7.8494,9.5341,9.0282,0.7734
-núcleo flamenco (Sol3–Do5),3577,-0.1984,-0.1190,-0.5171,-0.0668
+band,notes,dS_2026,dS_2027,dS_2028,share_of_total_dS
+edge of common support,3215,0.9696,1.4860,1.8249,0.2934
+outside common support,1047,7.8494,9.5341,9.0282,0.7734
+flamenco core (G3–C5),3577,-0.1984,-0.1190,-0.5171,-0.0668

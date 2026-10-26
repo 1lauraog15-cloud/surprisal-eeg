@@ -1,21 +1,21 @@
-;;;; B5: surprisal (IC) y entropía por nota con IDyOM original (Lisp, v1.8).
+;;;; B5: note-level surprisal (IC) and entropy with the original IDyOM (Lisp, v1.8).
 ;;;;
-;;;; Configuración elegida para reproducir la de IDyOMpy (B1) — ver docs/decisiones.md, D10:
-;;;;   entrenamiento  dataset 1 = las 947 melodías de largeWestern que usó IDyOMpy (sin duplicados)
-;;;;   test           dataset 2 = las 10 MIDI de Dryad sin solapes (data/derived/midi_mono)
-;;;;   :k 1           sin validación cruzada dentro del test: el LTM se entrena SOLO con el dataset 1
-;;;;   :models :both  LTM fijo + STM (IDyOMpy no actualiza el LTM con las piezas de test);
-;;;;                  con IDYOM_MODELS=ltm, solo el LTM (diagnóstico)
-;;;;   altura         objetivo cpitch, fuente cpitch
-;;;;   ritmo          objetivo bioi, fuente bioi (intervalo desde el inicio de la nota anterior;
-;;;;                  = el viewpoint length de IDyOMpy. IDyOM no permite predecir onset desde bioi)
-;;;;   orden máximo   variable IDYOM_ORDER: un número (20 = IDyOMpy -m 20) o "nil" (sin límite)
-;;;; El resto (escape, mezcla de órdenes, combinación LTM-STM) son los valores por defecto de IDyOM.
+;;;; Settings chosen to reproduce IDyOMpy's (B1); see docs/decisions.md, D10:
+;;;;   training      dataset 1 = the 947 largeWestern melodies used by IDyOMpy (no duplicates)
+;;;;   test          dataset 2 = the 10 Dryad MIDI files without overlaps (data/derived/midi_mono)
+;;;;   :k 1          no cross-validation within the test set: the LTM is trained ONLY on dataset 1
+;;;;   :models :both fixed LTM + STM (IDyOMpy does not update the LTM with the test pieces);
+;;;;                 with IDYOM_MODELS=ltm, LTM only (diagnostic)
+;;;;   pitch         target cpitch, source cpitch
+;;;;   rhythm        target bioi, source bioi (interval from the previous note's onset, i.e.
+;;;;                 IDyOMpy's length viewpoint; IDyOM cannot predict onset from bioi)
+;;;;   max order     variable IDYOM_ORDER: a number (20 = IDyOMpy -m 20) or "nil" (unbounded)
+;;;; Everything else (escape, blending of orders, LTM-STM combination) uses IDyOM's defaults.
 ;;;;
-;;;; Uso (desde la carpeta del proyecto):
+;;;; Usage (from the project folder):
 ;;;;   IDYOM_ORDER=20 sbcl --dynamic-space-size 4096 --non-interactive --no-userinit \
 ;;;;     --load src/idyom_lisp/run_idyom.lisp
-;;;; Salida: data/derived/idyom_lisp/out/*.dat  (una fila por nota)
+;;;; Output: data/derived/idyom_lisp/out/*.dat  (one row per note)
 
 (load (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname)))
 
@@ -37,9 +37,9 @@
   (when new-db
     (idyom-db:initialise-database)
     (idyom-db:import-data :mid (path "data/derived/idyom_lisp/corpus_largeWestern/")
-                          "largeWestern (947, igual que IDyOMpy)" 1)
-    (idyom-db:import-data :mid (path "data/derived/midi_mono/") "Bach Dryad sin solapes" 2))
-  (format t "~&Orden máximo: ~A; modelos: ~A~%" order models)
+                          "largeWestern (947, same as IDyOMpy)" 1)
+    (idyom-db:import-data :mid (path "data/derived/midi_mono/") "Bach Dryad without overlaps" 2))
+  (format t "~&Max order: ~A; models: ~A~%" order models)
   (dolist (spec '(((cpitch) (cpitch)) ((bioi) (bioi))))
     (idyom:idyom 2 (first spec) (second spec)
                  :pretraining-ids '(1) :k 1 :models models

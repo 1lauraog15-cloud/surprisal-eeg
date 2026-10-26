@@ -1,5 +1,5 @@
 {
- "regla": "D11: tama\u00f1o por validaci\u00f3n media (empate <1% -> 64); EEG = semilla 2026; 2027/2028 = estabilidad",
+ "rule": "D11: hidden size by mean validation loss (tie under 1% -> 64); EEG model = seed 2026; seeds 2027/2028 for stability",
  "sha256": {
   "pitch_aug_h128_s2026.pt": "dc78adb71bf9fe0cff0ccba46ce5ec7636a1ee348f560857bffe2bc792850461",
   "pitch_aug_h128_s2027.pt": "7d897ca2d7f66420dae716b1ca6f685aef32b1c58a25faa9e01c03b97ec0ac5c",

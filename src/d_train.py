@@ -1,16 +1,17 @@
-"""Bloque D, D3: GRU de altura entrenada con el corpus occidental o con el flamenco (D14).
+"""Block D, D3: the pitch GRU trained on the Western corpus or on the flamenco corpus (D14).
 
-Mismo procedimiento que C, sin cambiar nada: se reutilizan `train_nn.train` y `train_nn.sequences`
-(aumento por transposición −6..+5 solo en train), con el tamaño elegido en C para altura con
-aumento (128). Semillas 2026 (principal), 2027 y 2028 (estabilidad). Ni Bach ni los tests
-intervienen: la parada temprana usa solo la validación de cada corpus. Los modelos se congelan
-con SHA-256.
+The procedure is Block C's, unchanged: `train_nn.train` and `train_nn.sequences` are reused
+(transposition augmentation −6..+5 on the training set only), with the size chosen in C for
+pitch with augmentation (128). Seeds 2026 (main), 2027 and 2028 (stability). Neither Bach nor
+the test sets play any part: early stopping uses only each corpus's validation set. The models
+are frozen with SHA-256.
 
-Los 6 entrenamientos van en paralelo (3 procesos de 1 hilo) y cada uno se guarda al acabar
-(checkpoint + resumen en models/runs/); si se interrumpe, al relanzar solo se hacen los que faltan.
+The 6 training runs go in parallel (3 single-thread processes) and each one is saved when it
+finishes (checkpoint + summary in models/runs/); after an interruption, a new launch only does
+the runs that are missing.
 
-Uso:    python src/d_train.py   (después de d_split.py)
-Salida: results/d/models/<corpus>_h128_s<semilla>.pt + MANIFEST.json, d3_training.csv, d3_curves.csv
+Usage:  python src/d_train.py   (after d_split.py)
+Output: results/d/models/<corpus>_h128_s<seed>.pt + MANIFEST.json, d3_training.csv, d3_curves.csv
 """
 import hashlib
 import json
@@ -32,7 +33,7 @@ WORKERS = 3
 
 
 def corpora(split):
-    """dict corpus -> dict nombre -> (alturas, intervalos ficticios); train_nn.sequences solo usa la altura."""
+    """dict corpus -> dict name -> (pitches, placeholder intervals); train_nn.sequences only uses pitch."""
     c100, _ = A.load_flamenco()
     west = D.load_train()
     fl = {k: (c100[k].pitch.values.astype(int), None) for k in split["flamenco"]["train"] + split["flamenco"]["val"]}
@@ -41,12 +42,12 @@ def corpora(split):
 
 
 def run_one(job):
-    """Un entrenamiento (corpus, semilla); se salta si ya está hecho."""
+    """One training run (corpus, seed); skipped if it has already been done."""
     name, seed = job
     tag = f"{name}_h{HIDDEN}_s{seed}"
     path, info = MODELS / f"{tag}.pt", RUNS / f"{tag}.json"
     if path.exists() and info.exists():
-        return tag, "ya estaba"
+        return tag, "already done"
     torch.set_num_threads(1)
     split = json.loads((OUT / "d2_split.json").read_text())
     corpus, tr, va = corpora(split)[name]
@@ -59,7 +60,7 @@ def run_one(job):
                n_train_notes=n_train, n_train_seqs_aug=len(train_seqs), n_val_notes=sum(len(s) for s in val_seqs))
     info.write_text(json.dumps(dict(row=row, curve=[dict(tag=tag, epoch=e, train_bits=a / np.log(2),
                                                          val_bits=b / np.log(2)) for e, a, b in curve])))
-    return tag, f"época {epoch}, validación {val_bits:.4f} bits/nota"
+    return tag, f"epoch {epoch}, validation {val_bits:.4f} bits/note"
 
 
 def main():
@@ -78,7 +79,7 @@ def main():
     pd.DataFrame(rows).to_csv(OUT / "d3_training.csv", index=False, float_format="%.5f")
     pd.DataFrame(curves).to_csv(OUT / "d3_curves.csv", index=False, float_format="%.5f")
     (MODELS / "MANIFEST.json").write_text(json.dumps(
-        {"regla": "D14: misma GRU y procedimiento que C (altura, aumento, h128); principal = semilla 2026",
+        {"rule": "D14: same GRU and training procedure as Block C (pitch, augmentation, h128); main model = seed 2026",
          "sha256": manifest}, indent=1))
 
 

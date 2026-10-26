@@ -1,14 +1,14 @@
-"""Bloque C: entrenamiento de las GRU de altura y ritmo, solo con música del corpus (D11).
+"""Block C: training the pitch and rhythm GRUs, using only music from the corpus (D11).
 
-Nunca usa las piezas de Bach ni el EEG. Pasos:
-1. División 85/15 por melodía, estratificada por subcorpus (semilla 2026), la misma para todo.
-2. Aumento (condición "aug") solo sobre las melodías de entrenamiento, después de dividir.
-3. Adam, lotes de 32, parada temprana sobre la pérdida de validación (paciencia 10, máx. 200).
-4. Selección del tamaño (64 o 128) por pérdida de validación media en las 3 semillas
-   (si difieren < 1 %, el pequeño); el modelo para el EEG es la semilla 2026 de ese tamaño.
+It never uses the Bach pieces or the EEG. Steps:
+1. An 85/15 split by melody, stratified by sub-corpus (seed 2026), the same for everything.
+2. Augmentation ("aug" condition) applied only to the training melodies, after the split.
+3. Adam, batches of 32, early stopping on the validation loss (patience 10, max 200 epochs).
+4. Size selection (64 or 128) by mean validation loss over the 3 seeds (the smaller one if they
+   differ by less than 1 %); the model used for the EEG is seed 2026 of that size.
 
-Uso:    python src/train_nn.py            (los 24 entrenamientos + selección)
-Salida: data/derived/nn/<flujo>_<cond>_h<tam>_s<semilla>.pt   (checkpoints)
+Usage:  python src/train_nn.py            (the 24 training runs + selection)
+Output: data/derived/nn/<stream>_<cond>_h<size>_s<seed>.pt   (checkpoints)
         results/nn/split.json, training_summary.csv, curves.csv, selection.json
 """
 import json
@@ -29,7 +29,7 @@ OUT = D.ROOT / "results" / "nn"
 
 
 def split(names):
-    """Validación = 15 % de cada subcorpus (corales 'chor-*', canciones '<subcorpus>_*')."""
+    """Validation = 15 % of each sub-corpus (chorales 'chor-*', songs '<subcorpus>_*')."""
     rng = np.random.default_rng(SPLIT_SEED)
     groups = {}
     for n in names:
@@ -42,7 +42,7 @@ def split(names):
 
 
 def sequences(corpus, names, stream, augment):
-    """Secuencias que ve la red. Ritmo: sin la 1.ª nota (no tiene intervalo)."""
+    """Sequences seen by the network. Rhythm: without the first note (it has no interval)."""
     out = []
     for n in names:
         p, i = corpus[n]
@@ -51,12 +51,12 @@ def sequences(corpus, names, stream, augment):
         else:
             out += [s[1:] for s in ([i] + (D.tempo_variants(i) if augment else []))]
     for s in out:
-        assert s.min() >= 0 and s.max() < VOCAB[stream], "evento fuera del vocabulario"
+        assert s.min() >= 0 and s.max() < VOCAB[stream], "event outside the vocabulary"
     return out
 
 
 def mean_nll(model, seqs):
-    """Pérdida media por evento (nats) sobre todas las secuencias."""
+    """Mean loss per event (nats) over all sequences."""
     model.eval()
     total, n = 0.0, 0
     with torch.no_grad():
@@ -101,7 +101,7 @@ def main():
     corpus = D.load_train()
     tr_names, va_names = split(list(corpus))
     (OUT / "split.json").write_text(json.dumps({"seed": SPLIT_SEED, "train": tr_names, "val": va_names}, indent=0))
-    print(f"división: {len(tr_names)} melodías de entrenamiento, {len(va_names)} de validación")
+    print(f"split: {len(tr_names)} training melodies, {len(va_names)} validation melodies")
 
     rows, curves = [], []
     for stream in ["pitch", "rhythm"]:
@@ -118,8 +118,8 @@ def main():
                                      val_bits=val_bits, n_params=n_params, n_train_seqs=len(train_seqs)))
                     curves += [dict(tag=tag, epoch=e, train_bits=a / np.log(2), val_bits=b / np.log(2))
                                for e, a, b in curve]
-                    print(f"{tag}: época {epoch}, validación {val_bits:.4f} bits/evento, "
-                          f"{n_params} parámetros", flush=True)
+                    print(f"{tag}: epoch {epoch}, validation {val_bits:.4f} bits/event, "
+                          f"{n_params} parameters", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "training_summary.csv", index=False, float_format="%.5f")
     pd.DataFrame(curves).to_csv(OUT / "curves.csv", index=False, float_format="%.5f")
@@ -127,13 +127,13 @@ def main():
 
 
 def select(df):
-    """Regla fijada en D11: tamaño por pérdida de validación media; empate (< 1 %) -> 64; semilla 2026."""
+    """Rule fixed in D11: size by mean validation loss; tie (< 1 %) -> 64; seed 2026."""
     sel = {}
     for (stream, cond), g in df.groupby(["stream", "cond"]):
         m = g.groupby("hidden").val_bits.mean()
         hidden = 128 if (m[64] - m[128]) / m[64] >= 0.01 else 64
         sel[f"{stream}_{cond}"] = dict(hidden=int(hidden), seed=2026, val_bits_mean=m.round(5).to_dict())
-        print(f"{stream} {cond}: validación media h64 {m[64]:.4f}, h128 {m[128]:.4f} -> h{hidden}")
+        print(f"{stream} {cond}: mean validation h64 {m[64]:.4f}, h128 {m[128]:.4f} -> h{hidden}")
     return sel
 
 

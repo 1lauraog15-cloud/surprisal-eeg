@@ -1,12 +1,12 @@
-"""Rasgos del estímulo a 64 Hz, uno por pieza (las 3 repeticiones son idénticas).
+"""Stimulus features at 64 Hz, one per piece (the 3 repetitions are identical).
 
-Acústicos (de dataStim.mat):
-  onsets     1 en la muestra en que empieza cada nota
-  env        envolvente del audio ("speech envelope" en el README; es la del audio musical)
-  env_deriv  derivada de la envolvente rectificada en media onda (solo subidas), como en
+Acoustic (from dataStim.mat):
+  onsets     1 at the sample where each note starts
+  env        audio envelope ("speech envelope" in the README; here it is the music's envelope)
+  env_deriv  half-wave rectified derivative of the envelope (rises only), as in
              Di Liberto et al. (2020)
-Cada rasgo se divide por su desviación típica global (todas las piezas juntas), para
-que la regularización ridge trate a todos por igual.
+Each feature is divided by its global standard deviation (all pieces together), so that the
+ridge penalty treats all features alike.
 """
 import pickle
 from pathlib import Path
@@ -22,9 +22,9 @@ NOTES = ROOT / "data" / "derived" / "notes"
 IDYOMPY = ROOT / "data" / "derived" / "idyompy"
 N_PIECES = 10
 
-# Melódicos (IDyOMpy, B2): sorpresa (IC) y entropía de la altura (p) y del momento de inicio (o)
+# Melodic (IDyOMpy, B2): surprisal (IC) and entropy of pitch (p) and of onset timing (o)
 MELODIC = ["S_p", "H_p", "S_o", "H_o"]
-IC_ZERO_P = 40.0   # bits; por encima, IDyOMpy dio probabilidad 0 a la nota (D5)
+IC_ZERO_P = 40.0   # bits; above this, IDyOMpy gave the note probability 0 (D5)
 
 FEATURE_SETS = {
     "onsets": ["onsets"],
@@ -38,15 +38,15 @@ def load_stim():
 
 
 def trial_pieces(stim=None):
-    """Pieza (0..9) de cada uno de los 30 trials, en el orden de los archivos."""
+    """Piece (0..9) of each of the 30 trials, in file order."""
     stim = load_stim() if stim is None else stim
     return np.asarray(stim.stimIdxs) - 1
 
 
 def acoustic_features(stim=None):
-    """dict rasgo -> lista de 10 vectores (pieza 0..9), ya normalizados."""
+    """dict feature -> list of 10 vectors (piece 0..9), already normalised."""
     stim = load_stim() if stim is None else stim
-    first = [list(stim.stimIdxs).index(p + 1) for p in range(N_PIECES)]  # 1.ª repetición
+    first = [list(stim.stimIdxs).index(p + 1) for p in range(N_PIECES)]  # first repetition
     feats = {
         "onsets": [np.asarray(stim.data[1, t], float) for t in first],
         "env": [np.asarray(stim.data[0, t], float) for t in first],
@@ -56,13 +56,13 @@ def acoustic_features(stim=None):
 
 
 def note_tables(corpus="largeWestern", max_order=20, stim=None, files=None):
-    """Lista de 10 DataFrames (pieza 0..9), una fila por nota: tiempo, muestra a 64 Hz y
-    S_p, H_p, S_o, H_o de IDyOMpy. El IC de las notas con p = 0 se recorta al máximo del
-    resto de notas de esa ejecución (D5); la columna clipped las marca.
-    sample_stim: la muestra del onset del experimento más cercano si está a <= 1 muestra
-    (así los impulsos melódicos coinciden con el regresor de onsets); si no, la del ajuste.
-    files (opcional): {"pitch": ruta, "length": ruta} para leer el surprisal de otra fuente con el
-    mismo formato (p. ej. IDyOM original, B5); si no, el de IDyOMpy (B1)."""
+    """List of 10 DataFrames (piece 0..9), one row per note: time, sample at 64 Hz and IDyOMpy's
+    S_p, H_p, S_o, H_o. The IC of notes with p = 0 is clipped to the maximum of the other notes of
+    that run (D5); the clipped column marks them.
+    sample_stim: the sample of the nearest experiment onset if it is within 1 sample (so that the
+    melodic impulses coincide with the onset regressor); otherwise the sample from the fit.
+    files (optional): {"pitch": path, "length": path} to read surprisal from another source with
+    the same format (e.g. the original IDyOM, B5); by default IDyOMpy's (B1)."""
     stim = load_stim() if stim is None else stim
     tables = [pd.read_csv(NOTES / f"audio{p + 1}.csv") for p in range(N_PIECES)]
     for p, t in enumerate(tables):
@@ -76,7 +76,7 @@ def note_tables(corpus="largeWestern", max_order=20, stim=None, files=None):
         ic = [np.asarray(res[f"audio{p + 1}"][0], float) for p in range(N_PIECES)]
         cap = np.concatenate(ic)[np.concatenate(ic) < IC_ZERO_P].max()
         for p, t in enumerate(tables):
-            assert len(ic[p]) == len(t), f"audio{p + 1}: {len(ic[p])} valores para {len(t)} notas"
+            assert len(ic[p]) == len(t), f"audio{p + 1}: {len(ic[p])} values for {len(t)} notes"
             t[s_col] = np.minimum(ic[p], cap)
             t[h_col] = np.asarray(res[f"audio{p + 1}"][1], float)
             t[f"clipped_{vp}"] = ic[p] >= IC_ZERO_P
@@ -84,14 +84,14 @@ def note_tables(corpus="largeWestern", max_order=20, stim=None, files=None):
 
 
 def n_samples(stim=None):
-    """Longitud (muestras a 64 Hz) de cada pieza."""
+    """Length (samples at 64 Hz) of each piece."""
     stim = load_stim() if stim is None else stim
     return [len(np.asarray(stim.data[1, list(stim.stimIdxs).index(p + 1)])) for p in range(N_PIECES)]
 
 
 def impulses(tables, lengths, names=MELODIC, order=None):
-    """dict rasgo -> lista de 10 vectores: un impulso en la muestra de cada nota con su valor.
-    order (opcional): lista de permutaciones de notas por pieza, para barajar los valores."""
+    """dict feature -> list of 10 vectors: an impulse at each note's sample, with the note's value.
+    order (optional): list of note permutations per piece, used to shuffle the values."""
     feats = {n: [] for n in names}
     for p, (t, T) in enumerate(zip(tables, lengths)):
         idx = t["sample_stim"].to_numpy()
@@ -105,23 +105,23 @@ def impulses(tables, lengths, names=MELODIC, order=None):
 
 
 def normalize(feats, ref=None):
-    """Divide cada rasgo por su desviación típica global (la de ref, si se da)."""
+    """Divides each feature by its global standard deviation (that of ref, if given)."""
     ref = feats if ref is None else ref
     return {k: [v / np.concatenate(ref[k]).std() for v in vs] for k, vs in feats.items()}
 
 
 def melodic_features(stim=None, corpus="largeWestern", max_order=20):
-    """dict S_p/H_p/S_o/H_o -> lista de 10 vectores de impulsos normalizados."""
+    """dict S_p/H_p/S_o/H_o -> list of 10 vectors of normalised impulses."""
     stim = load_stim() if stim is None else stim
     return normalize(impulses(note_tables(corpus, max_order, stim), n_samples(stim)))
 
 
 def stack(feats, names):
-    """Lista de 10 matrices [T x F] con los rasgos pedidos."""
+    """List of 10 matrices [T x F] with the requested features."""
     return [np.column_stack([feats[n][p] for n in names]) for p in range(N_PIECES)]
 
 
 def load_eeg(subject):
-    """Lista de 30 matrices [T x 64] (float64) y nombres de canal."""
+    """List of 30 matrices [T x 64] (float64) and the channel names."""
     d = np.load(EEG64 / f"sub{subject:02d}.npz")
     return [d[f"trial{t:02d}"].astype(np.float64) for t in range(30)], list(d["ch_names"])

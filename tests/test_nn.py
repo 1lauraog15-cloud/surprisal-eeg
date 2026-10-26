@@ -1,4 +1,4 @@
-"""Pruebas del bloque C (sin datos de EEG ni de Bach).   Uso: python tests/test_nn.py"""
+"""Block C tests (no EEG or Bach data needed).   Usage: python tests/test_nn.py"""
 import sys
 from pathlib import Path
 
@@ -15,15 +15,15 @@ torch.manual_seed(0)
 
 def test_shift_and_padding_targets():
     x, y = make_batch([np.array([5, 6, 7]), np.array([9])], start=10)
-    assert x[0].tolist() == [10, 5, 6] and y[0].tolist() == [5, 6, 7]       # entrada = inicio + pasado
-    assert x[1, 0] == 10 and y[1].tolist() == [9, IGNORE, IGNORE]           # el relleno no cuenta
+    assert x[0].tolist() == [10, 5, 6] and y[0].tolist() == [5, 6, 7]       # input = start + past
+    assert x[1, 0] == 10 and y[1].tolist() == [9, IGNORE, IGNORE]           # padding is not counted
 
 
 def test_no_peeking_at_the_future():
     m = SeqGRU(20).eval()
     a, b = np.array([1, 2, 3, 4, 5]), np.array([1, 2, 3, 9, 9])
     la, lb = (m(make_batch([s], m.start)[0])[0] for s in (a, b))
-    assert torch.allclose(la[:4], lb[:4])          # la predicción del evento t no depende de t ni del futuro
+    assert torch.allclose(la[:4], lb[:4])          # the prediction for event t depends on neither t nor the future
     assert not torch.allclose(la[4], lb[4])
 
 
@@ -48,7 +48,7 @@ def test_surprisal_in_bits():
 def test_learns_a_simple_pattern():
     seqs = [np.array([1, 2, 3] * 10)] * 40
     m, epoch, val_bits, _, _ = train_nn.train(seqs, seqs[:5], "pitch", hidden=16, seed=0)
-    print(f"  patrón repetido: validación {val_bits:.3f} bits/evento (época {epoch})")
+    print(f"  repeated pattern: validation {val_bits:.3f} bits/event (epoch {epoch})")
     assert val_bits < 0.3
 
 
@@ -57,8 +57,8 @@ def test_split_has_no_overlap_and_augments_only_training():
     tr, va = train_nn.split(list(corpus))
     assert not set(tr) & set(va) and len(tr) + len(va) == len(corpus) == 947
     assert len(train_nn.sequences(corpus, tr, "pitch", True)) == 12 * len(tr)
-    assert not any("audio" in n for n in corpus)                    # ninguna pieza de Bach
-    print(f"  {len(tr)} melodías de entrenamiento / {len(va)} de validación")
+    assert not any("audio" in n for n in corpus)                    # no Bach piece
+    print(f"  {len(tr)} training melodies / {len(va)} validation melodies")
 
 
 if __name__ == "__main__":

@@ -1,20 +1,18 @@
-"""Temporal Response Function (TRF): modelo directo estímulo -> EEG con ridge.
+"""Temporal response function (TRF): forward stimulus -> EEG model fitted with ridge regression.
 
-EEG(t, canal) ≈ Σ_retardo Σ_rasgo  w[retardo, rasgo, canal] · estímulo(t - retardo, rasgo)
+EEG(t, channel) ≈ Σ_lag Σ_feature  w[lag, feature, channel] · stimulus(t - lag, feature)
 
-Validación sin leakage: los grupos son PIEZAS (las 3 repeticiones de una pieza
-van siempre juntas al test). λ se elige con una validación interna que solo usa
-las piezas de entrenamiento.
+Leakage-free validation: the groups are PIECES (the 3 repetitions of a piece always go to the
+test set together). λ is chosen by an inner validation that only uses the training pieces.
 
-Todo se calcula con estadísticos por trial (X'X, X'Y, y'y) de datos centrados
-por trial: así la r de Pearson del test es exacta y cada ajuste tarda
-milisegundos, lo que permite hacer muchas permutaciones.
+Everything is computed from per-trial statistics (X'X, X'Y, y'y) of trial-centred data, so the
+test Pearson r is exact and each fit takes milliseconds, which makes many permutations possible.
 """
 import numpy as np
 
 FS = 64
 LAGS_MS = (0, 350)                     # Di Liberto et al. 2020
-LAMBDAS = 10.0 ** np.arange(-4, 5)     # relativos a la escala de X'X (ver ridge_weights)
+LAMBDAS = 10.0 ** np.arange(-4, 5)     # relative to the scale of X'X (see ridge_weights)
 
 
 def lag_samples(lags_ms=LAGS_MS, fs=FS):
@@ -22,7 +20,7 @@ def lag_samples(lags_ms=LAGS_MS, fs=FS):
 
 
 def lag_matrix(x, lags):
-    """x: [T x F] -> [T x (F·L)]. Columna (f, l) = x[t - lags[l], f]; ceros fuera del trial."""
+    """x: [T x F] -> [T x (F·L)]. Column (f, l) = x[t - lags[l], f]; zeros outside the trial."""
     T, F = x.shape
     out = np.zeros((T, F, len(lags)), dtype=np.float64)
     for j, lag in enumerate(lags):
@@ -34,7 +32,7 @@ def lag_matrix(x, lags):
 
 
 def pearson_r(y, yhat):
-    """Correlación de Pearson por columna (canal)."""
+    """Pearson correlation per column (channel)."""
     y = y - y.mean(0)
     yhat = yhat - yhat.mean(0)
     den = np.sqrt((y ** 2).sum(0) * (yhat ** 2).sum(0))
@@ -42,14 +40,14 @@ def pearson_r(y, yhat):
 
 
 def trial_stats(X, Y):
-    """X: estímulo con retardos [T x P]; Y: EEG [T x C]. Centra y devuelve X'X, X'Y, y'y."""
+    """X: lagged stimulus [T x P]; Y: EEG [T x C]. Centres both and returns X'X, X'Y, y'y."""
     Xc = X - X.mean(0)
     Yc = Y - Y.mean(0)
     return Xc.T @ Xc, Xc.T @ Yc, (Yc ** 2).sum(0)
 
 
 class Stats:
-    """Estadísticos de todos los trials: XtX [N,P,P], XtY [N,P,C], yy [N,C]; groups = pieza del EEG."""
+    """Statistics for all trials: XtX [N,P,P], XtY [N,P,C], yy [N,C]; groups = piece of each EEG trial."""
 
     def __init__(self, XtX, XtY, yy, groups):
         self.XtX, self.XtY, self.yy = np.asarray(XtX), np.asarray(XtY), np.asarray(yy)
@@ -62,13 +60,13 @@ class Stats:
 
 
 def stats_by_piece(stims_by_piece, eegs, trial_piece, lags):
-    """Como Stats.from_data, pero el estímulo con retardos y su X'X se calculan una vez por
-    pieza: todas las repeticiones (y todos los sujetos) comparten el mismo estímulo."""
+    """Like Stats.from_data, but the lagged stimulus and its X'X are computed once per piece:
+    all repetitions (and all subjects) share the same stimulus."""
     Xc = [x - x.mean(0) for x in (lag_matrix(s, lags) for s in stims_by_piece)]
     XtX_p = [x.T @ x for x in Xc]
     XtX, XtY, yy = [], [], []
     for y, p in zip(eegs, trial_piece):
-        assert len(y) == len(Xc[p]), "el EEG y el estímulo deben tener la misma longitud"
+        assert len(y) == len(Xc[p]), "the EEG and the stimulus must have the same length"
         yc = y - y.mean(0)
         XtX.append(XtX_p[p])
         XtY.append(Xc[p].T @ yc)
@@ -77,7 +75,7 @@ def stats_by_piece(stims_by_piece, eegs, trial_piece, lags):
 
 
 def ridge_weights(XtX, XtY, lambdas):
-    """Pesos [λ, P, C] con una sola descomposición. λ se escala por la media de diag(X'X)."""
+    """Weights [λ, P, C] from a single eigendecomposition. λ is scaled by the mean of diag(X'X)."""
     s, V = np.linalg.eigh(XtX)
     VtXtY = V.T @ XtY
     scale = np.trace(XtX) / len(XtX)
@@ -85,7 +83,7 @@ def ridge_weights(XtX, XtY, lambdas):
 
 
 def score(stats, W, idx):
-    """r de Pearson exacta, media sobre los trials idx: [λ, C] (o [C] si W es [P, C])."""
+    """Exact Pearson r, averaged over trials idx: [λ, C] (or [C] if W is [P, C])."""
     W = W[None] if W.ndim == 2 else W                                  # [λ, P, C]
     num = (W[None] * stats.XtY[idx][:, None]).sum(2)                   # w'X'y     [i, λ, C]
     var_pred = (np.matmul(stats.XtX[idx][:, None], W[None]) * W[None]).sum(2)  # w'X'Xw
@@ -94,7 +92,7 @@ def score(stats, W, idx):
 
 
 def choose_lambda(stats, train_idx, lambdas=LAMBDAS):
-    """Validación interna dejando fuera una pieza de entrenamiento cada vez."""
+    """Inner validation leaving out one training piece at a time."""
     inner = np.unique(stats.groups[train_idx])
     r = np.zeros((len(inner), len(lambdas)))
     for k, g in enumerate(inner):
@@ -106,9 +104,9 @@ def choose_lambda(stats, train_idx, lambdas=LAMBDAS):
 
 
 def crossval(stats, lambdas=LAMBDAS):
-    """Validación cruzada anidada, dejando fuera una pieza (con todas sus repeticiones).
+    """Nested cross-validation leaving out one piece (with all its repetitions).
 
-    Devuelve r [piezas x canales] (test), λ elegido por pieza y pesos medios [P x C].
+    Returns r [pieces x channels] (test), the λ chosen for each piece and the mean weights [P x C].
     """
     all_idx = np.arange(len(stats.groups))
     r, chosen, weights = [], [], []
@@ -123,15 +121,15 @@ def crossval(stats, lambdas=LAMBDAS):
 
 
 def weights_by_lag(W, n_features, lags):
-    """[P x C] -> [retardos x rasgos x canales]."""
+    """[P x C] -> [lags x features x channels]."""
     return W.reshape(n_features, len(lags), -1).transpose(1, 0, 2)
 
 
 def pair_stats(stims_by_piece, eegs, lags):
-    """Estadísticos de TODOS los emparejamientos EEG(trial i) x estímulo(pieza q), para permutaciones.
+    """Statistics for ALL pairings EEG(trial i) x stimulus(piece q), for permutation tests.
 
-    Si las longitudes difieren, se recortan ambos al más corto. Devuelve XtX [N,Q,P,P],
-    XtY [N,Q,P,C], yy [N,Q,C], con Q = nº de piezas (en el orden de stims_by_piece).
+    If the lengths differ, both are cut to the shorter one. Returns XtX [N,Q,P,P], XtY [N,Q,P,C]
+    and yy [N,Q,C], with Q = number of pieces (in the order of stims_by_piece).
     """
     lagged = [lag_matrix(s, lags) for s in stims_by_piece]
     out = [[trial_stats(X[:min(len(X), len(Y))], Y[:min(len(X), len(Y))]) for X in lagged]
@@ -140,7 +138,7 @@ def pair_stats(stims_by_piece, eegs, lags):
 
 
 def permuted_stats(pairs, trial_piece, mapping, groups):
-    """Stats con el EEG de la pieza p emparejado con el estímulo de mapping[p] (índices 0..Q-1)."""
+    """Stats with the EEG of piece p paired with the stimulus of piece mapping[p] (indices 0..Q-1)."""
     XtX, XtY, yy = pairs
     q = np.asarray(mapping)[np.asarray(trial_piece)]
     i = np.arange(len(q))
@@ -148,7 +146,7 @@ def permuted_stats(pairs, trial_piece, mapping, groups):
 
 
 def random_derangement(n, rng):
-    """Permutación sin puntos fijos: ninguna pieza se empareja con su propio estímulo."""
+    """Permutation without fixed points: no piece is paired with its own stimulus."""
     while True:
         p = rng.permutation(n)
         if not np.any(p == np.arange(n)):

@@ -1,17 +1,17 @@
-"""Preprocesado del EEG, siguiendo a Di Liberto et al. (2020, eLife), Métodos.
+"""EEG preprocessing, following Di Liberto et al. (2020, eLife), Methods.
 
-Para cada sujeto y cada trial:
-1. Filtro Butterworth de orden 2, paso alto a 1 Hz y paso bajo a 8 Hz, sin
-   desfase (filtfilt, como en MATLAB). Se aplica con el relleno incluido.
-2. Reducción de 512 a 64 Hz.
-3. Canales malos: varianza > 3 veces la media de sus vecinos -> interpolación
-   esférica (spherical spline, MNE).
-4. Re-referencia a la media de las dos mastoides.
-5. Quitar el relleno y recortar a la longitud exacta del estímulo.
+For each subject and trial:
+1. Order-2 Butterworth filters, high-pass at 1 Hz and low-pass at 8 Hz, zero-phase
+   (filtfilt, as in MATLAB). Applied with the padding included.
+2. Downsampling from 512 to 64 Hz.
+3. Bad channels: variance above 3 times the mean of their neighbours -> spherical spline
+   interpolation (MNE).
+4. Re-referencing to the mean of the two mastoids.
+5. Removing the padding and cutting to the exact length of the stimulus.
 
-Uso:  python src/preprocess.py          (los 20 sujetos)
-      python src/preprocess.py 1 2      (solo esos sujetos)
-Salida: data/derived/eeg64/subXX.npz  (un array float32 [muestras x 64] por trial)
+Usage:  python src/preprocess.py          (all 20 subjects)
+        python src/preprocess.py 1 2      (only those subjects)
+Output: data/derived/eeg64/subXX.npz  (one float32 array [samples x 64] per trial)
 """
 import sys
 from pathlib import Path
@@ -27,9 +27,9 @@ OUT = ROOT / "data" / "derived" / "eeg64"
 
 FS_IN, FS_OUT = 512, 64
 BAND = (1.0, 8.0)          # Hz
-BAD_FACTOR = 3.0           # varianza > 3x la de los vecinos
-N_NEIGHBOURS = 6           # vecinos más cercanos (no lo dice el artículo; decisión nuestra)
-UV_PER_UNIT = 1 / 32       # BioSemi: 31.25 nV por unidad (dato del fabricante; sin verificar en este dataset)
+BAD_FACTOR = 3.0           # variance > 3x that of the neighbours
+N_NEIGHBOURS = 6           # nearest neighbours (not stated in the paper; our choice)
+UV_PER_UNIT = 1 / 32       # BioSemi: 31.25 nV per unit (manufacturer's figure; not verified for this dataset)
 
 mne.set_log_level("WARNING")
 
@@ -39,7 +39,7 @@ def load_mat(path):
 
 
 def channel_names(chanlocs):
-    # 'T7 (T3)' -> 'T7', 'Iz (inion)' -> 'Iz', 'Afz' -> 'AFz'  (= montaje biosemi64)
+    # 'T7 (T3)' -> 'T7', 'Iz (inion)' -> 'Iz', 'Afz' -> 'AFz'  (= biosemi64 montage)
     return [c.labels.split(" (")[0].replace("Afz", "AFz") for c in chanlocs]
 
 
@@ -52,7 +52,7 @@ def make_info(names):
 def neighbours(info, k=N_NEIGHBOURS):
     pos = np.array([info["chs"][i]["loc"][:3] for i in range(len(info["ch_names"]))])
     dist = np.linalg.norm(pos[:, None] - pos[None], axis=-1)
-    return np.argsort(dist, axis=1)[:, 1:k + 1]   # el 0 es el propio canal
+    return np.argsort(dist, axis=1)[:, 1:k + 1]   # column 0 is the channel itself
 
 
 def bandpass(x):
@@ -67,9 +67,9 @@ def find_bad(x, nbrs):
 
 
 def preprocess_trial(eeg, mastoids, n_stim, pad_in, info, nbrs):
-    """eeg: [muestras x 64] a 512 Hz (enteros BioSemi); mastoids: [muestras x 2]."""
+    """eeg: [samples x 64] at 512 Hz (BioSemi integers); mastoids: [samples x 2]."""
     x = np.hstack([eeg, mastoids]).astype(np.float64) * UV_PER_UNIT
-    x = x - x.mean(axis=0)                      # quita el enorme desplazamiento DC antes de filtrar
+    x = x - x.mean(axis=0)                      # remove the large DC offset before filtering
     x = bandpass(x)
     x = resample_poly(x, 1, FS_IN // FS_OUT, axis=0)
     scalp, mast = x[:, :64], x[:, 64:]
@@ -81,16 +81,16 @@ def preprocess_trial(eeg, mastoids, n_stim, pad_in, info, nbrs):
         raw.interpolate_bads(reset_bads=True, method={"eeg": "spline"})
         scalp = raw.get_data().T
 
-    scalp = scalp - mast.mean(axis=1, keepdims=True)   # referencia: media de mastoides
+    scalp = scalp - mast.mean(axis=1, keepdims=True)   # reference: mean of the mastoids
 
-    pad = pad_in // (FS_IN // FS_OUT)                  # 512 muestras a 512 Hz -> 64 a 64 Hz
+    pad = pad_in // (FS_IN // FS_OUT)                  # 512 samples at 512 Hz -> 64 at 64 Hz
     return scalp[pad:pad + n_stim].astype(np.float32), bad
 
 
 def main(subjects):
     OUT.mkdir(parents=True, exist_ok=True)
     stim = load_mat(CND / "dataStim.mat")["stim"]
-    n_stim = [len(v) for v in stim.data[0]]            # longitud de cada trial a 64 Hz
+    n_stim = [len(v) for v in stim.data[0]]            # length of each trial at 64 Hz
 
     for s in subjects:
         eeg = load_mat(CND / f"dataSub{s}.mat")["eeg"]
@@ -103,16 +103,16 @@ def main(subjects):
         for tr in range(len(eeg.data)):
             y, bad = preprocess_trial(eeg.data[tr], eeg.extChan.data[tr], n_stim[tr],
                                       eeg.paddingStartSample, info, nbrs)
-            n_lost.append(n_stim[tr] - len(y))         # >0 si el EEG es más corto que el estímulo
+            n_lost.append(n_stim[tr] - len(y))         # > 0 if the EEG is shorter than the stimulus
             trials[f"trial{tr:02d}"] = y
             bads.append(",".join(names[i] for i in bad))
 
         np.savez(OUT / f"sub{s:02d}.npz", **trials, ch_names=np.array(names),
                  bad_channels=np.array(bads), fs=FS_OUT)
         n_bad = [len(b.split(",")) if b else 0 for b in bads]
-        print(f"sub{s:02d}: 30 trials | canales interpolados por trial: "
-              f"media {np.mean(n_bad):.1f}, máx {max(n_bad)} | "
-              f"muestras que faltan: {max(n_lost)}")
+        print(f"sub{s:02d}: 30 trials | channels interpolated per trial: "
+              f"mean {np.mean(n_bad):.1f}, max {max(n_bad)} | "
+              f"missing samples: {max(n_lost)}")
 
 
 if __name__ == "__main__":

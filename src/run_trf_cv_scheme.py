@@ -1,16 +1,15 @@
-"""B3 (secundario): ¿depende el efecto del surprisal de la línea base y de cómo se valida?
+"""B3 (secondary): does the surprisal effect depend on the baseline and on how it is validated?
 
-Réplica del diseño de Di Liberto et al. (2020) frente al nuestro:
-- Modelos: A (envolvente + derivada; la línea base del artículo), A+M (su comparación),
-  A+O (= AO, nuestra línea base) y A+O+M (nuestra comparación principal).
-- Validación: 'pieza' (deja fuera una pieza con sus 3 repeticiones; la nuestra) y
-  'trial' (deja fuera un trial, como el artículo: las otras 2 repeticiones de la misma
-  pieza, con el mismo estímulo, quedan en el entrenamiento). λ se elige siempre con
-  validación interna del mismo tipo.
-Sin permutaciones: es un análisis descriptivo de sensibilidad.
+The design of Di Liberto et al. (2020) replicated next to ours:
+- Models: A (envelope + derivative; the paper's baseline), A+M (the paper's comparison),
+  A+O (= AO, our baseline) and A+O+M (our main comparison).
+- Validation: 'piece' (leaves out one piece with its 3 repetitions; ours) and 'trial'
+  (leaves out one trial, as in the paper: the other 2 repetitions of the same piece, with the
+  same stimulus, stay in training). λ is always chosen by inner validation of the same kind.
+No permutations: this is a descriptive sensitivity analysis.
 
-Uso:    python src/run_trf_cv_scheme.py [sujetos ...]
-Salida: results/b3_cv_scheme.csv
+Usage:  python src/run_trf_cv_scheme.py [subjects ...]
+Output: results/b3_cv_scheme.csv
 """
 import sys
 
@@ -38,21 +37,21 @@ def main():
         eegs, _ = F.load_eeg(s)
         for model, cols in MODELS.items():
             stats = trf.stats_by_piece(F.stack(feats, cols), eegs, pieces, lags)
-            for scheme, groups in [("pieza", pieces), ("trial", np.arange(len(eegs)))]:
+            for scheme, groups in [("piece", pieces), ("trial", np.arange(len(eegs)))]:
                 stats.groups = np.asarray(groups)
                 rows.append(dict(subject=s, model=model, cv=scheme, r_mean=trf.crossval(stats)[0].mean()))
-        print(f"sub{s:02d} hecho", flush=True)
+        print(f"sub{s:02d} done", flush=True)
 
     df = pd.DataFrame(rows)
     df.to_csv(OUT / "b3_cv_scheme.csv", index=False, float_format="%.6f")
-    for scheme in ["pieza", "trial"]:
+    for scheme in ["piece", "trial"]:
         wide = df[df.cv == scheme].pivot(index="subject", columns="model", values="r_mean")
-        print(f"\nValidación por {scheme}: mediana r " +
+        print(f"\n{scheme.capitalize()}-wise validation: median r " +
               ", ".join(f"{m} {wide[m].median():.4f}" for m in MODELS))
         for a, b in COMPARISONS:
             d = wide[a] - wide[b]
             p = wilcoxon(d, alternative="greater").pvalue if len(d) > 1 else np.nan
-            print(f"  {a:6s} vs {b:4s}: mediana ΔR = {d.median():+.4f}; ΔR > 0 en {(d > 0).sum()}/{len(d)}; "
+            print(f"  {a:6s} vs {b:4s}: median ΔR = {d.median():+.4f}; ΔR > 0 in {(d > 0).sum()}/{len(d)}; "
                   f"Wilcoxon p = {p:.1e}")
 
 

@@ -1,43 +1,43 @@
-variable,notas,valor,mean,size
-tipo_intervalo,completo,repetición,2.7155,128
-tipo_intervalo,completo,grado (1–2),1.8786,3598
-tipo_intervalo,completo,tercera (3–4),1.1639,2090
-tipo_intervalo,completo,4.ª–5.ª (5–7),0.7162,1004
-tipo_intervalo,completo,6.ª–8.ª (8–12),0.6083,830
-tipo_intervalo,completo,> octava,-0.8914,179
-tipo_intervalo,soporte común,repetición,0.3454,89
-tipo_intervalo,soporte común,grado (1–2),0.8376,3160
-tipo_intervalo,soporte común,tercera (3–4),0.4201,1841
-tipo_intervalo,soporte común,4.ª–5.ª (5–7),-0.1492,870
-tipo_intervalo,soporte común,6.ª–8.ª (8–12),-0.8623,677
-tipo_intervalo,soporte común,> octava,-2.4292,145
-direccion,completo,asc.,2.0625,3754
-direccion,completo,desc.,0.6368,3947
-direccion,completo,repetición,2.7155,128
-direccion,soporte común,asc.,0.7332,2974
-direccion,soporte común,desc.,0.0468,3719
-direccion,soporte común,repetición,0.3454,89
-clase,completo,Do,1.1371,807
-clase,completo,Do#,-0.3557,294
-clase,completo,Re,0.2607,956
-clase,completo,Re#,0.0177,309
-clase,completo,Mi,0.4822,963
-clase,completo,Fa,1.2932,636
-clase,completo,Fa#,0.2074,505
-clase,completo,Sol,1.6175,768
-clase,completo,Sol#,1.1911,394
-clase,completo,La,3.9936,1057
-clase,completo,La#,1.8469,509
-clase,completo,Si,2.0181,641
-clase,soporte común,Do,0.1226,684
-clase,soporte común,Do#,-0.8789,262
-clase,soporte común,Re,-0.1184,902
-clase,soporte común,Re#,-0.0001,307
-clase,soporte común,Mi,0.5386,937
-clase,soporte común,Fa,1.2770,632
-clase,soporte común,Fa#,0.2074,505
-clase,soporte común,Sol,1.6224,767
-clase,soporte común,Sol#,1.1891,393
-clase,soporte común,La,-0.1770,604
-clase,soporte común,La#,-0.1720,367
-clase,soporte común,Si,-0.6884,432
+variable,notes,value,mean,size
+interval_type,all,repetition,2.7155,128
+interval_type,all,step (1–2),1.8786,3598
+interval_type,all,third (3–4),1.1639,2090
+interval_type,all,fourth/fifth (5–7),0.7162,1004
+interval_type,all,sixth to octave (8–12),0.6083,830
+interval_type,all,> octave,-0.8914,179
+interval_type,common support,repetition,0.3454,89
+interval_type,common support,step (1–2),0.8376,3160
+interval_type,common support,third (3–4),0.4201,1841
+interval_type,common support,fourth/fifth (5–7),-0.1492,870
+interval_type,common support,sixth to octave (8–12),-0.8623,677
+interval_type,common support,> octave,-2.4292,145
+direction,all,up,2.0625,3754
+direction,all,down,0.6368,3947
+direction,all,repetition,2.7155,128
+direction,common support,up,0.7332,2974
+direction,common support,down,0.0468,3719
+direction,common support,repetition,0.3454,89
+pitch_class,all,C,1.1371,807
+pitch_class,all,C#,-0.3557,294
+pitch_class,all,D,0.2607,956
+pitch_class,all,D#,0.0177,309
+pitch_class,all,E,0.4822,963
+pitch_class,all,F,1.2932,636
+pitch_class,all,F#,0.2074,505
+pitch_class,all,G,1.6175,768
+pitch_class,all,G#,1.1911,394
+pitch_class,all,A,3.9936,1057
+pitch_class,all,A#,1.8469,509
+pitch_class,all,B,2.0181,641
+pitch_class,common support,C,0.1226,684
+pitch_class,common support,C#,-0.8789,262
+pitch_class,common support,D,-0.1184,902
+pitch_class,common support,D#,-0.0001,307
+pitch_class,common support,E,0.5386,937
+pitch_class,common support,F,1.2770,632
+pitch_class,common support,F#,0.2074,505
+pitch_class,common support,G,1.6224,767
+pitch_class,common support,G#,1.1891,393
+pitch_class,common support,A,-0.1770,604
+pitch_class,common support,A#,-0.1720,367
+pitch_class,common support,B,-0.6884,432
