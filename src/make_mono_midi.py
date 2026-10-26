@@ -1,17 +1,15 @@
-"""Versiones estrictamente monofónicas de las MIDI de Dryad, para IDyOMpy.
+"""Strictly monophonic versions of the Dryad MIDI files, for IDyOMpy.
 
-IDyOMpy descarta en silencio cualquier MIDI en la que una nota termine después
-de que empiece la siguiente (lo trata como polifonía). En las MIDI de Dryad pasa
-en audio2 (2 solapes de 1 tick) y audio9 (3 solapes de 59 ticks): son ligados,
-no acordes.
+IDyOMpy silently drops any MIDI file in which a note ends after the next one starts (it treats
+it as polyphony). In the Dryad files this happens in audio2 (2 overlaps of 1 tick) and audio9
+(3 overlaps of 59 ticks): they are legato connections, not chords.
 
-Solución: adelantar el final (note_off) de la nota que se solapa hasta el
-inicio de la siguiente. No cambia ninguna altura ni ningún inicio, y como
-IDyOMpy mide el ritmo como intervalo entre inicios, su representación no cambia.
-Se trabaja en ticks con mido para no tocar nada más del archivo.
+Fix: move the end (note_off) of each overlapping note to the start of the next note. No pitch
+and no onset changes, and since IDyOMpy measures rhythm as inter-onset intervals, its
+representation is unchanged. Everything is done in ticks with mido so nothing else in the file moves.
 
-Uso:    python src/make_mono_midi.py
-Salida: data/derived/midi_mono/audioK.mid
+Usage:  python src/make_mono_midi.py
+Output: data/derived/midi_mono/audioK.mid
 """
 from pathlib import Path
 
@@ -47,9 +45,9 @@ def is_off(msg):
 
 
 def trim_overlaps(track):
-    """Devuelve (pista corregida, nº de notas recortadas)."""
+    """Returns (fixed track, number of notes trimmed)."""
     events = to_absolute(track)
-    # Emparejar cada note_on con su note_off
+    # Pair every note_on with its note_off
     notes, open_ = [], {}
     for k, (t, msg) in enumerate(events):
         if is_on(msg):
@@ -65,7 +63,7 @@ def trim_overlaps(track):
             events[cur["k_off"]][0] = nxt["on"]
             n_trimmed += 1
 
-    # Reordenar por tiempo; a igual tick, los note_off antes que los note_on
+    # Re-sort by time; at the same tick, note_off events go before note_on events
     order = sorted(range(len(events)),
                    key=lambda k: (events[k][0], 0 if is_off(events[k][1]) else 1, k))
     return to_delta([events[k] for k in order]), n_trimmed
@@ -81,7 +79,7 @@ def main():
                 mid.tracks[i], n = trim_overlaps(track)
                 total += n
         mid.save(OUT / f"audio{piece}.mid")
-        print(f"audio{piece}: {total} notas recortadas")
+        print(f"audio{piece}: {total} notes trimmed")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
-"""Bloque C: melodías como secuencias de (altura, intervalo entre inicios), sin PyTorch.
+"""Block C: melodies as sequences of (pitch, inter-onset interval), without PyTorch.
 
-Misma representación que IDyOMpy (B1) e IDyOM (B5):
-  altura     número MIDI (= pitch / cpitch)
-  intervalo  tiempo desde el inicio de la nota anterior en 1/24 de negra (= length / bioi),
-             redondeado como IDyOMpy: round(24 * (inicio_i − inicio_{i−1}) / ticks_por_negra).
-             La primera nota no tiene intervalo (se marca con -1 y no se predice ni se evalúa).
+Same representation as IDyOMpy (B1) and IDyOM (B5):
+  pitch     MIDI number (= pitch / cpitch)
+  interval  time since the previous note's onset in 1/24 of a quarter note (= length / bioi),
+            rounded as IDyOMpy does: round(24 * (onset_i - onset_{i-1}) / ticks_per_beat).
+            The first note has no interval (marked -1, never predicted or evaluated).
 
-Entrenamiento: las 947 melodías de largeWestern que usaron IDyOMpy e IDyOM
-(data/derived/idyom_lisp/corpus_largeWestern, sin los 6 duplicados; ver D10).
-Test: las 10 MIDI de Dryad sin solapes (data/derived/midi_mono). Nunca se usan para entrenar.
+Training: the 947 largeWestern melodies used by IDyOMpy and IDyOM
+(data/derived/idyom_lisp/corpus_largeWestern, without the 6 duplicates; see D10).
+Test: the 10 Dryad MIDI files without overlaps (data/derived/midi_mono). Never used for training.
 """
 from pathlib import Path
 
@@ -22,7 +22,7 @@ NO_IOI = -1
 
 
 def read_melody(path):
-    """(alturas, intervalos) de una MIDI monofónica, en orden de inicio."""
+    """(pitches, intervals) of a monophonic MIDI file, in onset order."""
     mid = mido.MidiFile(path)
     notes = []
     for track in mid.tracks:
@@ -38,28 +38,28 @@ def read_melody(path):
 
 
 def transpositions(pitches):
-    """Aumento de altura de IDyOMpy (data.augmentByTransposition): -6..+5 semitonos (incluye el original)."""
+    """IDyOMpy's pitch augmentation (data.augmentByTransposition): -6..+5 semitones, original included."""
     return [pitches + k for k in range(-6, 6)]
 
 
 def tempo_variants(iois):
-    """Aumento rítmico de IDyOMpy (data.augmentRythm), aplicado a nuestros intervalos.
-    Su viewpoint 'length' son exactamente los intervalos entre inicios (score.duration[:-1]);
-    la rama se decide con su media y se redondea con np.round (al par). Devuelve solo las
-    variantes nuevas (comprobado: mismas 1.181 variantes que IDyOMpy, ver D11)."""
+    """IDyOMpy's rhythm augmentation (data.augmentRythm), applied to our intervals.
+    Its 'length' viewpoint is exactly the inter-onset intervals (score.duration[:-1]); the branch
+    depends on their mean and values are rounded with np.round (half to even). Returns only the
+    new variants (checked: the same 1,181 variants as IDyOMpy; see D11)."""
     r = iois[1:]
     m = np.mean(r)
     if m > 24:
         factors = [1 / 2, 1 / 4]
     elif m < 10:
         factors = [2, 4]
-    else:                                  # la rama "< 7" de IDyOMpy nunca se alcanza
+    else:                                  # IDyOMpy's "< 7" branch is never reached
         factors = [1 / 2]
     return [np.concatenate([[NO_IOI], np.round(r * f).astype(int)]) for f in factors]
 
 
 def load_corpus(folder):
-    """dict nombre -> (alturas, intervalos), en orden alfabético de archivo."""
+    """dict name -> (pitches, intervals), in alphabetical file order."""
     return {f.stem: read_melody(f) for f in sorted(Path(folder).glob("*.mid"))}
 
 
@@ -68,5 +68,5 @@ def load_train():
 
 
 def load_test():
-    """Las 10 piezas de Bach, en el orden audio1..audio10."""
+    """The 10 Bach pieces, in the order audio1..audio10."""
     return {f"audio{k}": read_melody(TEST_DIR / f"audio{k}.mid") for k in range(1, 11)}

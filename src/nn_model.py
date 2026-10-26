@@ -1,37 +1,36 @@
-"""Bloque C: GRU pequeña que predice el siguiente evento de una secuencia (altura o intervalo).
+"""Block C: a small GRU that predicts the next event of a sequence (pitch or inter-onset interval).
 
-Una red por flujo (altura o ritmo), como los modelos cpitch y bioi de IDyOM (D11).
-Entrada en el paso t: el evento t−1 (en t = 0, un símbolo de inicio). Salida: distribución
-sobre el evento t. Así la red solo ve el pasado (sin desplazamientos raros: se comprueba en
-tests/test_nn.py).
+One network per stream (pitch or rhythm), like IDyOM's cpitch and bioi models (D11).
+Input at step t: event t-1 (a start symbol at t = 0). Output: a distribution over event t.
+The network therefore only sees the past (no odd shifts; this is checked in tests/test_nn.py).
 """
 import numpy as np
 import torch
 from torch import nn
 
-VOCAB = {"pitch": 128, "rhythm": 193}      # alturas MIDI 0–127; intervalos 0–192 (1/24 de negra)
-IGNORE = -100                               # relleno de los objetivos (no cuenta en la pérdida)
+VOCAB = {"pitch": 128, "rhythm": 193}      # MIDI pitches 0-127; intervals 0-192 (1/24 of a quarter note)
+IGNORE = -100                               # target padding (excluded from the loss)
 
 
 class SeqGRU(nn.Module):
     def __init__(self, vocab, emb=32, hidden=64, dropout=0.2):
         super().__init__()
-        self.start = vocab                      # índice del símbolo de inicio
+        self.start = vocab                      # index of the start symbol
         self.emb = nn.Embedding(vocab + 1, emb)
         self.gru = nn.GRU(emb, hidden, batch_first=True)
         self.drop = nn.Dropout(dropout)
         self.out = nn.Linear(hidden, vocab)
 
     def forward(self, x):
-        """x: [lote, T] de índices de entrada -> logits [lote, T, vocab]."""
+        """x: [batch, T] input indices -> logits [batch, T, vocab]."""
         h, _ = self.gru(self.emb(x))
         return self.out(self.drop(h))
 
 
 def make_batch(seqs, start):
-    """Secuencias de longitud variable -> (entradas, objetivos) con relleno al final.
-    Entrada = inicio + seq[:-1]; objetivo = seq. El relleno va detrás de los datos reales, y
-    como la GRU solo mira hacia atrás, no afecta a las predicciones de los eventos reales."""
+    """Variable-length sequences -> (inputs, targets), padded at the end.
+    Input = start + seq[:-1]; target = seq. Padding comes after the real data, and since the
+    GRU only looks backwards it does not affect the predictions for real events."""
     T = max(len(s) for s in seqs)
     x = torch.zeros(len(seqs), T, dtype=torch.long)
     y = torch.full((len(seqs), T), IGNORE, dtype=torch.long)
@@ -45,7 +44,7 @@ def make_batch(seqs, start):
 
 @torch.no_grad()
 def surprisal(model, seq):
-    """Surprisal (−log2 P) y entropía (bits) de cada evento de una secuencia completa."""
+    """Surprisal (-log2 P) and entropy (bits) of every event in a complete sequence."""
     model.eval()
     x, y = make_batch([seq], model.start)
     logp = torch.log_softmax(model(x)[0], dim=-1)

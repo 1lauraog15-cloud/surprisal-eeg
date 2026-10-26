@@ -1,4 +1,4 @@
-cante2midi,cante100,familia,mismo_musicbrainz,misma_fuente,mismo_titulo,notas_manual,notas_auto,precision_inicio,exhaustividad_inicio,precision_inicio_altura,exhaustividad_inicio_altura,auto_cante2midi_igual_a_cante100
+cante2midi,cante100,family,same_musicbrainz,same_source,same_title,notes_manual,notes_auto,precision_onset,recall_onset,precision_onset_pitch,recall_onset_pitch,auto_cante2midi_equals_cante100
 01_GabrielMoreno_YoNoTeHeDaoMotivos,018_GabrielMoreno_TientosTangos,Tientos,True,True,True,397,336,0.729,0.617,0.592,0.501,False
 02_BernardoElDeLosLobitos_LosPecesMueranDePena,083_BernardoElDeLosLobitos_MalaguenasGranainas,Malagueñas-Granaínas,True,True,True,185,170,0.676,0.622,0.518,0.476,False
 03_BernardoElDeLosLobitos_PorLasTrenzasDeTuPelo,084_BernardoElDeLosLobitos_MalaguenasGranainas,Malagueñas-Granaínas,True,True,True,181,216,0.528,0.630,0.394,0.470,False

@@ -1,16 +1,15 @@
-"""Alinea las notas de cada MIDI (Dryad) con las notas del estímulo del experimento.
+"""Aligns the notes of each (Dryad) MIDI file with the notes of the experiment's stimulus.
 
-En dataStim.mat, stim.data{3, trial} vale la altura MIDI de la nota en la muestra
-(64 Hz) en la que empieza, y 0 en el resto: es la lista de notas tal y como
-sonaron. Para cada pieza:
-1. Empareja las dos secuencias de alturas (alineamiento de secuencias, difflib).
-2. Con las notas emparejadas ajusta  t_estímulo = a * t_midi + b  (a = cambio de
-   tempo, b = desfase), quitando valores atípicos.
-3. Guarda una tabla por nota para colocar después el surprisal en el tiempo del EEG.
+In dataStim.mat, stim.data{3, trial} holds the MIDI pitch of each note at the (64 Hz) sample where
+it starts, and 0 elsewhere: it is the list of notes as they were played. For each piece:
+1. Match the two pitch sequences (sequence alignment, difflib).
+2. Fit  t_stimulus = a * t_midi + b  on the matched notes (a = tempo change, b = offset),
+   removing outliers.
+3. Save a table per note, used later to place surprisal on the EEG time axis.
 
-Uso:    python src/align_midi.py
-Salida: results/midi_alignment.csv            (resumen por pieza)
-        data/derived/notes/audioK.csv         (una fila por nota de la MIDI)
+Usage:  python src/align_midi.py
+Output: results/midi_alignment.csv            (summary per piece)
+        data/derived/notes/audioK.csv         (one row per MIDI note)
 """
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -29,7 +28,7 @@ FS = 64
 
 
 def midi_notes(path):
-    """Notas ordenadas por inicio (y por altura, de grave a agudo, si coinciden)."""
+    """Notes sorted by onset (and by pitch, low to high, when onsets coincide)."""
     pm = pretty_midi.PrettyMIDI(str(path))
     notes = [(n.start, n.end, n.pitch) for inst in pm.instruments if not inst.is_drum
              for n in inst.notes]
@@ -38,7 +37,7 @@ def midi_notes(path):
 
 
 def stim_notes(stim, piece):
-    """Notas del experimento para la pieza 1-10 (las 3 repeticiones son idénticas)."""
+    """The experiment's notes for piece 1-10 (the 3 repetitions are identical)."""
     trial = list(stim.stimIdxs).index(piece)
     pitch = np.asarray(stim.data[2, trial])
     idx = np.flatnonzero(pitch)
@@ -46,19 +45,19 @@ def stim_notes(stim, piece):
 
 
 def match(midi, stim):
-    """Pares (fila_midi, fila_stim) con la misma altura, en orden."""
+    """Pairs (midi_row, stim_row) with the same pitch, in order."""
     sm = SequenceMatcher(a=list(midi.pitch), b=list(stim.pitch), autojunk=False)
     return [(i + k, j + k) for i, j, n in sm.get_matching_blocks() for k in range(n)]
 
 
 def robust_linear_fit(x, y, n_iter=5, k=4.0):
-    """y = a*x + b, descartando en cada vuelta los puntos a más de k desviaciones (MAD)."""
+    """y = a*x + b, dropping at each pass the points more than k deviations (MAD) away."""
     keep = np.ones(len(x), bool)
     for _ in range(n_iter):
         a, b = np.polyfit(x[keep], y[keep], 1)
         res = y - (a * x + b)
         mad = np.median(np.abs(res[keep] - np.median(res[keep]))) * 1.4826
-        new_keep = np.abs(res) <= max(k * mad, 1 / FS)   # nunca más estricto que 1 muestra
+        new_keep = np.abs(res) <= max(k * mad, 1 / FS)   # never stricter than 1 sample
         if (new_keep == keep).all():
             break
         keep = new_keep
@@ -73,7 +72,7 @@ def align_piece(stim, piece):
     y = st.onset_stim_s.values[pairs[:, 1]]
     a, b, res, keep = robust_linear_fit(x, y)
 
-    midi["onset_stim_s"] = a * midi.onset_midi_s + b           # tiempo predicho en el estímulo
+    midi["onset_stim_s"] = a * midi.onset_midi_s + b           # predicted time in the stimulus
     midi["sample"] = np.round(midi.onset_stim_s * FS).astype(int)
     midi["matched"] = False
     midi.loc[pairs[keep, 0], "matched"] = True

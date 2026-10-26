@@ -1,31 +1,31 @@
-viewpoint,pieza,nota,altura,bioi,IDyOMpy,IDyOMpy_p0,IDyOM,py_noaug,py_ltm,lisp_ltm,orden_ltm,orden_stm,peso_ltm,dif,causa
-pitch,audio7,343,80,4,2.360,False,20.771,3.720,9.888,20.921,5,20,0.993,-18.411,no se resuelve apagando una sola diferencia
-pitch,audio1,551,83,6,1.476,False,19.473,3.297,8.715,19.576,4,20,0.995,-17.996,no se resuelve apagando una sola diferencia
-pitch,audio8,845,83,6,1.908,False,19.117,4.153,10.902,19.233,5,20,0.994,-17.208,STM / combinación LTM-STM
-pitch,audio7,140,80,4,4.595,False,20.857,7.339,9.888,20.921,5,4,0.994,-16.262,no se resuelve apagando una sola diferencia
-pitch,audio8,821,83,6,2.323,False,18.230,4.928,11.229,18.785,7,20,0.973,-15.907,STM / combinación LTM-STM
-pitch,audio9,312,85,18,2.883,False,18.749,52.000,13.366,19.080,2,20,0.982,-15.866,STM / combinación LTM-STM
-pitch,audio1,555,81,6,1.213,False,17.037,1.971,7.925,17.214,3,20,0.991,-15.824,no se resuelve apagando una sola diferencia
-pitch,audio7,328,83,4,0.847,False,16.604,1.975,7.139,16.754,2,20,0.992,-15.757,no se resuelve apagando una sola diferencia
-pitch,audio1,459,88,6,2.100,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.228,STM / combinación LTM-STM
-pitch,audio1,451,88,6,2.101,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.227,STM / combinación LTM-STM
-pitch,audio1,443,88,6,2.102,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.226,STM / combinación LTM-STM
-pitch,audio2,266,83,6,0.536,False,15.615,2.861,3.317,15.924,2,20,0.985,-15.079,no se resuelve apagando una sola diferencia
-pitch,audio9,149,85,12,2.662,False,17.547,52.000,13.937,17.562,2,20,0.999,-14.885,STM / combinación LTM-STM
-pitch,audio2,351,83,6,2.345,False,17.211,4.548,9.314,17.976,4,20,0.960,-14.866,no se resuelve apagando una sola diferencia
-pitch,audio8,1307,83,6,4.917,False,19.706,9.283,10.648,19.718,4,4,0.999,-14.790,no se resuelve apagando una sola diferencia
-length,audio7,313,73,3,3.035,False,16.824,8.694,4.873,16.851,3,3,0.999,-13.788,no se resuelve apagando una sola diferencia
-length,audio7,608,71,3,2.971,False,16.756,8.646,4.873,16.851,3,3,0.995,-13.785,no se resuelve apagando una sola diferencia
-length,audio5,334,72,3,1.872,False,15.088,6.757,2.451,15.684,3,16,0.961,-13.216,no se resuelve apagando una sola diferencia
-length,audio5,339,70,3,1.650,False,14.689,6.606,2.212,15.684,3,20,0.938,-13.039,no se resuelve apagando una sola diferencia
-length,audio7,110,73,3,3.869,False,16.774,7.036,5.258,16.851,3,5,0.996,-12.905,no se resuelve apagando una sola diferencia
-length,audio2,654,84,18,1.188,False,13.994,1.561,4.796,4.968,18,20,0.000,-12.806,STM / combinación LTM-STM
-length,audio5,329,74,3,2.309,False,15.088,7.032,2.874,15.684,3,11,0.961,-12.780,no se resuelve apagando una sola diferencia
-length,audio5,344,69,3,1.583,False,14.320,6.405,2.212,15.684,3,20,0.917,-12.736,no se resuelve apagando una sola diferencia
-length,audio7,381,78,2,0.311,False,12.774,52.000,0.363,13.250,0,10,0.969,-12.464,no se resuelve apagando una sola diferencia
-length,audio7,436,79,2,0.503,False,12.849,52.000,0.576,13.250,0,6,0.974,-12.346,no se resuelve apagando una sola diferencia
-length,audio5,349,77,3,1.527,False,13.822,6.220,2.212,15.684,3,20,0.889,-12.296,no se resuelve apagando una sola diferencia
-length,audio7,561,78,2,0.561,False,12.800,52.000,1.455,13.250,0,10,0.971,-12.240,no se resuelve apagando una sola diferencia
-length,audio5,178,72,3,2.338,False,14.514,7.761,1.539,15.684,3,8,0.924,-12.175,no se resuelve apagando una sola diferencia
-length,audio7,250,64,9,0.657,False,12.763,5.964,1.460,14.058,2,20,0.917,-12.106,no se resuelve apagando una sola diferencia
-length,audio7,299,62,9,0.989,False,13.065,4.572,3.416,14.058,2,20,0.936,-12.077,no se resuelve apagando una sola diferencia
+viewpoint,piece,note,pitch,bioi,IDyOMpy,IDyOMpy_p0,IDyOM,py_noaug,py_ltm,lisp_ltm,order_ltm,order_stm,weight_ltm,diff,cause
+pitch,audio7,343,80,4,2.360,False,20.771,3.720,9.888,20.921,5,20,0.993,-18.411,not resolved by switching off a single difference
+pitch,audio1,551,83,6,1.476,False,19.473,3.297,8.715,19.576,4,20,0.995,-17.996,not resolved by switching off a single difference
+pitch,audio8,845,83,6,1.908,False,19.117,4.153,10.902,19.233,5,20,0.994,-17.208,STM / LTM-STM combination
+pitch,audio7,140,80,4,4.595,False,20.857,7.339,9.888,20.921,5,4,0.994,-16.262,not resolved by switching off a single difference
+pitch,audio8,821,83,6,2.323,False,18.230,4.928,11.229,18.785,7,20,0.973,-15.907,STM / LTM-STM combination
+pitch,audio9,312,85,18,2.883,False,18.749,52.000,13.366,19.080,2,20,0.982,-15.866,STM / LTM-STM combination
+pitch,audio1,555,81,6,1.213,False,17.037,1.971,7.925,17.214,3,20,0.991,-15.824,not resolved by switching off a single difference
+pitch,audio7,328,83,4,0.847,False,16.604,1.975,7.139,16.754,2,20,0.992,-15.757,not resolved by switching off a single difference
+pitch,audio1,459,88,6,2.100,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.228,STM / LTM-STM combination
+pitch,audio1,451,88,6,2.101,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.227,STM / LTM-STM combination
+pitch,audio1,443,88,6,2.102,False,17.328,52.000,17.136,17.612,3,20,0.986,-15.226,STM / LTM-STM combination
+pitch,audio2,266,83,6,0.536,False,15.615,2.861,3.317,15.924,2,20,0.985,-15.079,not resolved by switching off a single difference
+pitch,audio9,149,85,12,2.662,False,17.547,52.000,13.937,17.562,2,20,0.999,-14.885,STM / LTM-STM combination
+pitch,audio2,351,83,6,2.345,False,17.211,4.548,9.314,17.976,4,20,0.960,-14.866,not resolved by switching off a single difference
+pitch,audio8,1307,83,6,4.917,False,19.706,9.283,10.648,19.718,4,4,0.999,-14.790,not resolved by switching off a single difference
+length,audio7,313,73,3,3.035,False,16.824,8.694,4.873,16.851,3,3,0.999,-13.788,not resolved by switching off a single difference
+length,audio7,608,71,3,2.971,False,16.756,8.646,4.873,16.851,3,3,0.995,-13.785,not resolved by switching off a single difference
+length,audio5,334,72,3,1.872,False,15.088,6.757,2.451,15.684,3,16,0.961,-13.216,not resolved by switching off a single difference
+length,audio5,339,70,3,1.650,False,14.689,6.606,2.212,15.684,3,20,0.938,-13.039,not resolved by switching off a single difference
+length,audio7,110,73,3,3.869,False,16.774,7.036,5.258,16.851,3,5,0.996,-12.905,not resolved by switching off a single difference
+length,audio2,654,84,18,1.188,False,13.994,1.561,4.796,4.968,18,20,0.000,-12.806,STM / LTM-STM combination
+length,audio5,329,74,3,2.309,False,15.088,7.032,2.874,15.684,3,11,0.961,-12.780,not resolved by switching off a single difference
+length,audio5,344,69,3,1.583,False,14.320,6.405,2.212,15.684,3,20,0.917,-12.736,not resolved by switching off a single difference
+length,audio7,381,78,2,0.311,False,12.774,52.000,0.363,13.250,0,10,0.969,-12.464,not resolved by switching off a single difference
+length,audio7,436,79,2,0.503,False,12.849,52.000,0.576,13.250,0,6,0.974,-12.346,not resolved by switching off a single difference
+length,audio5,349,77,3,1.527,False,13.822,6.220,2.212,15.684,3,20,0.889,-12.296,not resolved by switching off a single difference
+length,audio7,561,78,2,0.561,False,12.800,52.000,1.455,13.250,0,10,0.971,-12.240,not resolved by switching off a single difference
+length,audio5,178,72,3,2.338,False,14.514,7.761,1.539,15.684,3,8,0.924,-12.175,not resolved by switching off a single difference
+length,audio7,250,64,9,0.657,False,12.763,5.964,1.460,14.058,2,20,0.917,-12.106,not resolved by switching off a single difference
+length,audio7,299,62,9,0.989,False,13.065,4.572,3.416,14.058,2,20,0.936,-12.077,not resolved by switching off a single difference

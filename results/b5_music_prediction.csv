@@ -1,4 +1,4 @@
-viewpoint,pieza,IDyOMpy,IDyOMpy_p0,IDyOM_m20,IDyOM_sin_limite
+viewpoint,piece,IDyOMpy,IDyOMpy_p0,IDyOM_m20,IDyOM_unbounded
 pitch,audio1,3.1818,1,4.9430,4.6974
 pitch,audio2,3.0875,0,4.4821,4.3405
 pitch,audio3,3.5675,1,4.7875,4.7378

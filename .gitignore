@@ -1,7 +1,7 @@
-# Datos: no se suben a git (pesan ~6 GB; están en Dryad, doi:10.5061/dryad.g1jwstqmh)
+# Data are not committed (about 6 GB; available on Dryad, doi:10.5061/dryad.g1jwstqmh)
 data/
 
-# IDyOMpy es un repo aparte (GPL-3.0); lo usamos como herramienta externa
+# IDyOMpy is a separate repository (GPL-3.0), used as an external tool
 IDyOMpy/
 
 # Python / Jupyter / macOS

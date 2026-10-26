@@ -1,13 +1,13 @@
-"""B5, paso previo: el corpus de entrenamiento EXACTO que usó IDyOMpy, listo para IDyOM (Lisp).
+"""B5, preparatory step: the EXACT training corpus used by IDyOMpy, ready for IDyOM (Lisp).
 
-IDyOMpy (data.getViewpointRepresentation) lee IDyOMpy/dataset/largeWestern con glob recursivo
-y descarta una melodía si su secuencia de alturas ya apareció antes (6 casos). Aquí se repite
-ese recorrido con el lector de MIDI de IDyOMpy y se copian las melodías que se quedan a una
-carpeta plana (IDyOM importa carpetas sin subcarpetas).
+IDyOMpy (data.getViewpointRepresentation) reads IDyOMpy/dataset/largeWestern with a recursive
+glob and drops a melody if its pitch sequence has already appeared (6 cases). This script repeats
+that walk with IDyOMpy's own MIDI reader and copies the melodies it keeps into a flat folder
+(IDyOM imports folders without subfolders).
 
-Ejecutar en el entorno idyompy, desde la carpeta del proyecto:
+Run in the idyompy environment, from the project folder:
     conda run -n idyompy python src/prepare_idyom_lisp.py
-Salida: data/derived/idyom_lisp/corpus_largeWestern/*.mid  y  duplicates.txt
+Output: data/derived/idyom_lisp/corpus_largeWestern/*.mid  and  duplicates.txt
 """
 import shutil
 import sys
@@ -25,7 +25,7 @@ OUT = ROOT / "data" / "derived" / "idyom_lisp" / "corpus_largeWestern"
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     seen, kept, dups = [], [], []
-    for f in glob(str(SRC) + "/**", recursive=True):       # mismo recorrido que IDyOMpy
+    for f in glob(str(SRC) + "/**", recursive=True):       # same walk as IDyOMpy
         if not f.endswith((".mid", ".midi")):
             continue
         pitch = list(myMidi.Score(f).pitch)
@@ -36,9 +36,9 @@ def main():
         kept.append(f)
     for f in kept:
         rel = Path(f).relative_to(SRC)
-        shutil.copy(f, OUT / "_".join(rel.parts))           # p. ej. nova_nova001.mid
+        shutil.copy(f, OUT / "_".join(rel.parts))           # e.g. nova_nova001.mid
     (OUT.parent / "duplicates.txt").write_text("\n".join(str(Path(d).relative_to(SRC)) for d in dups) + "\n")
-    print(f"{len(kept)} melodías copiadas; {len(dups)} duplicados descartados: "
+    print(f"{len(kept)} melodies copied; {len(dups)} duplicates dropped: "
           + ", ".join(Path(d).name for d in dups))
 
 

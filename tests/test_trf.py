@@ -1,4 +1,4 @@
-"""Pruebas de src/trf.py con datos simulados.   Uso: python tests/test_trf.py"""
+"""Tests of src/trf.py on simulated data.   Usage: python tests/test_trf.py"""
 import sys
 from pathlib import Path
 
@@ -13,14 +13,14 @@ LAGS = trf.lag_samples()
 
 
 def simulate(signal_gain):
-    """Onsets aleatorios por pieza (iguales en sus 3 repeticiones) y EEG = onsets * kernel + ruido."""
+    """Random onsets per piece (identical across its 3 repetitions) and EEG = onsets * kernel + noise."""
     t = LAGS / FS
-    kernel = np.exp(-((t - 0.1) / 0.03) ** 2) - 0.6 * np.exp(-((t - 0.2) / 0.04) ** 2)  # N1-P2 aprox.
+    kernel = np.exp(-((t - 0.1) / 0.03) ** 2) - 0.6 * np.exp(-((t - 0.2) / 0.04) ** 2)  # rough N1-P2
     gains = np.linspace(0.2, 1.0, N_CH)
     pieces, stims, eegs, groups = [], [], [], []
     for p in range(N_PIECES):
-        T = FS * rng.integers(50, 70)                                     # longitudes distintas
-        onsets = (rng.random(T) < 4 / FS).astype(float)[:, None]          # ~4 notas/s
+        T = FS * rng.integers(50, 70)                                     # different lengths
+        onsets = (rng.random(T) < 4 / FS).astype(float)[:, None]          # about 4 notes per second
         pieces.append(onsets)
         for _ in range(N_REPS):
             clean = np.convolve(onsets[:, 0], kernel)[:T, None] * gains
@@ -48,14 +48,14 @@ def test_recovers_kernel():
     _, stims, eegs, groups, kernel = simulate(signal_gain=0.5)
     r, _, W = trf.crossval(trf.Stats.from_data(stims, eegs, groups, LAGS))
     shape_r = np.corrcoef(W[:, -1], kernel)[0, 1]
-    print(f"  señal: r de test medio = {r.mean():.3f}; forma del kernel recuperada r = {shape_r:.3f}")
+    print(f"  signal: mean test r = {r.mean():.3f}; recovered kernel shape r = {shape_r:.3f}")
     assert r.mean() > 0.05 and shape_r > 0.9
 
 
 def test_null_is_zero():
     _, stims, eegs, groups, _ = simulate(signal_gain=0.0)
     r, _, _ = trf.crossval(trf.Stats.from_data(stims, eegs, groups, LAGS))
-    print(f"  ruido puro: r de test medio = {r.mean():+.4f}")
+    print(f"  pure noise: mean test r = {r.mean():+.4f}")
     assert abs(r.mean()) < 0.01
 
 
@@ -65,7 +65,7 @@ def test_permutation_breaks_signal():
     real = trf.crossval(trf.permuted_stats(pairs, groups, np.arange(N_PIECES), groups))[0].mean()
     null = [trf.crossval(trf.permuted_stats(pairs, groups, trf.random_derangement(N_PIECES, rng),
                                             groups))[0].mean() for _ in range(20)]
-    print(f"  permutación: real = {real:.3f}; nulo = {np.mean(null):+.4f} ± {np.std(null):.4f}")
+    print(f"  permutation: real = {real:.3f}; null = {np.mean(null):+.4f} ± {np.std(null):.4f}")
     assert real > 0.05 and abs(np.mean(null)) < 0.01
 
 

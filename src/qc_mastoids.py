@@ -1,14 +1,14 @@
-"""Control de calidad de las mastoides (referencia de todos los canales).
+"""Quality check of the mastoid electrodes (the reference for every channel).
 
-Si una mastoide tiene mal contacto, su ruido pasa a los 64 canales al re-referenciar.
-Para cada sujeto y trial, con el mismo filtro 1-8 Hz que el preprocesado:
-- ratio_L / ratio_R: desviación típica de cada mastoide / mediana de la de los canales
-  del cuero cabelludo (antes de re-referenciar).
-- corr_LR: correlación entre las dos mastoides (están cerca: debería ser alta).
-Se marca un trial si alguna ratio > 3 o corr_LR < 0,5 (umbrales nuestros, no del artículo).
+If a mastoid has poor contact, its noise spreads to all 64 channels after re-referencing.
+For each subject and trial, with the same 1-8 Hz filter as the preprocessing:
+- ratio_L / ratio_R: standard deviation of each mastoid divided by the median standard
+  deviation of the scalp channels (before re-referencing).
+- corr_LR: correlation between the two mastoids (they are close, so it should be high).
+A trial is flagged if either ratio is above 3 or corr_LR is below 0.5 (our thresholds, not the paper's).
 
-Uso:    python src/qc_mastoids.py
-Salida: results/qc_mastoids.csv
+Usage:  python src/qc_mastoids.py
+Output: results/qc_mastoids.csv
 """
 import numpy as np
 import pandas as pd
@@ -26,12 +26,12 @@ def main():
             x = np.hstack([eeg.data[tr], eeg.extChan.data[tr]]).astype(np.float64) * pp.UV_PER_UNIT
             x = pp.bandpass(x - x.mean(0))
             pad = eeg.paddingStartSample
-            x = x[pad:len(x) - pad]                       # sin el relleno
+            x = x[pad:len(x) - pad]                       # without the padding
             sd = x.std(0)
             scalp = np.median(sd[:64])
             rows.append(dict(subject=s, trial=tr, ratio_L=sd[64] / scalp, ratio_R=sd[65] / scalp,
                              corr_LR=np.corrcoef(x[:, 64], x[:, 65])[0, 1]))
-        print(f"sub{s:02d} hecho", flush=True)
+        print(f"sub{s:02d} done", flush=True)
 
     df = pd.DataFrame(rows)
     df["flag"] = (df[["ratio_L", "ratio_R"]].max(1) > RATIO_MAX) | (df.corr_LR < CORR_MIN)

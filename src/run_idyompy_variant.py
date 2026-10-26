@@ -1,13 +1,13 @@
-"""B5 (diagnóstico): IDyOMpy con una diferencia "apagada", para atribuir desacuerdos con IDyOM.
+"""B5 (diagnostic): IDyOMpy with one difference switched off, to trace disagreements with IDyOM.
 
-Repite lo que hacen App.Train + App.SurpriseOverFolder (B1), con dos opciones:
-  --no-augment   entrenar SIN el aumento de datos de IDyOMpy (transposiciones y tempo)
-  --ltm-only     solo el modelo de largo plazo (sin STM ni combinación LTM-STM)
-No modifica IDyOMpy ni la ruta principal (src/run_idyompy.sh).
+Repeats what App.Train + App.SurpriseOverFolder do (B1), with two options:
+  --no-augment   train WITHOUT IDyOMpy's data augmentation (transpositions and tempo)
+  --ltm-only     long-term model only (no STM and no LTM-STM combination)
+It does not modify IDyOMpy or the main pipeline (src/run_idyompy.sh).
 
-Ejecutar en el entorno idyompy, desde la carpeta del proyecto:
+Run in the idyompy environment, from the project folder:
     conda run -n idyompy python src/run_idyompy_variant.py pitch --no-augment
-Salida: data/derived/idyompy/diag_<viewpoint>_m20[_noaug][_ltm].pickle  (mismo formato que B1)
+Output: data/derived/idyompy/diag_<viewpoint>_m20[_noaug][_ltm].pickle  (same format as B1)
 """
 import argparse
 import os
@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--max-order", type=int, default=20)
     args = ap.parse_args()
 
-    os.chdir(ROOT / "IDyOMpy")                         # IDyOMpy usa rutas relativas (.TEMP)
+    os.chdir(ROOT / "IDyOMpy")                         # IDyOMpy uses relative paths (.TEMP)
     model = idyom.idyom(maxOrder=args.max_order, viewPoints=[args.viewpoint])
     corpus = data.data(quantization=24)
     corpus.parse("dataset/largeWestern", augment=not args.no_augment)
@@ -40,7 +40,7 @@ def main():
            + ("_ltm" if args.ltm_only else ""))
     with open(ROOT / "data" / "derived" / "idyompy" / f"{tag}.pickle", "wb") as f:
         pickle.dump(out, f)
-    print("guardado", tag)
+    print("saved", tag)
 
 
 if __name__ == "__main__":

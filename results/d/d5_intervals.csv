@@ -1,4 +1,4 @@
-corpus,intervalos,repetición,grado (1–2),tercera (3–4),4.ª–5.ª (5–7),6.ª–8.ª (8–12),> octava,intervalo_abs_medio
-Occidental (train),18035,0.2162,0.4895,0.1749,0.0930,0.0258,0.0004,2.1943
+corpus,intervals,repetition,step (1–2),third (3–4),fourth/fifth (5–7),sixth to octave (8–12),> octave,mean_abs_interval
+Western (train),18035,0.2162,0.4895,0.1749,0.0930,0.0258,0.0004,2.1943
 Flamenco (train),18382,0.2269,0.5385,0.1492,0.0577,0.0262,0.0015,1.9351
 Bach,7829,0.0163,0.4596,0.2670,0.1282,0.1060,0.0229,3.7237

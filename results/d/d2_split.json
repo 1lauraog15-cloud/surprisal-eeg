@@ -734,7 +734,7 @@
    47,
    80
   ],
-  "occidental train": [
+  "western train": [
    42,
    89
   ]
@@ -744,9 +744,9 @@
   80
  ],
  "near_duplicates_excluded": {
-  "flamenco automático": [],
+  "flamenco automatic": [],
   "flamenco manual": [],
-  "occidental": [
+  "western": [
    "chor-077",
    "chor-142",
    "chor-168",
