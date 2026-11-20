@@ -536,3 +536,34 @@ Nothing is trained or retrained. `src/d_audit_final.py` reads the per-note predi
 - This is simulated enculturation, not evidence about listeners, brains or whole musical cultures.
 
 **Decision:** Block D is closed as an exploratory proof of concept. The next step is preparing the talk (Block E), with no further models.
+
+## D17. Pitch-height control for the pitch-surprise result (fixed before running)
+
+**Question:** does the small gain from pitch surprise (AO+Mp against AO, d = 0.60 with IDyOMpy) survive when the baseline also knows the pitch height of each note?
+
+**Why:** high notes tend to be surprising for the models (the largest IDyOM–IDyOMpy disagreements are high notes, D10) and they may evoke a different response for acoustic reasons. Kern et al. (2022) included regressors for very high and very low notes in their baseline. The B3 baseline only added onsets, by design (one change at a time against Di Liberto et al., 2020).
+
+**Design (same pipeline as B3: nested validation leaving out whole pieces, a single ridge penalty, same lags; `src/run_trf_pitch_height.py`):**
+- **H (primary, as in Kern et al., 2022):** two binary impulse regressors at the note onsets: very high notes (pitch above the 90th percentile of all notes of the 10 pieces) and very low notes (below the 10th percentile). Normalised like the other features.
+- **P (secondary):** one impulse regressor whose height is the note's MIDI pitch, centred on the mean of all notes.
+- Models: AO, AO+Mp, AOH, AOH+Mp, AOP, AOP+Mp, and AOH+M.
+- Surprisal sources: IDyOMpy (primary), the original IDyOM (`lisp_m20`) and the augmented GRU (`nn_aug`, seed 2026), each with exactly the same models.
+- Effect size dz over the 20 listeners; one-sided Wilcoxon (ΔR > 0). No permutation test.
+
+**Primary comparison:** AOH+Mp against AOH with IDyOMpy, next to AO+Mp against AO.
+**Secondary:** the same with P; AOH+M against AOH; and, for the dissociation, whether the augmented GRU still gives a larger pitch gain than IDyOMpy and IDyOM once H is in the baseline (descriptive, per-listener counts).
+
+**Decision rule, fixed in advance:**
+- If the pitch gain over AOH stays positive with Wilcoxon p < 0.05, the talk does not change; the result goes on a backup slide.
+- If it falls to around zero (p ≥ 0.05), the claim "pitch surprise still adds a small, reliable gain" has to be qualified as possibly reflecting register; Laura decides the wording.
+- The dissociation is reported descriptively either way; it is not re-tested as a new claim.
+
+**Results (run on 2026-11-20; `results/d17_pitch_height.csv`):**
+- Thresholds over all 7,839 notes: very high = above MIDI 81 (595 notes), very low = below MIDI 65 (749 notes). AO and AO+Mp reproduce B3 exactly.
+- Pitch height itself helps a little: AOH against AO, dz = 0.56 (p = 0.016); AOP against AO, dz = 0.87 (p = 0.001).
+- **Primary comparison:** the IDyOMpy pitch gain is almost unchanged: dz = 0.58 over AOH (11/20 listeners, p = 0.027), against 0.60 over AO. With the continuous pitch control it is 0.72 (p = 0.002).
+- Original IDyOM: 0.67 over AO, 0.59 over AOH, 1.10 over AOP. Augmented GRU: 1.15, 1.06 and 1.28.
+- All four measures over AOH: dz = 0.14 (p = 0.29) with IDyOMpy, as over AO (0.10). The net conclusion of B3 does not change.
+- Dissociation: over AOH, the augmented GRU still gives a larger pitch gain than IDyOMpy in 19/20 listeners (dz = 1.04) and than the original IDyOM in 14/20 (dz = 0.80; 16/20 over AO).
+
+**Decision (applying the rule above):** the pitch gain stays positive with p < 0.05 for every source and both controls, so the talk does not change. The result goes on a backup slide. Pitch height explains some EEG variance of its own, but not the pitch-surprise effect.
