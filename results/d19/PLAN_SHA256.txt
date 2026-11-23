@@ -1,0 +1,2 @@
+sha256 of the D19 section of docs/decisions.md before any analysis: c22511109164453494a183a0665d86bca5c6edc1e6f18ab4809b6c9ebc9b2fd1
+recorded: 2026-11-23T23:46:47

@@ -1,0 +1,15 @@
+set,notes,notes_included,measure,pooled,median_over_recordings,min_recording,max_recording
+main (19 recordings),5662,5329,error_frame_share,0.0285,0.0158,0.0011,0.1562
+main (19 recordings),5662,5329,offset_beyond_25,0.4528,0.4422,0.3782,0.6056
+main (19 recordings),5662,5329,offset_beyond_50,0.1991,0.1851,0.1280,0.3111
+main (19 recordings),5662,5329,movement_over_100,0.7459,0.7630,0.4756,0.9556
+main (19 recordings),5662,5329,movement_over_200,0.3151,0.2890,0.1768,0.5630
+main (19 recordings),5662,5329,movement_median,151.4980,154.5000,99.2497,215.5006
+main (19 recordings),5662,5329,sung_time_off_50,0.3740,0.3667,0.2629,0.5238
+all 20,6025,5597,error_frame_share,0.0425,0.0162,0.0011,0.2536
+all 20,6025,5597,offset_beyond_25,0.4579,0.4425,0.3782,0.6056
+all 20,6025,5597,offset_beyond_50,0.2062,0.1892,0.1280,0.3470
+all 20,6025,5597,movement_over_100,0.7497,0.7653,0.4756,0.9556
+all 20,6025,5597,movement_over_200,0.3155,0.2986,0.1768,0.5630
+all 20,6025,5597,movement_median,152.9974,155.7477,99.2497,215.5006
+all 20,6025,5597,sung_time_off_50,0.3801,0.3730,0.2629,0.5238

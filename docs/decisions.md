@@ -633,3 +633,65 @@ Nothing is trained or retrained. `src/d_audit_final.py` reads the per-note predi
 **Defensible claim:** *Two identical networks that only see pitch intervals, trained on equal amounts of Western and flamenco melody cut to the same sequence lengths, still predict unseen material from their own corpus better: 125–126 of 132 Western melodies, 12 of 12 flamenco tracks and 20 of 20 hand-transcribed recordings, in all three seeds. The difference lies mainly in steps and thirds. On Bach, without register, the two models no longer differ on average.*
 
 **Talk:** the main slides do not change (as fixed above). Laura decides whether to add a backup slide.
+
+## D19. What a semitone transcription leaves out of the cante (fixed before analysis)
+
+**Question:** how much of the sung pitch of the cante is lost when it is transcribed into semitone notes, which is all that the Block D and D18 models ever see? This turns the "semitones only" limitation (D14, D16.6) into a measurement, and it is a first step towards models that learn from sound.
+
+**Data (no model is trained; descriptive only):**
+- The 20 cante2midi recordings: the **manual** note transcriptions (onset, duration, MIDI pitch; the annotator matched the synthesiser to each recording's tuning) and the public **f0 curve of the predominant melody** (MELODIA, Salamon and Gómez, 2012; hop of 128 samples at 44.1 kHz, about 2.9 ms), both from the MTG on Zenodo (records 1322526 and 1322542; downloaded on 2026-11-23).
+- Frames with f0 ≤ 0 (no melody) are not used.
+- Laura's own copies of the cante100 audio are used **only for listening** (step 4); no audio is processed or published.
+
+**Measures (fixed now):**
+1. For every frame inside a transcribed note: deviation in cents from the note's semitone, c = 1200·log₂(f0/440) + 6900 − 100·pitch.
+2. Frames with |c| > 600 cents (more than half an octave from the note) are treated as f0 extraction errors (octave jumps, guitar) and excluded; their share is reported.
+3. Notes with fewer than 10 valid frames (about 29 ms) are excluded and counted.
+4. **Tuning:** each recording's offset τ = the median, over its notes, of each note's median c. All measures use c − τ.
+5. Per note:
+   - **intonation offset** = median of c − τ;
+   - **within-note movement** = the 95th minus the 5th percentile of c − τ, in cents.
+6. Reported per recording and pooled over the 20 (median across recordings, and the range):
+   - the share of notes whose intonation offset is beyond ±25 cents (closer to a quarter tone than to the semitone) and beyond ±50;
+   - the share of notes whose within-note movement exceeds 100 cents (more than a semitone inside what the transcription calls one note) and 200 cents;
+   - the share of sung time (valid frames inside notes) more than 50 cents away from the transcribed semitone.
+7. **Check:** the cante2midi f0 is compared with the cante100 f0 of the same recording (D1 mapping), to confirm that both curves, and hence Laura's audio files, share the same timeline.
+
+**Expert validation (Laura, by ear):**
+- Validation set, fixed by rule: the note with the largest within-note movement in each recording, keeping the 12 largest (12 different recordings); plus 3 notes drawn at random (seed 2026) from the notes with movement between the 40th and 60th percentile, as typical controls. The list gives the audio file and the time of each note, in random order (seed 2026).
+- Laura labels each note: **ornament or melisma**, **glide** (portamento), **vibrato**, **transcription error** (the note should have been split or has the wrong pitch) or **f0 error**, with an optional comment.
+- The report gives the counts of each label. The figure for the talk uses the validated ornament or melisma with the largest movement (if there is none, the largest movement overall, said so).
+
+**Interpretation, fixed now:** this measures what the note-level models cannot see; it does not show that listeners use it. If a substantial share of notes (say, more than one in ten) contains more than a semitone of movement, or sits more than a quarter tone off the grid, that supports modelling the cante from the pitch curve rather than from notes. If the shares are small, the semitone transcription is a fair summary of this corpus, and the case for audio-based models rests on other arguments (ornament timing, timbre).
+
+**Talk:** if finished and validated before 27 November, one slide may be added before the next-project slide ("What my models cannot hear"). Laura decides.
+
+**Code:** `src/d19_pitch_curves.py`; output in `results/d19/`.
+
+**Results, before validation (run on 2026-11-23; `results/d19/`):**
+- **Timeline check (step 7):** for 18 of the 20 recordings, the cante2midi and cante100 f0 curves have the same length and timing (differences ≤ 0.4 s at the end). In 10 they are identical; in 8 the values differ by ±20–30 cents (median difference 0), so the cante100 curve was apparently extracted with different settings, but on the same timeline.
+- **Recording 09 (Antonio Mairena, *Me viene persiguiendo*) fails the check:** its cante2midi f0 and manual notes last 244 s, while the cante100 f0, the metadata (1:46) and Laura's audio last 107 s. **It is excluded** from the main results and from the validation list; the results with all 20 are reported as well and barely differ.
+- **The f0 is quantised in steps of 10 cents** (MELODIA's resolution). The estimated tunings τ are therefore multiples of about 5 cents (from −50 to +50).
+- 5,662 notes in the 19 recordings, 5,329 included (≥ 10 valid frames); 2.8 % of frames treated as extraction errors (0.1–15.6 % per recording).
+
+| Measure (19 recordings) | Pooled | Median over recordings (range) |
+|---|---|---|
+| Notes whose intonation is beyond ±25 cents of the semitone | 45 % | 44 % (38–61 %) |
+| … beyond ±50 cents | 20 % | 19 % (13–31 %) |
+| Notes with more than 100 cents of movement inside | 75 % | 76 % (48–96 %) |
+| … more than 200 cents | 32 % | 29 % (18–56 %) |
+| Median within-note movement | 151 cents | 155 (99–216) |
+| Sung time more than 50 cents from the transcribed semitone | 37 % | 37 % (26–52 %) |
+
+**Exploratory (not in the plan): how much of the movement is the transition between notes?** The planned measure uses the whole note, so it includes the glide into and out of each note. On the central 60 % of each note's frames:
+- 44 % of notes still move more than 100 cents (11 % more than 200), against 75 % on the whole note;
+- for notes of at least 0.5 s (413 notes), 74 % move more than 100 cents in their central part (23 % more than 200).
+So about a third of the planned figure is the transition between notes, but a large share of the movement, mostly in long notes, happens inside the note.
+
+**Interpretation (rule fixed above):** well over one note in ten moves by more than a semitone inside the note, and one in five sits more than a quarter tone from its semitone, with or without the note edges. This supports modelling the cante from the pitch curve rather than from semitone notes. **Limitations:** there is no comparison corpus of Western singing analysed in the same way, so these numbers cannot yet be called specific to flamenco; the f0 resolution is 10 cents; very short notes are hard to measure; the extreme notes of the validation list may be extraction or transcription errors, which the listening validation will tell.
+
+**Expert validation (Laura, 2026-11-24) and its consequence:**
+- Laura listened to the 15 notes, each with 1 s of context and also with the transcription played as a tuned tone over the recording. **Nothing clashed: in every case the semitone transcription sounded right to her.** She also noted that such short excerpts give little context to judge.
+- Looking inside the 15 notes explains why. In several of the "largest movement" notes, the f0 stays 4–6 semitones away from the transcribed pitch for the whole note (items 4, 6, 10: −590, −380 and +490 cents), or jumps by 4–7 semitones halfway through (items 2, 9, 11, 14), while the voice, by ear, does not. **MELODIA is following another source** (most likely the guitar) or a wrong harmonic, with errors smaller than the 600-cent rule could catch. One "typical" note (item 3) also sits about 200 cents off for its whole length.
+- **Consequence:** the measures above are contaminated by pitch-tracking errors of a few semitones and must be read as an upper bound, not as a description of the cante. **They are not reported as findings and do not go into the talk.** What D19 does show is methodological: the public MELODIA f0 is not reliable enough on cante with guitar to measure microtonality, and a listening check is what revealed it.
+- **Next steps (not before the talk):** separate the voice from the guitar before tracking pitch; use a current pitch tracker on the separated voice; start with the unaccompanied tonás, where there is no guitar; and redesign the listening check (longer context, a clear question, and a blind comparison between the original and the transcription resynthesised).
