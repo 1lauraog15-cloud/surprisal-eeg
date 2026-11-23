@@ -1,0 +1,23 @@
+{
+ "rule": "D18: D14 GRU and training, only the stream (pitch/interval) and the sequences change",
+ "sha256": {
+  "pitch_matched_flamenco_h128_s2026.pt": "90784e3a9146d3fb1f14338da15abe2c758b79ccc5f8bceddb47e31107f70bed",
+  "pitch_matched_flamenco_h128_s2027.pt": "eac65a8bc3dc413e40ba33b4b9b0c010603562ef4afa194ba22408423530d3bc",
+  "pitch_matched_flamenco_h128_s2028.pt": "273736e827f8b36d00916c846f9c328aab87ed01496e1c9a7c049d757d343ba3",
+  "pitch_matched_western_h128_s2026.pt": "89d4cd9a26f82e31cdc14a2d1d42c812392a205e2ff65d60343847e989266d58",
+  "pitch_matched_western_h128_s2027.pt": "2c846ad9f262baadff856f5cc599cbf83a163a32804c1a71c06870aad19037fe",
+  "pitch_matched_western_h128_s2028.pt": "c9a31155f6f66853fee199a3e5f83daf3eb960dce79b0ef31e04c6a1e6f87f49",
+  "interval_whole_flamenco_h128_s2026.pt": "e6d55f4eabaa760f51d6e96868ded7ae92718d9a093ad69d5088b44093174079",
+  "interval_whole_flamenco_h128_s2027.pt": "040693162f73c676e33ee5a17a822326c794386ec4dc33e1824a6d3f30d6889f",
+  "interval_whole_flamenco_h128_s2028.pt": "6304d50d499196928af17c36adcb1b988a063f119e954ff3ce154fa4d6b87bd2",
+  "interval_whole_western_h128_s2026.pt": "43c6d20c13c600fd60a5085afb49b240d3eb4ab01df94fe6486c8e97617f235b",
+  "interval_whole_western_h128_s2027.pt": "d5c3981e3a98ea5b6126379d7cab533689cf290719d11af3f50c93de94e8114a",
+  "interval_whole_western_h128_s2028.pt": "b2a46f5b14f4f961be0db1b890a0df78275f4a4ee3d012b862d180fdce3acb05",
+  "interval_matched_flamenco_h128_s2026.pt": "b63f2f9148e1799e541579697729f627d0e462983e219b967d930dd86193cbbf",
+  "interval_matched_flamenco_h128_s2027.pt": "8856de6919d528d33b2a9e2e3d21f0d4aa3cc542c97560412fc64a52db24feda",
+  "interval_matched_flamenco_h128_s2028.pt": "c8982995ffbbe3dba7feee35c04f0a7b21b3ebc3b6ceb798801eb5b18b3651d9",
+  "interval_matched_western_h128_s2026.pt": "c1351d9481ff62c1105362d4d170612fc3de85e9c85d8fcf0e4c8400b86860d3",
+  "interval_matched_western_h128_s2027.pt": "b9ad7f8f13c09d9e18d5f9c396cd17f4aad391aeb7cedcffdd68427c58e8503d",
+  "interval_matched_western_h128_s2028.pt": "f8fbae78c3d3fbe10bfd84e45c957cbd23c82fbaa1f8b1323413aea3016ffd06"
+ }
+}

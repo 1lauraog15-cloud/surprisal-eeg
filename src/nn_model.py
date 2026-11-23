@@ -8,7 +8,8 @@ import numpy as np
 import torch
 from torch import nn
 
-VOCAB = {"pitch": 128, "rhythm": 193}      # MIDI pitches 0-127; intervals 0-192 (1/24 of a quarter note)
+VOCAB = {"pitch": 128, "rhythm": 193,      # MIDI pitches 0-127; intervals 0-192 (1/24 of a quarter note)
+         "interval": 61}                    # D18: pitch intervals -30..+30 semitones, stored as 0..60
 IGNORE = -100                               # target padding (excluded from the loss)
 
 

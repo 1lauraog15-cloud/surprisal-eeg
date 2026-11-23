@@ -1,0 +1,55 @@
+cell,test,seed,interval_type,mean,size
+interval_matched,Bach,2026,repetition,-0.9142,127
+interval_matched,Bach,2026,step (1–2),-0.0432,3493
+interval_matched,Bach,2026,third (3–4),0.0929,2055
+interval_matched,Bach,2026,fourth/fifth (5–7),0.1411,981
+interval_matched,Bach,2026,sixth to octave (8–12),-0.7928,814
+interval_matched,Bach,2026,> octave,-0.1415,177
+interval_matched,Bach,2027,repetition,-0.8025,127
+interval_matched,Bach,2027,step (1–2),0.1039,3493
+interval_matched,Bach,2027,third (3–4),0.1154,2055
+interval_matched,Bach,2027,fourth/fifth (5–7),0.1965,981
+interval_matched,Bach,2027,sixth to octave (8–12),-1.2599,814
+interval_matched,Bach,2027,> octave,-0.2042,177
+interval_matched,Bach,2028,repetition,-0.8543,127
+interval_matched,Bach,2028,step (1–2),0.0599,3493
+interval_matched,Bach,2028,third (3–4),0.0269,2055
+interval_matched,Bach,2028,fourth/fifth (5–7),-0.0271,981
+interval_matched,Bach,2028,sixth to octave (8–12),-1.4607,814
+interval_matched,Bach,2028,> octave,-0.7540,177
+interval_matched,Bach (whole pieces),2026,repetition,-1.3184,128
+interval_matched,Bach (whole pieces),2026,step (1–2),0.0021,3598
+interval_matched,Bach (whole pieces),2026,third (3–4),0.1184,2090
+interval_matched,Bach (whole pieces),2026,fourth/fifth (5–7),0.2385,1004
+interval_matched,Bach (whole pieces),2026,sixth to octave (8–12),-0.1478,830
+interval_matched,Bach (whole pieces),2026,> octave,0.2311,179
+interval_matched,Bach (whole pieces),2027,repetition,-1.3783,128
+interval_matched,Bach (whole pieces),2027,step (1–2),0.2064,3598
+interval_matched,Bach (whole pieces),2027,third (3–4),0.1495,2090
+interval_matched,Bach (whole pieces),2027,fourth/fifth (5–7),0.3106,1004
+interval_matched,Bach (whole pieces),2027,sixth to octave (8–12),-0.7229,830
+interval_matched,Bach (whole pieces),2027,> octave,0.3403,179
+interval_matched,Bach (whole pieces),2028,repetition,-1.4207,128
+interval_matched,Bach (whole pieces),2028,step (1–2),0.0700,3598
+interval_matched,Bach (whole pieces),2028,third (3–4),0.1336,2090
+interval_matched,Bach (whole pieces),2028,fourth/fifth (5–7),0.1038,1004
+interval_matched,Bach (whole pieces),2028,sixth to octave (8–12),-0.9342,830
+interval_matched,Bach (whole pieces),2028,> octave,-0.0824,179
+interval_whole,Bach,2026,repetition,-1.0962,128
+interval_whole,Bach,2026,step (1–2),-0.1008,3598
+interval_whole,Bach,2026,third (3–4),0.1401,2090
+interval_whole,Bach,2026,fourth/fifth (5–7),0.2335,1004
+interval_whole,Bach,2026,sixth to octave (8–12),-0.1543,830
+interval_whole,Bach,2026,> octave,-0.4030,179
+interval_whole,Bach,2027,repetition,-1.2136,128
+interval_whole,Bach,2027,step (1–2),0.2150,3598
+interval_whole,Bach,2027,third (3–4),0.0182,2090
+interval_whole,Bach,2027,fourth/fifth (5–7),-0.0044,1004
+interval_whole,Bach,2027,sixth to octave (8–12),-0.8840,830
+interval_whole,Bach,2027,> octave,-1.0975,179
+interval_whole,Bach,2028,repetition,-1.3453,128
+interval_whole,Bach,2028,step (1–2),-0.0205,3598
+interval_whole,Bach,2028,third (3–4),0.1686,2090
+interval_whole,Bach,2028,fourth/fifth (5–7),0.1269,1004
+interval_whole,Bach,2028,sixth to octave (8–12),-0.7835,830
+interval_whole,Bach,2028,> octave,-0.9053,179

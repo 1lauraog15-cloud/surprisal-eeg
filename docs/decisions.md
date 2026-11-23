@@ -567,3 +567,69 @@ Nothing is trained or retrained. `src/d_audit_final.py` reads the per-note predi
 - Dissociation: over AOH, the augmented GRU still gives a larger pitch gain than IDyOMpy in 19/20 listeners (dz = 1.04) and than the original IDyOM in 14/20 (dz = 0.80; 16/20 over AO).
 
 **Decision (applying the rule above):** the pitch gain stays positive with p < 0.05 for every source and both controls, so the talk does not change. The result goes on a backup slide. Pitch height explains some EEG variance of its own, but not the pitch-surprise effect.
+
+## D18. Interval models and matched sequence lengths (fixed before training)
+
+**Question:** does the corpus-specific crossover of Block D (D15–D16: each model predicts unseen material from its own corpus better) survive when two of the confounds listed in D16.6 are removed?
+- **Register:** the network sees only pitch **intervals**, so it cannot know how high or low a note is.
+- **Sequence length:** the flamenco tracks (about 300 notes) are cut into sequences with the **same length distribution** as the Western melodies (about 44 notes). This also roughly equalises the number of sequences and of gradient steps per epoch.
+
+**Design: a 2 × 2, where the D14 models are the existing cell.**
+
+| | Whole sequences | Matched lengths |
+|---|---|---|
+| **Pitch** (augmentation −6..+5, as D14) | D14 models (no retraining) | new |
+| **Interval** (no augmentation: transposition does not change intervals) | new | **new (primary)** |
+
+**Data (same split as D14, `results/d/d2_split.json`; same tracks, singers and melodies; the 11 Western near-duplicates excluded as in D14):**
+- **Interval stream:** interval_t = pitch_t − pitch_(t−1) in semitones. Vocabulary −30..+30 (61 classes); the largest interval in any set is 25 semitones (2 Bach notes), so nothing is clipped. The first note of each sequence has no interval and is not predicted. The surprisal of an interval equals the surprisal of the pitch given the previous pitch, so bits per note remain comparable between the two models of a cell.
+- **Matched lengths:** every flamenco sequence (training, validation, automatic test, manual test, and the 20 recordings in automatic transcription) is cut into consecutive, non-overlapping chunks, with lengths drawn from the lengths of the 419 Western training melodies (seed 2026; one generator per set, sequences in alphabetical order). A final remainder shorter than 8 notes (the shortest Western melody) is joined to the previous chunk. Chunks never cross sets and keep their track's singer. The Western sequences are not changed.
+- **Bach** in the matched condition is cut by the same rule (main analysis of that condition); whole pieces are reported as a secondary analysis.
+
+**Model and training:** identical to D14 (GRU, embedding 32, hidden 128, dropout 0.2; Adam 10⁻³, batches of 32, early stopping on each corpus's own validation set with patience 10 and at most 200 epochs; seeds 2026, 2027 and 2028). Only the vocabulary and the input sequences change. No hyperparameter is searched. The models are frozen with SHA-256 before evaluation.
+
+**Evaluation (unit = the original sequence: the chunks of a track are scored separately and their per-note surprisals are pooled back into that track):**
+- **Primary (interval × matched):** per sequence, ΔS = S_flamenco − S_western on the Western test set (132 melodies), flamenco automatic (12 tracks) and flamenco manual (20 recordings). Reported, as in D16, as the number of sequences on which the model trained on the same corpus wins, in each seed. No p-value, for the reasons in D16.4.
+- **Criterion, fixed now:** the crossover **survives** if, in all three seeds, the same-corpus model wins on more than half of the sequences of each of the three test sets; it **survives clearly** if it wins on at least 80 % of each. If it holds on only some test sets, it **partly survives**; otherwise it **does not survive**.
+- **Secondary:** the same counts and mean ΔS for the other new cells and for D14 (re-scored with the same code), to attribute any change to the representation or to length; the 20 manual recordings in their automatic transcription (transcription control, as in D15); Western test set with the near-duplicates.
+- **Bach (descriptive, decides nothing):** mean ΔS per note in every cell and seed; for the interval models, ΔS by interval size (the D8 categories).
+
+**Interpretation, fixed now:**
+- If the crossover survives with intervals and matched lengths, the corpus-specific expectations are not just register or sequence length: they concern melodic motion. This is a stronger statement of simulated enculturation.
+- If it does not survive, the D15 crossover was mostly register and/or length, and the Block D claim is weakened and reported as such.
+- Either way it remains simulated enculturation. Transcription quality, microtonality, mixed styles and corpus sampling (D16.6) are not addressed.
+
+**Talk:** the main slides do not change. If the result is finished and audited before 27 November, it may go on a backup slide and into the answer to the question about culture versus corpus differences.
+
+**Code:** `src/d18_intervals.py` (data, training, evaluation) and `tests/test_d18.py`. Output in `results/d18/`.
+
+**Results (run on 2026-11-23; `results/d18/`):**
+- **Training:** 18 new GRUs. Interval networks have 72,061 parameters (smaller output layer). The matched-length data are well balanced: 439 flamenco sequences (17,977 intervals) against 419 Western (18,035).
+  - Pitch × matched, flamenco: early stopping at epochs 9–15. Each epoch now has about 165 batches (augmented short sequences) instead of about 23, so it converges in fewer epochs.
+  - Interval × whole, flamenco: epochs 196–200, at or near the 200-epoch limit (only 2 batches per epoch with 60 whole tracks). These models may be undertrained; this cell is secondary.
+  - Interval × matched (primary): epochs 50–60, well inside the limit.
+  - The Western interval models are the same in both interval cells (the Western data are not cut; identical weights, checked). Their files differ only in the stored cell label.
+- **Check:** re-scoring the D14 models with the new code reproduces D15–D16 exactly (128/132, 12/12, 20/20 with seed 2026; ΔS per sequence +0.50, −0.47, −0.34; Bach +1.36 per note).
+
+**Same-corpus wins per sequence (seeds 2026 / 2027 / 2028) and mean ΔS per sequence (range over seeds):**
+
+| Cell | Western (132) | Flamenco automatic (12) | Flamenco manual (20) |
+|---|---|---|---|
+| Pitch × whole (D14) | 128 / 131 / 131; +0.48 to +0.50 | 12 / 12 / 12; −0.51 to −0.45 | 20 / 19 / 20; −0.34 to −0.28 |
+| Pitch × matched | 128 / 131 / 128; +0.44 to +0.48 | 12 / 12 / 12; −0.53 to −0.51 | 19 / 19 / 19; −0.34 to −0.33 |
+| Interval × whole | 125 / 126 / 127; +0.59 to +0.64 | 12 / 12 / 12; −1.72 to −1.62 | 19 / 19 / 20; −0.72 to −0.66 |
+| **Interval × matched** | **125 / 126 / 125; +0.55 to +0.57** | **12 / 12 / 12; −1.65 to −1.56** | **20 / 20 / 20; −0.70 to −0.67** |
+
+- **Criterion (primary cell): the crossover survives clearly.** The lowest share over seeds is 0.95 (Western), 1.00 (flamenco automatic) and 1.00 (flamenco manual). The other three cells also survive clearly.
+- **Transcription control:** on the same 20 recordings, the flamenco advantage of the interval models is larger with the automatic transcription (−1.19 to −1.21 bits per note) than with the manual one (−0.64 to −0.67). Part of the advantage therefore reflects the style of the automatic transcription, which the flamenco model was trained on; the manual result still holds in 20/20.
+- **Bach (descriptive):** with intervals, the extra surprise of Bach for the flamenco model disappears: ΔS per note −0.16 to −0.05 (matched, Bach cut into chunks), −0.04 to +0.08 (matched, whole pieces) and −0.07 to −0.02 (interval × whole), against +1.36 to +1.83 with pitch. This confirms D16: on Bach, the difference between the pitch models was register. By interval size, the flamenco interval model is less surprised by repeated notes (−0.80 to −0.91) and by leaps of a sixth to an octave (−0.79 to −1.46); steps, thirds and fourths/fifths are close to zero.
+
+**Exploratory (not in the plan; `src/d18_explore.py`, `results/d18/d18_explore_intervals.csv`):** is the flamenco advantage just repeated notes, which could come from how the transcriptions segment long, ornamented notes?
+- No. Leaving out every repeated note, the same-corpus model still wins on 126–127/132 Western melodies, 12/12 automatic tracks and 19–20/20 manual recordings.
+- On the manual test set (seed 2026), about 80 % of the flamenco model's advantage comes from intervals that are not repetitions: steps 58 % and thirds 21 %. On the Western test set, the Western model's advantage comes from steps (39 %), thirds (35 %) and fourths and fifths (22 %).
+
+**Interpretation (applying the rule fixed above):** the crossover survives clearly when the network cannot see register and when sequence lengths are matched. The corpus-specific expectations therefore concern melodic motion, mainly steps and thirds, and not only register or length. It remains simulated enculturation with two specific corpora: transcription quality (partly controlled by the manual test set), microtonality, mixed styles and corpus sampling are not addressed.
+
+**Defensible claim:** *Two identical networks that only see pitch intervals, trained on equal amounts of Western and flamenco melody cut to the same sequence lengths, still predict unseen material from their own corpus better: 125–126 of 132 Western melodies, 12 of 12 flamenco tracks and 20 of 20 hand-transcribed recordings, in all three seeds. The difference lies mainly in steps and thirds. On Bach, without register, the two models no longer differ on average.*
+
+**Talk:** the main slides do not change (as fixed above). Laura decides whether to add a backup slide.

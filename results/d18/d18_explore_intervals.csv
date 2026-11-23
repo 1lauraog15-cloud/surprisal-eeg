@@ -1,0 +1,85 @@
+test,seed,interval_type,share_of_notes,dS_mean,share_of_total_dS
+Flamenco automatic,2026,repetition,0.2282,-0.9511,0.1358
+Flamenco automatic,2026,step (1–2),0.5172,-1.7920,0.5799
+Flamenco automatic,2026,third (3–4),0.1667,-1.8351,0.1913
+Flamenco automatic,2026,fourth/fifth (5–7),0.0566,-0.9799,0.0347
+Flamenco automatic,2026,sixth to octave (8–12),0.0289,-2.7775,0.0502
+Flamenco automatic,2026,> octave,0.0025,-5.2730,0.0081
+Flamenco automatic,2026,ALL without repetitions,0.7718,-1.7898,0.8642
+Flamenco automatic,2027,repetition,0.2282,-0.9670,0.1355
+Flamenco automatic,2027,step (1–2),0.5172,-1.7646,0.5607
+Flamenco automatic,2027,third (3–4),0.1667,-1.7955,0.1838
+Flamenco automatic,2027,fourth/fifth (5–7),0.0566,-1.3143,0.0457
+Flamenco automatic,2027,sixth to octave (8–12),0.0289,-3.6115,0.0641
+Flamenco automatic,2027,> octave,0.0025,-6.6870,0.0101
+Flamenco automatic,2027,ALL without repetitions,0.7718,-1.8232,0.8645
+Flamenco automatic,2028,repetition,0.2282,-0.8470,0.1151
+Flamenco automatic,2028,step (1–2),0.5172,-1.7824,0.5489
+Flamenco automatic,2028,third (3–4),0.1667,-1.9742,0.1959
+Flamenco automatic,2028,fourth/fifth (5–7),0.0566,-1.6356,0.0551
+Flamenco automatic,2028,sixth to octave (8–12),0.0289,-4.3680,0.0752
+Flamenco automatic,2028,> octave,0.0025,-6.7086,0.0098
+Flamenco automatic,2028,ALL without repetitions,0.7718,-1.9256,0.8849
+Flamenco manual,2026,repetition,0.2320,-0.5433,0.1956
+Flamenco manual,2026,step (1–2),0.5965,-0.6238,0.5775
+Flamenco manual,2026,third (3–4),0.1293,-1.0567,0.2121
+Flamenco manual,2026,fourth/fifth (5–7),0.0356,0.0743,-0.0041
+Flamenco manual,2026,sixth to octave (8–12),0.0061,-1.7605,0.0167
+Flamenco manual,2026,> octave,0.0003,-4.0476,0.0021
+Flamenco manual,2026,ALL without repetitions,0.7680,-0.6749,0.8044
+Flamenco manual,2027,repetition,0.2320,-0.5697,0.2033
+Flamenco manual,2027,step (1–2),0.5965,-0.6008,0.5512
+Flamenco manual,2027,third (3–4),0.1293,-1.0950,0.2178
+Flamenco manual,2027,fourth/fifth (5–7),0.0356,-0.2082,0.0114
+Flamenco manual,2027,sixth to octave (8–12),0.0061,-1.5189,0.0143
+Flamenco manual,2027,> octave,0.0003,-3.8076,0.0020
+Flamenco manual,2027,ALL without repetitions,0.7680,-0.6746,0.7967
+Flamenco manual,2028,repetition,0.2320,-0.5356,0.1852
+Flamenco manual,2028,step (1–2),0.5965,-0.5812,0.5168
+Flamenco manual,2028,third (3–4),0.1293,-1.3038,0.2514
+Flamenco manual,2028,fourth/fifth (5–7),0.0356,-0.4972,0.0264
+Flamenco manual,2028,sixth to octave (8–12),0.0061,-2.0216,0.0184
+Flamenco manual,2028,> octave,0.0003,-3.5415,0.0018
+Flamenco manual,2028,ALL without repetitions,0.7680,-0.7118,0.8148
+"Same 20, automatic",2026,repetition,0.2238,-0.9079,0.1707
+"Same 20, automatic",2026,step (1–2),0.5416,-1.1599,0.5278
+"Same 20, automatic",2026,third (3–4),0.1587,-1.8232,0.2431
+"Same 20, automatic",2026,fourth/fifth (5–7),0.0537,-0.6563,0.0296
+"Same 20, automatic",2026,sixth to octave (8–12),0.0218,-1.4161,0.0260
+"Same 20, automatic",2026,> octave,0.0004,-7.9298,0.0028
+"Same 20, automatic",2026,ALL without repetitions,0.7762,-1.2715,0.8293
+"Same 20, automatic",2027,repetition,0.2238,-0.9457,0.1742
+"Same 20, automatic",2027,step (1–2),0.5416,-1.1471,0.5115
+"Same 20, automatic",2027,third (3–4),0.1587,-1.7931,0.2343
+"Same 20, automatic",2027,fourth/fifth (5–7),0.0537,-0.9936,0.0440
+"Same 20, automatic",2027,sixth to octave (8–12),0.0218,-1.8578,0.0334
+"Same 20, automatic",2027,> octave,0.0004,-7.5068,0.0026
+"Same 20, automatic",2027,ALL without repetitions,0.7762,-1.2920,0.8258
+"Same 20, automatic",2028,repetition,0.2238,-0.8337,0.1539
+"Same 20, automatic",2028,step (1–2),0.5416,-1.1057,0.4940
+"Same 20, automatic",2028,third (3–4),0.1587,-1.9539,0.2558
+"Same 20, automatic",2028,fourth/fifth (5–7),0.0537,-1.2241,0.0543
+"Same 20, automatic",2028,sixth to octave (8–12),0.0218,-2.1630,0.0390
+"Same 20, automatic",2028,> octave,0.0004,-8.8149,0.0031
+"Same 20, automatic",2028,ALL without repetitions,0.7762,-1.3212,0.8461
+Western,2026,repetition,0.2402,-0.0057,-0.0026
+Western,2026,step (1–2),0.4679,0.4374,0.3900
+Western,2026,third (3–4),0.1741,1.0628,0.3527
+Western,2026,fourth/fifth (5–7),0.0942,1.2306,0.2210
+Western,2026,sixth to octave (8–12),0.0232,0.9505,0.0420
+Western,2026,> octave,0.0003,-4.7029,-0.0030
+Western,2026,ALL without repetitions,0.7598,0.6925,1.0026
+Western,2027,repetition,0.2402,-0.0183,-0.0081
+Western,2027,step (1–2),0.4679,0.5177,0.4439
+Western,2027,third (3–4),0.1741,0.9198,0.2936
+Western,2027,fourth/fifth (5–7),0.0942,1.3374,0.2310
+Western,2027,sixth to octave (8–12),0.0232,1.0110,0.0430
+Western,2027,> octave,0.0003,-5.5036,-0.0034
+Western,2027,ALL without repetitions,0.7598,0.7239,1.0081
+Western,2028,repetition,0.2402,-0.0264,-0.0123
+Western,2028,step (1–2),0.4679,0.5040,0.4566
+Western,2028,third (3–4),0.1741,0.8497,0.2865
+Western,2028,fourth/fifth (5–7),0.0942,1.2498,0.2281
+Western,2028,sixth to octave (8–12),0.0232,1.0117,0.0454
+Western,2028,> octave,0.0003,-6.5286,-0.0042
+Western,2028,ALL without repetitions,0.7598,0.6881,1.0123

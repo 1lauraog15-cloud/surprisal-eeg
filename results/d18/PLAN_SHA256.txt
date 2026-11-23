@@ -1,0 +1,2 @@
+sha256 of the D18 section of docs/decisions.md before any training: a03bbe8780ca2c468e791e0d68b19d336c2395be730668e75c321833ec35f370
+recorded: 2026-11-23T22:59:26
