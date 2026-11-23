@@ -11,6 +11,7 @@ transcription is compared with the MELODIA f0 curve of the predominant melody (M
 4. Validation list for Laura (rule fixed in D19) and, once labelled, the counts and the figure.
 
 Usage:  python src/d19_pitch_curves.py analyse
+        python src/d19_pitch_curves.py slide       (talk figure, English and Spanish)
         python src/d19_pitch_curves.py figure [note_id]   (after Laura's labels; default: rule in D19)
 Output: results/d19/d19_notes.csv, d19_recordings.csv, d19_summary.csv, d19_validation.csv,
         results/figures/d19_example.png
@@ -222,8 +223,53 @@ def E_name(p):
     return f"{['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][p % 12]}{p // 12 - 1}"
 
 
+
+def slide_figure(lang="en", recording="12_Joselero_MeJuzganConsejoDeGuerra", t0=266.5, t1=272.5, mark=293):
+    """Figure for the talk: a stretch of one recording, the manual transcription (bars) and the
+    MELODIA f0 (dots); the marked note is one where, by ear, the voice sings the written note while
+    the tracker sits about four semitones lower (D19 validation)."""
+    txt = {"en": dict(x="Time in the recording (s)", y="Pitch", bars="Manual transcription (notes)",
+                      dots="Pitch tracker (MELODIA)", mark="by ear, the voice sings the written note;\nthe tracker follows something else"),
+           "es": dict(x="Tiempo en la grabación (s)", y="Altura", bars="Transcripción manual (notas)",
+                      dots="Rastreador de altura (MELODIA)", mark="de oído, la voz canta la nota escrita;\nel rastreador sigue otra cosa")}[lang]
+    names = {"en": ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
+             "es": ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si']}[lang]
+    notes = pd.read_csv(OUT / "d19_notes.csv")
+    nn = notes[(notes.recording == recording) & (notes.onset + notes.dur > t0) & (notes.onset < t1)]
+    tau = nn.tau.iloc[0]
+    t, f0 = read_f0(F0_C2M / f"{recording}.f0.csv")
+    m = (t >= t0) & (t <= t1) & (f0 > 0)
+    semis = 12 * np.log2(f0[m] / 440) + 69 - tau / 100
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 13, "axes.spines.top": False,
+                         "axes.spines.right": False, "figure.facecolor": "#fcfcfb", "axes.facecolor": "#fcfcfb"})
+    fig, ax = plt.subplots(figsize=(12, 4.6), layout="constrained")
+    mk = nn[nn.note == mark].iloc[0]
+    ax.axvspan(mk.onset, mk.onset + mk.dur, color="#ece9e2", zorder=0)
+    for k, (_, r) in enumerate(nn.iterrows()):
+        ax.add_patch(plt.Rectangle((r.onset, r.pitch - 0.4), r.dur, 0.8, color="#8fa8cc", lw=0,
+                                   label=txt["bars"] if k == 0 else None))
+    ax.plot(t[m], semis, ".", ms=2.2, color="#b94e1c", label=txt["dots"])
+    lo = int(np.floor(min(semis.min(), nn.pitch.min()))) - 1
+    hi = int(np.ceil(max(semis.max(), nn.pitch.max()))) + 1
+    ax.set_yticks(range(lo, hi + 1, 2), [f"{names[p % 12]}{p // 12 - 1}" for p in range(lo, hi + 1, 2)])
+    ax.set_ylim(lo - 0.5, hi + 0.5)
+    ax.set_xlim(t0, t1)
+    ax.annotate(txt["mark"], xy=(mk.onset + mk.dur / 2, mk.pitch - 3.6), xytext=(mk.onset + mk.dur + 0.35, lo + 0.6),
+                fontsize=12, color="#33394a", arrowprops=dict(arrowstyle="->", color="#5b6270", lw=1))
+    ax.set_xlabel(txt["x"])
+    ax.set_ylabel(txt["y"])
+    ax.grid(axis="y", color="#e9e8e2", lw=0.8)
+    ax.legend(frameon=False, loc="upper left", ncol=2)
+    out = FIG / f"d19_tracker_{lang}.png"
+    fig.savefig(out, dpi=200)
+    plt.close(fig)
+    print(out)
+
 if __name__ == "__main__":
     if sys.argv[1] == "analyse":
         analyse()
+    elif sys.argv[1] == "slide":
+        for lang in ("en", "es"):
+            slide_figure(lang)
     else:
         figure(sys.argv[2] if len(sys.argv) > 2 else None)
