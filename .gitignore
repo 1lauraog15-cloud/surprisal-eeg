@@ -9,3 +9,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# Derived from cante100 and cante2midi: kept locally, not distributed
+results/d/models/flamenco_*.pt
+results/d18/models/*flamenco*.pt
+results/d19/d19_notes.csv

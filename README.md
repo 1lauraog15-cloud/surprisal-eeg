@@ -13,7 +13,7 @@ predicted from the music. I asked four questions:
    different expectations about the same notes?
 
 Every decision, number and caveat is recorded in [docs/decisions.md](docs/decisions.md)
-(entries D1 to D16), with the analysis choices fixed before the results were seen.
+(entries D1 to D19), with the analysis choices fixed before the results were seen.
 
 ## Main findings
 
@@ -24,7 +24,8 @@ Every decision, number and caveat is recorded in [docs/decisions.md](docs/decisi
 - **The surprisal values are not noise, though.** They beat shuffled versions of themselves
   (p = 0.01). Pitch surprise adds a small, consistent gain (d ≈ 0.6), while rhythmic surprise
   makes predictions slightly worse. Small surprise effects once onsets are controlled for are
-  in line with Kern et al. (2022). See D8 and D9.
+  in line with Kern et al. (2022). The pitch gain also survives a control for very high and very
+  low notes (d = 0.58). See D8, D9 and D17.
 - **IDyOMpy and the original IDyOM disagree note by note** (r ≈ 0.6) but lead to the same EEG
   conclusion. Their values become almost identical (r ≈ 0.97) once IDyOMpy's data augmentation
   and its short-term model are switched off. See D10.
@@ -38,6 +39,11 @@ Every decision, number and caveat is recorded in [docs/decisions.md](docs/decisi
   register, since Bach goes higher than flamenco singing. Like Pearce (2018), who trained IDyOM
   on German and Chinese folk songs, this simulates enculturation; it says nothing directly about
   human listeners. See D15 and D16.
+- **That difference is not only register or sequence length.** Networks that see only pitch
+  intervals, trained on sequences of matched length, still predict their own corpus better:
+  125 to 126 of 132 Western melodies, 12 of 12 flamenco tracks and 20 of 20 hand-transcribed
+  recordings, in all three seeds. On Bach, without register, the two no longer differ on
+  average. See D18.
 
 ![Music prediction against EEG gain](results/figures/c_dissociation.png)
 
@@ -76,8 +82,10 @@ Western corpus with the same number of notes.
 - The effects that survive are small, and there are many comparisons.
 - IDyOMpy is not an exact copy of IDyOM, and the networks learn from a small corpus in a
   different style from Bach.
-- The flamenco and Western corpora also differ in sequence length, register and transcription
-  quality, and transcribing to semitones loses the microtonality of the singing.
+- The flamenco and Western corpora also differ in transcription quality, which accounts for part
+  of the flamenco advantage, and transcribing to semitones loses the microtonality of the
+  singing. A pilot that tried to measure this loss (D19) was inconclusive: the public pitch
+  curves often follow another source, most likely the guitar, instead of the voice.
 - None of this shows that the brain implements any of these models. They are computational
   estimates of expectation, compared on how well they line up with the EEG.
 
@@ -103,12 +111,19 @@ IDyOM needs SBCL, Quicklisp and IDyOM v1.8 (see D10). Put the Dryad files in `da
 | Block | Scripts, in order |
 |---|---|
 | A. EEG and baseline TRF | `preprocess.py`, `qc_mastoids.py`, `align_midi.py`, `run_trf_baseline.py`, `notebooks/a5_figures.ipynb` |
-| B. Surprisal | `make_mono_midi.py`, `run_idyompy.sh`, `run_trf_surprisal.py`, `run_trf_cv_scheme.py`, `notebooks/b6_figures.ipynb`, `run_context_length.py`, `run_b5.sh` |
+| B. Surprisal | `make_mono_midi.py`, `run_idyompy.sh`, `run_trf_surprisal.py`, `run_trf_cv_scheme.py`, `notebooks/b6_figures.ipynb`, `run_context_length.py`, `run_b5.sh`, `run_trf_pitch_height.py` |
 | C. Neural networks | `train_nn.py`, `evaluate_nn.py`, `run_trf_surprisal.py --source nn_noaug` and `--source nn_aug`, `compare_c.py`, `audit_c3.py` |
-| D. Flamenco | `d_audit.py`, `d_split.py`, `d_train.py`, `d_evaluate.py`, `d_audit_final.py` |
+| D. Flamenco | `d_audit.py`, `d_split.py`, `d_train.py`, `d_evaluate.py`, `d_audit_final.py`, `d18_intervals.py`, `d18_explore.py`, `d19_pitch_curves.py` |
 
-The frozen networks are in `results/nn/models/` and `results/d/models/`, with SHA-256 hashes in
-each `MANIFEST.json`, so blocks C and D can be evaluated without retraining.
+The frozen networks of block C are in `results/nn/models/`, with SHA-256 hashes in
+`MANIFEST.json`, so that block can be evaluated without retraining.
+
+The networks trained on flamenco (D14 and D18) and the note-level table of D19
+(`results/d19/d19_notes.csv`) are not distributed, because they derive from cante100 and
+cante2midi. Only the Western networks of block D are included. The hashes of all of them are in
+`results/d/models/MANIFEST.json` and `results/d18/models/MANIFEST.json`. To evaluate block D,
+download both datasets from the Music Technology Group and retrain with `d_train.py` and
+`d18_intervals.py train`.
 
 ## Licence
 
